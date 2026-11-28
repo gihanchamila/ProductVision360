@@ -1,0 +1,9 @@
+{
+  "augmentation_rows": 95281,
+  "eligible_training_augmentations": 75357,
+  "lineage_join_complete": true,
+  "policy": "Only augmentations whose parent final_split is Training are eligible; children inherit parent group_id and fold_id.",
+  "rejected_nontraining_augmentations": 19924,
+  "unique_augmentation_parents": 76687,
+  "unique_rejected_parents": 15980
+}

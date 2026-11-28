@@ -1,0 +1,19 @@
+{
+  "captured_at_utc": "2026-11-28T17:55:40.697775+00:00",
+  "cpu_count": 2,
+  "gpu_available": false,
+  "gpu_devices": [],
+  "note": "GPU availability is required for efficient CNN work but is not part of the immutable dataset readiness decision.",
+  "packages": {
+    "Pillow": "11.3.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "tqdm": "4.67.3"
+  },
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "project_disk_free_gib": 98.84,
+  "python": "3.13.18",
+  "python_supported": false
+}

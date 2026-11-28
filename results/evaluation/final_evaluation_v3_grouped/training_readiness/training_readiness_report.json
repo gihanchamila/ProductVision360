@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "details": {
+        "cosine_similarity_min": 0.98,
+        "decision_status": "Approved",
+        "dhash_hamming_max": 2,
+        "edge_rule": "both",
+        "proxy_groups_reviewed": true,
+        "workflow_id": "final_evaluation_v3_grouped"
+      },
+      "name": "approved_grouping_decision",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "classes": 262,
+        "cross_fold_group_overlap": 0,
+        "fold_class_counts": {
+          "0": 262,
+          "1": 262,
+          "2": 262,
+          "3": 262,
+          "4": 262
+        },
+        "fold_rows": {
+          "0": 22839,
+          "1": 21990,
+          "2": 21804,
+          "3": 21749,
+          "4": 21693
+        },
+        "groups": 93023,
+        "locked_test_rows": 46196,
+        "path": "/content/drive/MyDrive/ProduceVision360/data/metadata/final_evaluation_v3_grouped_manifest.csv",
+        "rows": 184838,
+        "sha256": "2733ff192493b19f385ecb1cfeef073a313f0161b6e2a51a15d3c923e8f43a8c",
+        "source_training_rows": 138642,
+        "test_images_decoded": false,
+        "train_validation_group_overlap": 0,
+        "training_rows": 110075,
+        "validation_rows": 28567
+      },
+      "name": "grouped_manifest",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "exact_training_match": true,
+        "path": "/content/drive/MyDrive/ProduceVision360/data/metadata/final_evaluation_v3_grouped_folds.csv",
+        "rows": 110075,
+        "sha256": "158188db7bc17c7a0f6a554898573f8cfc2fee8549a98e833156bf16257f0d4e"
+      },
+      "name": "fold_manifest",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "bytes": 3781403320,
+        "path": "/content/drive/MyDrive/ProduceVision360/data/processed/ProduceVision360_group_pipeline_images.zip",
+        "sha256": "17d422ab81d9364d4dbcf16767323ba4ed2ddda187fcc37cc60e7550ae5bc396"
+      },
+      "name": "image_archive_checksum",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "augmentation_rows": 95281,
+        "eligible_training_augmentations": 75357,
+        "lineage_join_complete": true,
+        "policy": "Only augmentations whose parent final_split is Training are eligible; children inherit parent group_id and fold_id.",
+        "rejected_nontraining_augmentations": 19924,
+        "unique_augmentation_parents": 76687,
+        "unique_rejected_parents": 15980
+      },
+      "name": "augmentation_lineage",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "augmented_images_present": 95281,
+        "image_bytes_decoded": false,
+        "manifest_images_present": 184838,
+        "zip_members": 280924
+      },
+      "name": "archive_member_coverage",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "captured_at_utc": "2026-11-28T17:55:40.697775+00:00",
+        "cpu_count": 2,
+        "gpu_available": false,
+        "gpu_devices": [],
+        "note": "GPU availability is required for efficient CNN work but is not part of the immutable dataset readiness decision.",
+        "packages": {
+          "Pillow": "11.3.0",
+          "numpy": "2.4.6",
+          "pandas": "2.2.3",
+          "scikit-learn": "1.6.1",
+          "tensorflow": "2.21.0",
+          "tqdm": "4.67.3"
+        },
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "project_disk_free_gib": 98.84,
+        "python": "3.13.18",
+        "python_supported": false
+      },
+      "name": "runtime_environment",
+      "status": "PASS"
+    }
+  ],
+  "generated_at_utc": "2026-11-28T17:55:40.713878+00:00",
+  "historical_marker_note": "Earlier audit completion files correctly describe their stage-time state. This report is the current-state authority for training readiness.",
+  "mandatory_checks_passed": 7,
+  "mandatory_checks_total": 7,
+  "models_trained": false,
+  "schema_version": 1,
+  "status": "READY",
+  "test_images_decoded": false,
+  "workflow_id": "final_evaluation_v3_grouped"
+}

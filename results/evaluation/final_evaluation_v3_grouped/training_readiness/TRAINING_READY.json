@@ -1,0 +1,9 @@
+{
+  "generated_at_utc": "2026-11-28T17:55:40.713878+00:00",
+  "manifest_sha256": "2733ff192493b19f385ecb1cfeef073a313f0161b6e2a51a15d3c923e8f43a8c",
+  "readiness_report": "results/evaluation/final_evaluation_v3_grouped/training_readiness/training_readiness_report.json",
+  "schema_version": 1,
+  "status": "READY",
+  "test_images_decoded": false,
+  "workflow_id": "final_evaluation_v3_grouped"
+}
