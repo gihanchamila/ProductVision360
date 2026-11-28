@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "model_key": "efficientnet_b0",
+  "model": "EfficientNet-B0",
+  "it_number": "IT25100874",
+  "family": "cnn",
+  "feature_set": "224x224 RGB with model-specific ImageNet preprocessing",
+  "preprocessing_variants": [
+    {
+      "variant": "ImageNet preprocessing + originals",
+      "n_samples": 27729,
+      "accuracy": 0.9999278733455949,
+      "macro_precision": 0.9999462396733795,
+      "macro_recall": 0.9999455131536288,
+      "macro_f1": 0.9999456835641024,
+      "weighted_precision": 0.9999283813049723,
+      "weighted_recall": 0.9999278733455949,
+      "weighted_f1": 0.9999278716159143,
+      "top3_accuracy": 1.0
+    },
+    {
+      "variant": "ImageNet preprocessing + offline augmentation",
+      "n_samples": 27729,
+      "accuracy": 0.9999639366727975,
+      "macro_precision": 0.9999743839336032,
+      "macro_recall": 0.9999727371864776,
+      "macro_f1": 0.9999734685772608,
+      "weighted_precision": 0.9999641787085506,
+      "weighted_recall": 0.9999639366727975,
+      "weighted_f1": 0.9999639327558507,
+      "top3_accuracy": 1.0
+    }
+  ],
+  "configurations_trained": 5,
+  "selected_hyperparameters": {
+    "learning_rate": 0.001,
+    "dropout": 0.2,
+    "hidden_units": 0.0
+  },
+  "selected_epochs": 15,
+  "cv_macro_f1_mean": 0.9769629449360323,
+  "cv_macro_f1_std": 0.012325271888313142,
+  "val_accuracy": 0.9999639366727975,
+  "val_macro_f1": 0.9999734685772608,
+  "val_weighted_f1": 0.9999639327558507,
+  "val_top3_accuracy": 1.0,
+  "numeric_variant_accuracy": 1.0,
+  "train_seconds": 97.64800020799976,
+  "latency_ms_b1": 93.39336999983061,
+  "latency_ms_b64": 40.44473658595393,
+  "model_size_mb": 21.077735,
+  "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25100874_efficientnet_b0/final_model.keras",
+  "head_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25100874_efficientnet_b0/final_head.keras",
+  "limitations": [
+    "frozen features",
+    "controlled video frames",
+    "official Test does not prove unseen-object or real-store generalisation"
+  ]
+}

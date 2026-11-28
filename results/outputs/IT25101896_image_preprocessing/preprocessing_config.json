@@ -1,0 +1,27 @@
+{
+  "student_it": "IT25101896",
+  "stage_key": "IT25101896_image_preprocessing",
+  "previous_stage": "IT25100874_data_augmentation",
+  "stored_image_mode": "RGB uint8",
+  "stored_pixel_range": [
+    0,
+    255
+  ],
+  "custom_cnn_normalization": "x.astype(float32) / 255.0",
+  "custom_cnn_range": [
+    0.0,
+    1.0
+  ],
+  "mobilenet_v2_normalization": "x.astype(float32) / 127.5 - 1.0",
+  "mobilenet_v2_range": [
+    -1.0,
+    1.0
+  ],
+  "normalization_timing": "after augmentation, at model input time",
+  "images_processed": 280119,
+  "split_counts": {
+    "Training": 206194,
+    "Test": 46196,
+    "Validation": 27729
+  }
+}

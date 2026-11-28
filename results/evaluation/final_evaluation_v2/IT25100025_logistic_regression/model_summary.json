@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "model_key": "logistic_regression",
+  "model": "Logistic Regression",
+  "it_number": "IT25100025",
+  "family": "classical",
+  "feature_set": "hog_hsv",
+  "preprocessing_variants": [
+    {
+      "feature_set": "hog_hsv",
+      "cv_macro_f1_mean": 0.844833119186422,
+      "cv_macro_f1_std": 0.04500829728270488
+    },
+    {
+      "feature_set": "hog",
+      "cv_macro_f1_mean": 0.6865570279081881,
+      "cv_macro_f1_std": 0.0746313658737827
+    }
+  ],
+  "configurations_trained": 6,
+  "selected_hyperparameters": {
+    "clf__C": 0.1,
+    "pca__n_components": 512
+  },
+  "cv_macro_f1_mean": 0.8648157528393103,
+  "cv_macro_f1_std": 0.03770685421152024,
+  "val_accuracy": 0.9979083270222511,
+  "val_macro_f1": 0.9981687086403872,
+  "val_weighted_f1": 0.9979063690572912,
+  "val_top3_accuracy": 0.9997836200367846,
+  "numeric_variant_accuracy": 0.9988099102023152,
+  "train_seconds": 209.18158524299997,
+  "latency_ms_b1": 10.821522000014738,
+  "latency_ms_b64": 5.9228800156247985,
+  "model_size_mb": 10.383551,
+  "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25100025_logistic_regression/final_model.joblib",
+  "limitations": [
+    "controlled video frames",
+    "frame-level folds can be optimistic",
+    "official Test does not prove real-store generalisation"
+  ]
+}

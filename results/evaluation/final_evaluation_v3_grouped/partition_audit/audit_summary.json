@@ -1,0 +1,15 @@
+{
+  "classes": 262,
+  "images_zip": "/content/drive/MyDrive/ProduceVision360/data/processed/ProduceVision360_group_pipeline_images.zip",
+  "images_zip_sha256": "17d422ab81d9364d4dbcf16767323ba4ed2ddda187fcc37cc60e7550ae5bc396",
+  "median_nearest_cosine_similarity": 0.9780769348144531,
+  "median_nearest_dhash_hamming": 1.0,
+  "old_training_rows": 110913,
+  "old_validation_rows": 27729,
+  "p95_nearest_cosine_similarity": 0.9913663625717163,
+  "proxy_groups_reviewed": false,
+  "source_training_rows": 138642,
+  "status": "audit_complete_manifest_not_built",
+  "test_used": false,
+  "workflow_id": "final_evaluation_v3_grouped"
+}

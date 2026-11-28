@@ -1,0 +1,46 @@
+{
+  "stage_key": "group_data_features",
+  "image_zip": "ProduceVision360_group_pipeline_images.zip",
+  "hog_zip": "IT25102112_hog_feature_engineering.zip",
+  "hog_source": "stored HOG archive",
+  "hog_spot_check_max_difference": 0.0,
+  "dataset_info_file": "/content/drive/MyDrive/ProduceVision360/data/features/dataset_info.json",
+  "augmented_files_excluded": 95281,
+  "split_counts": {
+    "Training": 110913,
+    "Validation": 27729,
+    "Test": 46196
+  },
+  "train_subset": {
+    "images in training subset": 74712,
+    "images in CV pool": 26200,
+    "classes": 262,
+    "classes with fewer than 300 images": 36,
+    "smallest class size": 115
+  },
+  "images_per_class": 300,
+  "cv_images_per_class": 100,
+  "n_folds": 5,
+  "feature_files": {
+    "train_subset": "/content/drive/MyDrive/ProduceVision360/data/features/classical/train_subset_features.npz",
+    "Validation": "/content/drive/MyDrive/ProduceVision360/data/features/classical/validation_features.npz",
+    "Test": "/content/drive/MyDrive/ProduceVision360/data/features/classical/test_features.npz"
+  },
+  "feature_dims": {
+    "hog": 4356,
+    "hsv": 512
+  },
+  "storage_dtype": "float16",
+  "build_seconds": {},
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "5.0.0",
+    "gpu": "none"
+  }
+}

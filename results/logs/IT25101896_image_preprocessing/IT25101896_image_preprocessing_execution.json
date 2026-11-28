@@ -1,0 +1,25 @@
+{
+  "status": "COMPLETED",
+  "student_it": "IT25101896",
+  "stage_key": "IT25101896_image_preprocessing",
+  "notebook": "IT25101896_Image_Preprocessing.ipynb",
+  "started_at_utc": "2026-09-15T14:20:27.648826+00:00",
+  "input_zip": "/content/drive/MyDrive/ProduceVision360/data/processed/IT25100874_data_augmentation.zip",
+  "drive_output_zip": "/content/drive/MyDrive/ProduceVision360/data/processed/IT25101896_image_preprocessing.zip",
+  "runtime_input_path": "/content/ProduceVision360_runtime/IT25101896_image_preprocessing/input",
+  "runtime_output_path": "/content/ProduceVision360_runtime/IT25101896_image_preprocessing/output",
+  "python_version": "3.13.15",
+  "package_versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "Pillow": "11.3.0",
+    "matplotlib": "3.10.0",
+    "scikit-learn": "1.6.1",
+    "tensorflow": "2.20.0",
+    "scikit-image": "0.25.2"
+  },
+  "stage_summary": {},
+  "finished_at_utc": "2026-09-15T14:48:39.627406+00:00",
+  "duration_seconds": 1691.98,
+  "output_zip_size_bytes": 3781370007
+}

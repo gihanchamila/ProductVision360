@@ -1,0 +1,51 @@
+{
+  "experiment_id": "LR-013",
+  "timestamp_utc": "2026-10-07T11:23:42+00:00",
+  "notebook": "IT25100025_Logistic_Regression.ipynb",
+  "model": "Logistic Regression",
+  "it_number": "IT25100025",
+  "stage": "final",
+  "feature_set": "hog_hsv",
+  "hyperparameters": {
+    "clf__C": 0.1,
+    "pca__n_components": 512
+  },
+  "cv_macro_f1_mean": 0.8657601770634893,
+  "cv_macro_f1_std": 0.03619838558612105,
+  "val_accuracy": 0.9990262901655307,
+  "val_macro_f1": 0.9991041260501442,
+  "val_weighted_f1": 0.999025801494048,
+  "val_top3_accuracy": 0.9998557466911897,
+  "train_seconds": 420.1386435610002,
+  "latency_ms_b1": 12.61840850020235,
+  "model_size_mb": 10.384174,
+  "notes": "final fit; Test not loaded",
+  "val_metrics": {
+    "n_samples": 27729,
+    "accuracy": 0.9990262901655307,
+    "macro_precision": 0.9991741068822609,
+    "macro_recall": 0.9990450442871384,
+    "macro_f1": 0.9991041260501442,
+    "weighted_precision": 0.999035614473864,
+    "weighted_recall": 0.9990262901655307,
+    "weighted_f1": 0.999025801494048,
+    "top3_accuracy": 0.9998557466911897
+  },
+  "cv_summary": {
+    "cv_mean": 0.8657601770634893,
+    "cv_std": 0.03619838558612105,
+    "cv_folds": 5
+  },
+  "extra": {},
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "5.0.0",
+    "gpu": "none"
+  }
+}

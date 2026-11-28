@@ -1,0 +1,17 @@
+{
+  "student_it": "IT25100874",
+  "stage_key": "IT25100874_data_augmentation",
+  "previous_stage": "IT25102050_image_resizing_standardization",
+  "policy": "balance each Training class to the largest Training class",
+  "target_images_per_class": 787,
+  "augmented_images_created": 95281,
+  "validation_augmented": false,
+  "test_augmented": false,
+  "random_state": 42,
+  "transforms": [
+    "horizontal flip",
+    "rotation \u00b110%",
+    "zoom \u00b110%",
+    "brightness \u00b115%"
+  ]
+}

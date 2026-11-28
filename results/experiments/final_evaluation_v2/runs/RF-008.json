@@ -1,0 +1,45 @@
+{
+  "experiment_id": "RF-008",
+  "timestamp_utc": "2026-10-07T12:32:51+00:00",
+  "notebook": "IT25101896_Random_Forest.ipynb",
+  "model": "Random Forest",
+  "it_number": "IT25101896",
+  "stage": "tuning",
+  "feature_set": "hog_hsv",
+  "hyperparameters": {
+    "clf__n_estimators": 100,
+    "clf__min_samples_leaf": 1,
+    "clf__max_features": 0.1,
+    "clf__max_depth": 35
+  },
+  "cv_macro_f1_mean": 0.6649043621113705,
+  "cv_macro_f1_std": 0.08317594610581726,
+  "val_accuracy": null,
+  "val_macro_f1": null,
+  "val_weighted_f1": null,
+  "val_top3_accuracy": null,
+  "train_seconds": 130.9627010345459,
+  "latency_ms_b1": null,
+  "model_size_mb": null,
+  "notes": "search rank 1",
+  "val_metrics": {},
+  "cv_summary": {
+    "cv_mean": 0.6649043621113705,
+    "cv_std": 0.08317594610581726,
+    "cv_folds": 5
+  },
+  "extra": {
+    "mean_train_score": 0.9999427369060067
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "5.0.0",
+    "gpu": "none"
+  }
+}

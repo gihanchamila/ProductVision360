@@ -1,0 +1,12 @@
+{
+  "status": "provisional_available_summaries_only",
+  "available_model_count": 5,
+  "missing_models": [
+    "Linear SVM"
+  ],
+  "selected_model_key": "logistic_regression",
+  "selected_model": "Logistic Regression",
+  "validation_macro_f1": 0.9981687086403872,
+  "latency_ms_b1": 10.821522000014738,
+  "model_size_mb": 10.383551
+}

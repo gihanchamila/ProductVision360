@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETED",
+  "student_it": "IT25100874",
+  "stage_key": "IT25100874_data_augmentation",
+  "notebook": "IT25100874_Data_Augmentation.ipynb",
+  "started_at_utc": "2026-09-15T12:36:03.248915+00:00",
+  "input_zip": "/content/drive/MyDrive/ProduceVision360/data/processed/IT25102050_image_resizing_standardization.zip",
+  "drive_output_zip": "/content/drive/MyDrive/ProduceVision360/data/processed/IT25100874_data_augmentation.zip",
+  "runtime_input_path": "/content/ProduceVision360_runtime/IT25100874_data_augmentation/input",
+  "runtime_output_path": "/content/ProduceVision360_runtime/IT25100874_data_augmentation/output",
+  "python_version": "3.13.15",
+  "package_versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "Pillow": "11.3.0",
+    "matplotlib": "3.10.0",
+    "scikit-learn": "1.6.1",
+    "tensorflow": "2.20.0",
+    "scikit-image": "0.25.2"
+  },
+  "stage_summary": {
+    "student_it": "IT25100874",
+    "stage_key": "IT25100874_data_augmentation",
+    "previous_stage": "IT25102050_image_resizing_standardization",
+    "policy": "balance each Training class to the largest Training class",
+    "target_images_per_class": 787,
+    "augmented_images_created": 95281,
+    "validation_augmented": false,
+    "test_augmented": false,
+    "random_state": 42,
+    "transforms": [
+      "horizontal flip",
+      "rotation ±10%",
+      "zoom ±10%",
+      "brightness ±15%"
+    ]
+  },
+  "finished_at_utc": "2026-09-15T14:08:46.425906+00:00",
+  "duration_seconds": 5563.18,
+  "output_zip_size_bytes": 3772802392
+}

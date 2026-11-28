@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "model_key": "random_forest",
+  "model": "Random Forest",
+  "it_number": "IT25101896",
+  "family": "classical",
+  "feature_set": "hog_hsv",
+  "preprocessing_variants": [
+    {
+      "feature_set": "hog_hsv",
+      "cv_macro_f1_mean": 0.5651990904428652,
+      "cv_macro_f1_std": 0.089763901018426
+    },
+    {
+      "feature_set": "hog",
+      "cv_macro_f1_mean": 0.5011649581952258,
+      "cv_macro_f1_std": 0.10080498109381611
+    }
+  ],
+  "configurations_trained": 6,
+  "selected_hyperparameters": {
+    "clf__max_depth": 35,
+    "clf__max_features": 0.1,
+    "clf__min_samples_leaf": 4,
+    "clf__n_estimators": 100
+  },
+  "cv_macro_f1_mean": 0.6420364360229824,
+  "cv_macro_f1_std": 0.0843353314083246,
+  "val_accuracy": 0.9578780338274009,
+  "val_macro_f1": 0.9624492078315643,
+  "val_weighted_f1": 0.9575691721455136,
+  "val_top3_accuracy": 0.9862598723358217,
+  "numeric_variant_accuracy": 0.9668938656280428,
+  "train_seconds": 331.531321382,
+  "latency_ms_b1": 41.61467149992859,
+  "latency_ms_b64": 10.197594375000563,
+  "model_size_mb": 38.822935,
+  "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101896_random_forest/final_model.joblib",
+  "limitations": [
+    "controlled video frames",
+    "frame-level folds can be optimistic",
+    "official Test does not prove real-store generalisation"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "student_it": "IT25100025",
+  "stage_key": "IT25100025_dataset_cleaning_audit",
+  "total_images": 184838,
+  "training_images": 138642,
+  "test_images": 46196,
+  "total_classes": 262,
+  "corrupted_images_count": 0,
+  "exact_duplicate_records": 6,
+  "cross_split_duplicate_groups": 0,
+  "unique_widths": [
+    100
+  ],
+  "unique_heights": [
+    100
+  ],
+  "channel_distribution": {
+    "RGB": 184838
+  },
+  "renamed_test_classes": [
+    {
+      "from": "Blackberry 4",
+      "to": "BlackBerry 4"
+    }
+  ],
+  "classes_only_in_training": [],
+  "classes_only_in_testing": []
+}

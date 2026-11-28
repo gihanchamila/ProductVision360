@@ -1,0 +1,9 @@
+{
+  "fold": 2,
+  "params": {
+    "clf__C": 0.1,
+    "pca__n_components": 512
+  },
+  "macro_f1": 0.873477969940402,
+  "fit_seconds": 74.7520159359999
+}

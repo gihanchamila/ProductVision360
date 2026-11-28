@@ -1,0 +1,12 @@
+{
+  "student_it": "IT25101958",
+  "stage_key": "IT25101958_label_encoding",
+  "previous_stage": "IT25100025_dataset_cleaning_audit",
+  "number_of_classes": 262,
+  "training_images": 110913,
+  "validation_images": 27729,
+  "test_images": 46196,
+  "validation_fraction": 0.2,
+  "random_state": 42,
+  "class_imbalance_ratio_before_augmentation": 6.833
+}

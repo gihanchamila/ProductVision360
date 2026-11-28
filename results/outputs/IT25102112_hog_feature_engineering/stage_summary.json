@@ -1,0 +1,39 @@
+{
+  "student_it": "IT25102112",
+  "stage_key": "IT25102112_hog_feature_engineering",
+  "previous_stage": "IT25101896_image_preprocessing",
+  "purpose": "Classical HOG + SVM baseline",
+  "hog_image_size": [
+    100,
+    100
+  ],
+  "orientations": 9,
+  "pixels_per_cell": [
+    8,
+    8
+  ],
+  "cells_per_block": [
+    2,
+    2
+  ],
+  "block_norm": "L2-Hys",
+  "shard_size": 1000,
+  "max_images_per_split": null,
+  "splits": {
+    "Training": {
+      "images": 206194,
+      "shards": 207,
+      "feature_length": 4356
+    },
+    "Validation": {
+      "images": 27729,
+      "shards": 28,
+      "feature_length": 4356
+    },
+    "Test": {
+      "images": 46196,
+      "shards": 47,
+      "feature_length": 4356
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fold": 1,
+  "params": {
+    "pca__n_components": 256,
+    "clf__estimator__C": 1.0,
+    "clf__estimator__max_iter": 5000,
+    "clf__estimator__tol": 0.001
+  },
+  "macro_f1": 0.6694446936530083,
+  "fit_seconds": 1240.7384506139997
+}

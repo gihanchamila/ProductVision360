@@ -1,0 +1,54 @@
+# Ignore massive datasets and raw zip archives
+*.zip
+*.tar.gz
+*.tar
+*.gz
+*.rar
+*.7z
+
+# Ignore heavy data formats
+*.csv
+*.parquet
+*.jsonl
+*.h5
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Keep small or structural configuration files in data folder
+!/data/**/*.json
+!/data/**/*.yaml
+!/data/**/*.yml
+!/data/**/*.txt
+
+# Allow results, metrics, logs, figures, and plots
+!results/
+!logs/
+!plots/
+!figures/
+*.log
+
+# Allow all notebooks and python source code
+!*.ipynb
+!*.py
+
+# Standard Python, IDE and Colab/OS system files
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.ipynb_checkpoints/
+.virtual_documents/
+.DS_Store
+Thumbs.db
+/results/outputs/IT25100025_dataset_cleaning_audit/dataset_metadata.gsheet
+# Large datasets - keep locally in Google Drive
+data/raw/
+data/processed/
+data/features/**/*.npz
+# Large evaluation prediction files
+results/evaluation/final_evaluation_v2/IT25100025_logistic_regression/validation_predictions.npz
+
+# Temporary lock files
+*.lock

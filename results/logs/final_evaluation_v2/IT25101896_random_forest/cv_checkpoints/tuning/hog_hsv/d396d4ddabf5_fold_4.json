@@ -1,0 +1,11 @@
+{
+  "fold": 4,
+  "params": {
+    "clf__n_estimators": 50,
+    "clf__min_samples_leaf": 2,
+    "clf__max_features": "sqrt",
+    "clf__max_depth": 35
+  },
+  "macro_f1": 0.533985023137001,
+  "fit_seconds": 59.66020403199991
+}

@@ -1,0 +1,10 @@
+{
+  "candidate": {
+    "candidate": "candidate_B_0985_h4",
+    "cosine_similarity_min": 0.985,
+    "dhash_hamming_max": 4,
+    "edge_rule": "both"
+  },
+  "paths_sha256": "b37e2fa5476a10518f5f92b23158c4a6c82c7188bb7129d4dfce9d30dd272c96",
+  "rows": 138642
+}

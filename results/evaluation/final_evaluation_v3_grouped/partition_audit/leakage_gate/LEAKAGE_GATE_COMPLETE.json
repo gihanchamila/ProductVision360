@@ -1,0 +1,14 @@
+{
+  "authoritative_manifest_built": false,
+  "candidates": [
+    "candidate_A_0980_h2",
+    "candidate_B_0985_h4"
+  ],
+  "classes": 262,
+  "configuration_modified": false,
+  "next_action": "Review candidate_leakage_comparison.csv before selecting a rule.",
+  "source_training_rows": 138642,
+  "status": "candidate_leakage_gate_complete_manifest_not_built",
+  "test_images_accessed": false,
+  "workflow_id": "final_evaluation_v3_grouped"
+}

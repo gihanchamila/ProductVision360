@@ -1,0 +1,63 @@
+{
+  "status": "COMPLETED",
+  "student_it": "IT25102112",
+  "stage_key": "IT25102112_hog_feature_engineering",
+  "notebook": "IT25102112_HOG_Feature_Engineering.ipynb",
+  "started_at_utc": "2026-09-15T15:00:40.289473+00:00",
+  "input_zip": "/content/drive/MyDrive/ProduceVision360/data/processed/IT25101896_image_preprocessing.zip",
+  "drive_output_zip": "/content/drive/MyDrive/ProduceVision360/data/processed/IT25102112_hog_feature_engineering.zip",
+  "runtime_input_path": "/content/ProduceVision360_runtime/IT25102112_hog_feature_engineering/input",
+  "runtime_output_path": "/content/ProduceVision360_runtime/IT25102112_hog_feature_engineering/output",
+  "python_version": "3.13.15",
+  "package_versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "Pillow": "11.3.0",
+    "matplotlib": "3.10.0",
+    "scikit-learn": "1.6.1",
+    "tensorflow": "2.20.0",
+    "scikit-image": "0.25.2"
+  },
+  "stage_summary": {
+    "student_it": "IT25102112",
+    "stage_key": "IT25102112_hog_feature_engineering",
+    "previous_stage": "IT25101896_image_preprocessing",
+    "purpose": "Classical HOG + SVM baseline",
+    "hog_image_size": [
+      100,
+      100
+    ],
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys",
+    "shard_size": 1000,
+    "max_images_per_split": null,
+    "splits": {
+      "Training": {
+        "images": 206194,
+        "shards": 207,
+        "feature_length": 4356
+      },
+      "Validation": {
+        "images": 27729,
+        "shards": 28,
+        "feature_length": 4356
+      },
+      "Test": {
+        "images": 46196,
+        "shards": 47,
+        "feature_length": 4356
+      }
+    }
+  },
+  "finished_at_utc": "2026-09-15T16:07:35.723359+00:00",
+  "duration_seconds": 4015.43,
+  "output_zip_size_bytes": 3343382615
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "model_key": "mobilenetv2",
+  "model": "MobileNetV2",
+  "it_number": "IT25101958",
+  "family": "cnn",
+  "feature_set": "224x224 RGB with model-specific ImageNet preprocessing",
+  "preprocessing_variants": [
+    {
+      "variant": "ImageNet preprocessing + originals",
+      "n_samples": 27729,
+      "accuracy": 0.9997114933823794,
+      "macro_precision": 0.9997536915053915,
+      "macro_recall": 0.9996382344795561,
+      "macro_f1": 0.9996926425248368,
+      "weighted_precision": 0.9997151264402537,
+      "weighted_recall": 0.9997114933823794,
+      "weighted_f1": 0.9997111328383141,
+      "top3_accuracy": 1.0
+    },
+    {
+      "variant": "ImageNet preprocessing + offline augmentation",
+      "n_samples": 27729,
+      "accuracy": 0.9993869234375563,
+      "macro_precision": 0.9995151503445172,
+      "macro_recall": 0.9994402734906235,
+      "macro_f1": 0.9994693926069826,
+      "weighted_precision": 0.9994040781599042,
+      "weighted_recall": 0.9993869234375563,
+      "weighted_f1": 0.9993864662510049,
+      "top3_accuracy": 0.9999639366727975
+    }
+  ],
+  "configurations_trained": 6,
+  "selected_hyperparameters": {
+    "learning_rate": 0.001,
+    "dropout": 0.2,
+    "hidden_units": 0.0
+  },
+  "selected_epochs": 15,
+  "cv_macro_f1_mean": 0.9625266581404249,
+  "cv_macro_f1_std": 0.015563414228745017,
+  "val_accuracy": 0.9993869234375563,
+  "val_macro_f1": 0.9994693926069826,
+  "val_weighted_f1": 0.9993864662510049,
+  "val_top3_accuracy": 0.9999639366727975,
+  "numeric_variant_accuracy": 0.9999278733455949,
+  "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101958_mobilenetv2/final_model.keras",
+  "head_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101958_mobilenetv2/final_head.keras",
+  "limitations": [
+    "frozen features",
+    "controlled video frames",
+    "official Test does not prove unseen-object or real-store generalisation"
+  ]
+}
