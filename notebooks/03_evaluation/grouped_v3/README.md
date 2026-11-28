@@ -14,8 +14,13 @@ Completed partition work:
 Current execution gate:
 
 5. `05_grouped_training_readiness_gate.ipynb`
+6. `06_grouped_training_index.ipynb`
 
 Run Notebook 05 after syncing the repository and confirming that the Drive-backed image
 archive is available. Do not begin grouped feature generation or model training unless
 it creates `results/evaluation/final_evaluation_v3_grouped/training_readiness/
 TRAINING_READY.json` and its final cell reports `READY`.
+
+After Notebook 05 passes, run Notebook 06 to materialize the canonical grouped Training
+and Validation Parquet indexes. Notebook 06 excludes every augmentation whose source
+parent moved to Validation and creates a separate `TRAINING_INDEX_READY.json` gate.
