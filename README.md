@@ -67,6 +67,9 @@ See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for ownership rules a
 [decisions/0002-grouped-proxy-rule.md](decisions/0002-grouped-proxy-rule.md) for the
 accepted grouping decision.
 
+For the exact clone location, execution order, required external artifacts, and output
+destinations, follow [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+
 ## Environment setup
 
 TensorFlow support is targeted at Python 3.10-3.12. Python 3.13 is intentionally excluded
