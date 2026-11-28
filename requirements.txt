@@ -1,13 +1,16 @@
 
 
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-tensorflow
-opencv-python
-pillow
-jupyter
-nbformat
+joblib>=1.4,<2
+matplotlib>=3.9,<4
+nbformat>=5.10,<6
+numpy>=1.26,<3
+opencv-python>=4.10,<5
+pandas>=2.2,<3
+Pillow>=10.4,<12
+scikit-image>=0.24,<1
+scikit-learn>=1.5,<2
+seaborn>=0.13,<1
+tensorflow>=2.17,<2.20
+tqdm>=4.66,<5
+jupyter>=1.1,<2
 
