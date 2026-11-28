@@ -1,0 +1,11 @@
+{
+    "project_name": "ProduceVision360",
+    "dataset": "Fruits-360",
+    "task": "Multi-class image classification",
+    "models": [
+        "HOG + SVM",
+        "Custom CNN",
+        "MobileNetV2"
+    ],
+    "environment": "Google Colab"
+}
