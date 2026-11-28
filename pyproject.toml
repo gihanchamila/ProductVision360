@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "producevision360"
+version = "0.1.0"
+description = "Leakage-aware produce recognition training and evaluation system"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "joblib>=1.4,<2",
+  "matplotlib>=3.9,<4",
+  "nbformat>=5.10,<6",
+  "numpy>=1.26,<3",
+  "opencv-python>=4.10,<5",
+  "pandas>=2.2,<3",
+  "Pillow>=10.4,<12",
+  "scikit-image>=0.24,<1",
+  "scikit-learn>=1.5,<2",
+  "seaborn>=0.13,<1",
+  "tensorflow>=2.17,<2.20",
+  "tqdm>=4.66,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "ruff>=0.8,<1",
+]
+notebooks = ["jupyter>=1.1,<2"]
+
+[project.scripts]
+pv360-grouped-protocol = "producevision360.grouped_protocol:main"
+pv360-leakage-gate = "producevision360.grouped_leakage_gate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["producevision360*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
