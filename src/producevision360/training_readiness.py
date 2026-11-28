@@ -237,7 +237,18 @@ def validate_augmentation_lineage(
     if augmentation["augmented_relative_path"].duplicated().any():
         raise ValueError("Augmentation manifest contains duplicate output paths")
     parents = manifest[
-        ["image_relative_path", "class_name", "encoded_label", "group_id", "final_split", "fold_id"]
+        [
+            "image_relative_path",
+            "class_name",
+            "encoded_label",
+            "source_split",
+            "group_id",
+            "group_method",
+            "sequence_id",
+            "frame_number",
+            "final_split",
+            "fold_id",
+        ]
     ].rename(
         columns={
             "image_relative_path": "source_relative_path",
