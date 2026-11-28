@@ -5,10 +5,11 @@ ProductVision360 compares classical computer-vision models with transfer-learnin
 backbones across 262 produce classes while enforcing group-safe data partitions,
 reproducible experiments, and a locked-Test evaluation policy.
 
-> **Current status:** the grouped-v3 dataset partition and leakage audit are complete.
-> Grouped-v3 model training has not started. Artifacts under `final_evaluation_v2` are
-> archived frame-level evidence and must not be reported as grouped-v3 or final-Test
-> performance.
+> **Current status:** the grouped-v3 partition, leakage audit, training-readiness gate,
+> and canonical Training/Validation indexes are complete. Classical feature preparation
+> is the current stage; grouped-v3 model training has not started. Artifacts under
+> `final_evaluation_v2` are archived frame-level evidence and must not be reported as
+> grouped-v3 or final-Test performance.
 
 ## Contents
 
@@ -390,10 +391,11 @@ environment files.
 
 ### Immediate: reach grouped-v3 training
 
-- Implement the grouped-v3 runtime namespace without changing archived-v2 paths.
-- Complete the grouped manifest loader and augmentation-lineage enforcement.
-- Add manifest digest, split/fold integrity, and lineage tests against real metadata.
-- Regenerate HOG/HSV features and CNN embeddings from grouped Training only.
+- Run Notebook 07 to generate and validate grouped HOG/HSV feature shards.
+- Develop the first classical-model notebook only after
+  `CLASSICAL_FEATURES_READY.json` exists.
+- Generate CNN embeddings from grouped Training only after the classical branch is
+  executable.
 - Smoke-test classical and CNN branches, then train all six registered families.
 - Compare on grouped Validation, freeze the winner, and run the one-time Test evaluation.
 
