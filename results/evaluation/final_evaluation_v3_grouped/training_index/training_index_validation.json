@@ -1,0 +1,41 @@
+{
+  "augmentation_fold_mismatch": 0,
+  "augmentation_group_mismatch": 0,
+  "augmentation_parent_missing": 0,
+  "folds": {
+    "0": {
+      "augmentations": 16574,
+      "classes": 262,
+      "groups": 14264,
+      "rows": 39413
+    },
+    "1": {
+      "augmentations": 15221,
+      "classes": 262,
+      "groups": 14885,
+      "rows": 37211
+    },
+    "2": {
+      "augmentations": 14545,
+      "classes": 262,
+      "groups": 15008,
+      "rows": 36349
+    },
+    "3": {
+      "augmentations": 14686,
+      "classes": 262,
+      "groups": 15068,
+      "rows": 36435
+    },
+    "4": {
+      "augmentations": 14331,
+      "classes": 262,
+      "groups": 15098,
+      "rows": 36024
+    }
+  },
+  "schema_valid": true,
+  "test_rows_in_indexes": 0,
+  "training_validation_group_overlap": 0,
+  "training_validation_path_overlap": 0
+}

@@ -1,0 +1,115 @@
+{
+  "counts": {
+    "augmentation_rows": 95281,
+    "eligible_training_augmentations": 75357,
+    "lineage_join_complete": true,
+    "policy": "Only augmentations whose parent final_split is Training are eligible; children inherit parent group_id and fold_id.",
+    "rejected_nontraining_augmentations": 19924,
+    "training_augmentation_rows": 75357,
+    "training_original_rows": 110075,
+    "training_total_rows": 185432,
+    "unique_augmentation_parents": 76687,
+    "unique_rejected_parents": 15980,
+    "validation_augmentation_rows": 0,
+    "validation_original_rows": 28567
+  },
+  "generated_at_utc": "2026-11-28T18:16:08.534062+00:00",
+  "manifest_sha256": "2733ff192493b19f385ecb1cfeef073a313f0161b6e2a51a15d3c923e8f43a8c",
+  "reload_validation": {
+    "augmentation_fold_mismatch": 0,
+    "augmentation_group_mismatch": 0,
+    "augmentation_parent_missing": 0,
+    "folds": {
+      "0": {
+        "augmentations": 16574,
+        "classes": 262,
+        "groups": 14264,
+        "rows": 39413
+      },
+      "1": {
+        "augmentations": 15221,
+        "classes": 262,
+        "groups": 14885,
+        "rows": 37211
+      },
+      "2": {
+        "augmentations": 14545,
+        "classes": 262,
+        "groups": 15008,
+        "rows": 36349
+      },
+      "3": {
+        "augmentations": 14686,
+        "classes": 262,
+        "groups": 15068,
+        "rows": 36435
+      },
+      "4": {
+        "augmentations": 14331,
+        "classes": 262,
+        "groups": 15098,
+        "rows": 36024
+      }
+    },
+    "schema_valid": true,
+    "test_rows_in_indexes": 0,
+    "training_validation_group_overlap": 0,
+    "training_validation_path_overlap": 0
+  },
+  "schema_version": 1,
+  "status": "READY",
+  "test_images_decoded": false,
+  "test_rows_written": 0,
+  "training_index": {
+    "path": "/content/drive/MyDrive/ProduceVision360/data/metadata/final_evaluation_v3_grouped_training_index.parquet",
+    "rows": 185432,
+    "sha256": "5e080c16b4168b4c72bf5ab232bf77df3c76c71dd0633515243793792fa29c42"
+  },
+  "validation": {
+    "augmentation_fold_mismatch": 0,
+    "augmentation_group_mismatch": 0,
+    "augmentation_parent_missing": 0,
+    "folds": {
+      "0": {
+        "augmentations": 16574,
+        "classes": 262,
+        "groups": 14264,
+        "rows": 39413
+      },
+      "1": {
+        "augmentations": 15221,
+        "classes": 262,
+        "groups": 14885,
+        "rows": 37211
+      },
+      "2": {
+        "augmentations": 14545,
+        "classes": 262,
+        "groups": 15008,
+        "rows": 36349
+      },
+      "3": {
+        "augmentations": 14686,
+        "classes": 262,
+        "groups": 15068,
+        "rows": 36435
+      },
+      "4": {
+        "augmentations": 14331,
+        "classes": 262,
+        "groups": 15098,
+        "rows": 36024
+      }
+    },
+    "schema_valid": true,
+    "test_rows_in_indexes": 0,
+    "training_validation_group_overlap": 0,
+    "training_validation_path_overlap": 0
+  },
+  "validation_index": {
+    "path": "/content/drive/MyDrive/ProduceVision360/data/metadata/final_evaluation_v3_grouped_validation_index.parquet",
+    "rows": 28567,
+    "sha256": "de7872cdbe95c5751008bcc4aa085503dd5a5a7fbfdc9fd2869b280345e38baa"
+  },
+  "workflow_id": "final_evaluation_v3_grouped"
+}
