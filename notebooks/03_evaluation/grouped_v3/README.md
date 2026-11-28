@@ -1,5 +1,21 @@
 # Grouped-v3 Evaluation
 
-Active audit and grouped-partition notebooks. The accepted manifest prevents related
-images from crossing Training/Validation or cross-validation boundaries. Model-training
-notebooks should be added here only after shared loaders enforce this manifest.
+Active leakage-aware audit, readiness, and grouped model-evaluation workflow. The
+accepted manifest prevents proxy-related images from crossing Training/Validation or
+cross-validation boundaries.
+
+Completed partition work:
+
+1. `01_partition_similarity_audit.ipynb`
+2. `02_leakage_gate.ipynb`
+3. `03_source_sequence_identity_audit.ipynb`
+4. `04_sequence_grouping_feasibility_audit.ipynb`
+
+Current execution gate:
+
+5. `05_grouped_training_readiness_gate.ipynb`
+
+Run Notebook 05 after syncing the repository and confirming that the Drive-backed image
+archive is available. Do not begin grouped feature generation or model training unless
+it creates `results/evaluation/final_evaluation_v3_grouped/training_readiness/
+TRAINING_READY.json` and its final cell reports `READY`.
