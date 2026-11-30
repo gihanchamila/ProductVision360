@@ -1,10 +1,14 @@
 # ProductVision360
 
+Leakage-aware image classification for produce recognition in smart-retail and
+assisted-checkout systems.
+
 ProductVision360 studies how reliably classical computer-vision models and
 ImageNet-pretrained convolutional neural networks can distinguish **262 fruit and
-vegetable classes**. The project began with a conventional frame-level experiment and
-then moved to a stricter grouped protocol after identifying the risk that visually
-similar frames of the same physical item could occur in different partitions.
+vegetable classes** from the team-assigned **Fruits-360 100×100 classification
+snapshot**. The project began with a conventional frame-level experiment and then moved
+to a stricter grouped protocol after identifying the risk that visually similar frames
+of the same physical item could occur in different partitions.
 
 > **Status snapshot — 30 November 2026:** the original frame-level v2 experiment is
 > complete and retained as historical evidence. In the active grouped-v3 workflow, the
@@ -93,8 +97,8 @@ images to support faster and more reliable supermarket checkout operations.
 ### Specific objectives
 
 1. **Build and compare six machine-learning models**, one per group member, using the
-   assigned Fruits-360 dataset: Logistic Regression, Linear SVM, Random Forest,
-   MobileNetV2, ResNet50, and EfficientNet-B0.
+   team-assigned Fruits-360 100×100 classification snapshot: Logistic Regression,
+   Linear SVM, Random Forest, MobileNetV2, ResNet50, and EfficientNet-B0.
 2. **Tune each model systematically** and evaluate it using validation methods suited to
    a 262-class problem, including macro-F1, accuracy, weighted-F1, top-3 accuracy,
    per-class analysis, model size, and latency.
@@ -115,7 +119,7 @@ ownership.
 ### Included
 
 - Single-label classification of **one centred, clearly visible produce item** per image.
-- The 262 classes represented in the assigned dataset.
+- The 262 classes represented in the assigned Fruits-360 100×100 snapshot.
 - Uploaded image inputs; a future interface may connect the same inference pipeline to a
   camera.
 - RGB conversion, orientation correction, resizing/letterboxing, preprocessing,
@@ -147,6 +151,26 @@ before making a defensible answer to the third. The fourth requires a new,
 deployment-representative dataset and remains outside the available evidence.
 
 ## Dataset and experimental protocols
+
+### Dataset used
+
+This project did **not** use every component of the wider Fruits-360 project. The data
+preparation pipeline extracted only the `fruits-360_100x100` classification subtree from
+the team-provided archive. It used the Training and Test folders in that snapshot rather
+than other Fruits-360 resolutions, detection datasets, generated variants, or unrelated
+repository content.
+
+The extracted snapshot contained 262 matching Training/Test classes and 184,838 original
+images: 138,642 source-Training images and 46,196 source-Test images. The pipeline later
+created Validation from source Training and, for model compatibility, converted images
+to RGB and resized or letterboxed them to `224 × 224`. Resizing a 100×100 source image
+does not create new visual detail; it only produces the input dimensions expected by the
+feature and CNN pipelines.
+
+Using this subtree is valid for a controlled 262-class image-classification experiment,
+provided the dataset is named precisely and conclusions remain within that scope. The
+manifest counts and checksums are the authority for the snapshot actually evaluated,
+because the exact upstream Fruits-360 release/commit date was not recorded.
 
 The source material contains controlled RGB images of produce varieties, including many
 adjacent or near-duplicate views. The project uses two clearly separated workflows.
@@ -436,6 +460,11 @@ grouped training.
 - Validation has historical project exposure, so a future grouped Validation leader is
   provisional until the one-time locked-Test evaluation.
 - Controlled, isolated-object imagery does not represent cluttered checkout scenes.
+- The source images come from the Fruits-360 100×100 classification snapshot. Their low
+  source resolution limits fine texture and defect information, and resizing them to
+  224×224 does not restore missing detail.
+- The exact upstream Fruits-360 release or commit date is not recorded; reproducibility
+  therefore relies on the saved manifest, row counts, and archive/checksum evidence.
 - Coverage of bags, hands, glare, occlusion, multiple items, unusual lighting, local
   varieties, damage, and ripeness variation is inadequate.
 - A closed 262-class classifier cannot identify unknown products without explicit
