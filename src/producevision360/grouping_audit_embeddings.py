@@ -23,6 +23,11 @@ from typing import Any, Callable, Sequence
 import numpy as np
 from PIL import Image
 
+from .phase1b_integrity import (
+    build_computational_identity,
+    validate_computational_identity,
+)
+
 
 ALLOWED_DEVELOPMENT_PREFIXES = ("Training/", "Validation/")
 
@@ -287,6 +292,8 @@ def generate_bounded_embedding_artifact(
     dataset_id: str,
     dataset_manifest_sha256: str,
     experiment_config: dict[str, Any],
+    configuration_path: str | Path,
+    orchestration_path: str | Path,
     batch_size: int = 64,
     progress: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
@@ -336,8 +343,29 @@ def generate_bounded_embedding_artifact(
         "embedding": matrix.astype(np.float32, copy=False),
     }
     _atomic_npz(output_npz, arrays)
+    ordered_digest = ordered_rows_sha256(
+        sample.row_ids, sample.image_paths, sample.encoded_labels
+    )
+    package_directory = Path(__file__).resolve().parent
+    source_paths = {
+        "embedding_producer": Path(__file__).resolve(),
+        "exact_grouping": package_directory / "exact_grouping.py",
+        "independent_oracle": package_directory / "exact_grouping_oracle.py",
+        "audit_runner": package_directory / "phase1b_grouping_audit.py",
+        "orchestration_notebook": Path(orchestration_path).resolve(),
+    }
+    computational_identity = build_computational_identity(
+        source_paths=source_paths,
+        configuration_file_sha256=sha256_file(configuration_path),
+        configuration_canonical_sha256=canonical_json_sha256(experiment_config),
+        development_manifest_sha256=dataset_manifest_sha256,
+        image_archive_sha256=archive_digest,
+        ordered_rows_sha256=ordered_digest,
+        model_weight_sha256=model_identity["weights_sha256"],
+        environment=facts,
+    )
     marker: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "BOUNDED_AUDIT_EMBEDDINGS_READY",
         "production_ready": False,
         "official_test_images_accessed": False,
@@ -346,9 +374,7 @@ def generate_bounded_embedding_artifact(
         "dataset_manifest_sha256": dataset_manifest_sha256,
         "archive_sha256": archive_digest,
         "rows": len(sample.row_ids),
-        "ordered_rows_sha256": ordered_rows_sha256(
-            sample.row_ids, sample.image_paths, sample.encoded_labels
-        ),
+        "ordered_rows_sha256": ordered_digest,
         "artifact_path": str(output_npz),
         "artifact_sha256": sha256_file(output_npz),
         "artifact_arrays": {
@@ -365,6 +391,7 @@ def generate_bounded_embedding_artifact(
         "environment": facts,
         "producer_source_sha256": _source_digest(),
         "configuration_sha256": canonical_json_sha256(experiment_config),
+        "computational_identity": computational_identity,
     }
     marker["artifact_identity"] = canonical_json_sha256(
         {key: value for key, value in marker.items() if key not in {"artifact_path"}}
@@ -379,6 +406,8 @@ def validate_embedding_artifact(
     marker_path: str | Path,
     expected_sample: DevelopmentSample,
     expected_identity: dict[str, Any] | None = None,
+    *,
+    allow_legacy_identity: bool = False,
 ) -> dict[str, Any]:
     """Reject stale, unsafe, incomplete, or identity-substituted artifacts."""
 
@@ -390,6 +419,13 @@ def validate_embedding_artifact(
         raise ValueError("Phase 1B artifact must not claim production readiness")
     if marker.get("official_test_images_accessed") is not False:
         raise ValueError("Embedding marker violates the official Test guard")
+    if marker.get("schema_version") == 2:
+        identity = marker.get("computational_identity")
+        if not isinstance(identity, dict):
+            raise ValueError("Embedding marker is missing computational identity")
+        validate_computational_identity(identity)
+    elif not allow_legacy_identity:
+        raise ValueError("Legacy embedding identity requires explicit reconciliation mode")
     if sha256_file(artifact_path) != marker.get("artifact_sha256"):
         raise ValueError("Embedding artifact digest mismatch")
     if expected_identity is not None:
