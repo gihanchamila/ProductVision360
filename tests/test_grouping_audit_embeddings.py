@@ -47,10 +47,14 @@ def _write_valid_artifact(root: Path, sample: DevelopmentSample):
 def test_artifact_identity_is_read_not_substituted(tmp_path: Path) -> None:
     sample = DevelopmentSample(("a", "b"), ("Training/C/a.jpg", "Validation/C/b.jpg"), (0, 0))
     artifact, marker_path, marker = _write_valid_artifact(tmp_path, sample)
-    assert validate_embedding_artifact(artifact, marker_path, sample, marker) == marker
+    assert validate_embedding_artifact(
+        artifact, marker_path, sample, marker, allow_legacy_identity=True
+    ) == marker
     wrong = DevelopmentSample(("a", "wrong"), sample.image_paths, sample.encoded_labels)
     with pytest.raises(ValueError, match="row identities"):
-        validate_embedding_artifact(artifact, marker_path, wrong, marker)
+        validate_embedding_artifact(
+            artifact, marker_path, wrong, marker, allow_legacy_identity=True
+        )
 
 
 def test_stale_corrupted_and_unsafe_artifacts_are_rejected(tmp_path: Path) -> None:
@@ -59,10 +63,14 @@ def test_stale_corrupted_and_unsafe_artifacts_are_rejected(tmp_path: Path) -> No
     stale = dict(marker)
     stale["configuration_sha256"] = "f" * 64
     with pytest.raises(ValueError, match="configuration_sha256"):
-        validate_embedding_artifact(artifact, marker_path, sample, stale)
+        validate_embedding_artifact(
+            artifact, marker_path, sample, stale, allow_legacy_identity=True
+        )
     artifact.write_bytes(artifact.read_bytes() + b"corruption")
     with pytest.raises(ValueError, match="digest"):
-        validate_embedding_artifact(artifact, marker_path, sample, marker)
+        validate_embedding_artifact(
+            artifact, marker_path, sample, marker, allow_legacy_identity=True
+        )
 
 
 def test_object_arrays_and_test_paths_are_forbidden(tmp_path: Path) -> None:
@@ -87,6 +95,15 @@ def test_object_arrays_and_test_paths_are_forbidden(tmp_path: Path) -> None:
     marker_path = tmp_path / "unsafe.json"
     marker_path.write_text(json.dumps(marker), encoding="utf-8")
     with pytest.raises((ValueError, TypeError)):
+        validate_embedding_artifact(
+            artifact, marker_path, sample, allow_legacy_identity=True
+        )
+
+
+def test_legacy_identity_is_rejected_without_explicit_reconciliation(tmp_path: Path) -> None:
+    sample = DevelopmentSample(("a",), ("Training/C/a.jpg",), (0,))
+    artifact, marker_path, _ = _write_valid_artifact(tmp_path, sample)
+    with pytest.raises(ValueError, match="Legacy embedding identity"):
         validate_embedding_artifact(artifact, marker_path, sample)
 
 
