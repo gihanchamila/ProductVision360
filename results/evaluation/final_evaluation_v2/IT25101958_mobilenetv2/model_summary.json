@@ -45,6 +45,8 @@
   "val_weighted_f1": 0.9993864662510049,
   "val_top3_accuracy": 0.9999639366727975,
   "numeric_variant_accuracy": 0.9999278733455949,
+  "latency_ms_b1": 84.18606299994735,
+  "model_size_mb": 13.653795,
   "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101958_mobilenetv2/final_model.keras",
   "head_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101958_mobilenetv2/final_head.keras",
   "limitations": [

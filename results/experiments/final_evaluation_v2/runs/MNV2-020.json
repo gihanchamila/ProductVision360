@@ -1,0 +1,52 @@
+{
+  "experiment_id": "MNV2-020",
+  "timestamp_utc": "2026-11-29T14:01:00+00:00",
+  "notebook": "IT25101958_MobileNetV2.ipynb",
+  "model": "MobileNetV2",
+  "it_number": "IT25101958",
+  "stage": "final",
+  "feature_set": "image_224_augmented",
+  "hyperparameters": {
+    "learning_rate": 0.001,
+    "dropout": 0.2,
+    "hidden_units": 0.0
+  },
+  "cv_macro_f1_mean": 0.9625266581404249,
+  "cv_macro_f1_std": 0.015563414228745017,
+  "val_accuracy": 0.9993869234375563,
+  "val_macro_f1": 0.9994693926069826,
+  "val_weighted_f1": 0.9993864662510049,
+  "val_top3_accuracy": 0.9999639366727975,
+  "train_seconds": 106.90736559200002,
+  "latency_ms_b1": 84.18606299994735,
+  "model_size_mb": 13.653795,
+  "notes": "CV-selected head; Test not loaded",
+  "val_metrics": {
+    "n_samples": 27729,
+    "accuracy": 0.9993869234375563,
+    "macro_precision": 0.9995151503445172,
+    "macro_recall": 0.9994402734906235,
+    "macro_f1": 0.9994693926069826,
+    "weighted_precision": 0.9994040781599042,
+    "weighted_recall": 0.9993869234375563,
+    "weighted_f1": 0.9993864662510049,
+    "top3_accuracy": 0.9999639366727975
+  },
+  "cv_summary": {
+    "cv_mean": 0.9625266581404249,
+    "cv_std": 0.015563414228745017,
+    "cv_folds": 5
+  },
+  "extra": {},
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "5.0.0",
+    "gpu": "none"
+  }
+}
