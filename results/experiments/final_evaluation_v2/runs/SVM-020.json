@@ -1,0 +1,41 @@
+{
+  "experiment_id": "SVM-020",
+  "timestamp_utc": "2026-11-29T12:57:50+00:00",
+  "notebook": "IT25102112_Linear_SVM.ipynb",
+  "model": "Linear SVM",
+  "it_number": "IT25102112",
+  "stage": "tuning",
+  "feature_set": "hog_hsv",
+  "hyperparameters": {
+    "clf__estimator__C": 0.01,
+    "pca__n_components": 256
+  },
+  "cv_macro_f1_mean": 0.7866470804199601,
+  "cv_macro_f1_std": 0.04836251372571563,
+  "val_accuracy": null,
+  "val_macro_f1": null,
+  "val_weighted_f1": null,
+  "val_top3_accuracy": null,
+  "train_seconds": 1454.4524563839996,
+  "latency_ms_b1": null,
+  "model_size_mb": null,
+  "notes": "resumable search rank 6",
+  "val_metrics": {},
+  "cv_summary": {
+    "cv_mean": 0.7866470804199601,
+    "cv_std": 0.04836251372571563,
+    "cv_folds": 5
+  },
+  "extra": {},
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "5.0.0",
+    "gpu": "none"
+  }
+}

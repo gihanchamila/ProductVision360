@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "model_key": "linear_svm",
+  "model": "Linear SVM",
+  "it_number": "IT25102112",
+  "family": "classical",
+  "feature_set": "hog_hsv",
+  "preprocessing_variants": [
+    {
+      "feature_set": "hog_hsv",
+      "cv_macro_f1_mean": 0.7920586744622679,
+      "cv_macro_f1_std": 0.04379514724980565
+    },
+    {
+      "feature_set": "hog",
+      "cv_macro_f1_mean": 0.5696516703373652,
+      "cv_macro_f1_std": 0.0782350588095081
+    }
+  ],
+  "configurations_trained": 8,
+  "selected_hyperparameters": {
+    "clf__estimator__C": 0.01,
+    "pca__n_components": 512
+  },
+  "cv_macro_f1_mean": 0.8335467858111547,
+  "cv_macro_f1_std": 0.033963051529499924,
+  "val_accuracy": 0.9936167910851456,
+  "val_macro_f1": 0.9944876290465979,
+  "val_weighted_f1": 0.9936017163267842,
+  "val_top3_accuracy": 0.9988099102023152,
+  "numeric_variant_accuracy": 0.9961051606621227,
+  "train_seconds": 1280.4959916049993,
+  "latency_ms_b1": 66.38298849975399,
+  "latency_ms_b64": 6.5389245781233285,
+  "model_size_mb": 10.391636,
+  "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25102112_linear_svm/final_model.joblib",
+  "limitations": [
+    "controlled video frames",
+    "frame-level folds can be optimistic",
+    "official Test does not prove real-store generalisation"
+  ]
+}

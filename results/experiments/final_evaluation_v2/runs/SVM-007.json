@@ -1,0 +1,51 @@
+{
+  "experiment_id": "SVM-007",
+  "timestamp_utc": "2026-11-29T09:24:37+00:00",
+  "notebook": "IT25102112_Linear_SVM.ipynb",
+  "model": "Linear SVM",
+  "it_number": "IT25102112",
+  "stage": "ablation",
+  "feature_set": "hog",
+  "hyperparameters": {
+    "pca__n_components": 256,
+    "clf__estimator__C": 1.0,
+    "clf__estimator__max_iter": 5000,
+    "clf__estimator__tol": 0.001
+  },
+  "cv_macro_f1_mean": 0.5696516703373652,
+  "cv_macro_f1_std": 0.0782350588095081,
+  "val_accuracy": null,
+  "val_macro_f1": null,
+  "val_weighted_f1": null,
+  "val_top3_accuracy": null,
+  "train_seconds": null,
+  "latency_ms_b1": null,
+  "model_size_mb": null,
+  "notes": "preprocessing ablation; baseline settings",
+  "val_metrics": {},
+  "cv_summary": {
+    "cv_mean": 0.5696516703373652,
+    "cv_std": 0.0782350588095081,
+    "cv_folds": 5,
+    "fold_scores": [
+      0.6184830297857591,
+      0.6694446936530083,
+      0.6051252075620032,
+      0.4723074742163254,
+      0.4828979464697295
+    ],
+    "fit_seconds_total": 6089.302618256002
+  },
+  "extra": {},
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "5.0.0",
+    "gpu": "none"
+  }
+}
