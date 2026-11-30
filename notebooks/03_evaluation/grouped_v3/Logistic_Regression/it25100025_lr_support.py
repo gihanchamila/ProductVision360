@@ -163,14 +163,14 @@ def initialize_run():
               'pca_fit':'all held-in rows, randomized SVD','selection':'mean_fold_macro_f1; tie by candidate id; all folds must finish below max_iter without ConvergenceWarning'}
     require(SOLVER=='lbfgs' and MAX_ITER>0,'Invalid experiment settings')
     require(re.fullmatch(r'[A-Za-z0-9_-]{1,64}',RUN_TAG) is not None,'RUN_TAG must be a simple filesystem-safe identifier')
-    # The readable prefix explains the experiment; the digest only prevents collisions.
-    RUN_ID = RUN_TAG+'__build-'+hashlib.sha256(canonical_json(CONFIG).encode()).hexdigest()[:12]
-    RUN = BASE/STAGE_KEY/STORE/PROTOCOL/RUN_ID
+    # Keep result paths short; full lineage remains in run_configuration.json.
+    RUN_ID = RUN_TAG+'-b'+hashlib.sha256(canonical_json(CONFIG).encode()).hexdigest()[:8]
+    RUN = BASE/'models'/'lr'/RUN_ID
     RUN.mkdir(parents=True,exist_ok=True)
     require(not (RUN/'LOGISTIC_REGRESSION_READY.json').exists(),'Completed run is immutable; choose a new RUN_TAG for a new experiment.')
     if (RUN/'run_configuration.json').exists(): require(read_json(RUN/'run_configuration.json')==CONFIG,'Run identity collision')
     else: atomic_json(RUN/'run_configuration.json',CONFIG)
-    SCRATCH = (Path('/content/ProduceVision360_runtime') if Path('/content').is_dir() else ROOT/'.runtime')/STAGE_KEY/RUN_ID
+    SCRATCH = (Path('/content/ProduceVision360_runtime') if Path('/content').is_dir() else ROOT/'.runtime')/'lr'/RUN_ID
     SCRATCH.mkdir(parents=True,exist_ok=True)
     SESSION = uuid.uuid4().hex
     PROCESS=psutil.Process()
