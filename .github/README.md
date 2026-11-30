@@ -10,7 +10,7 @@ snapshot**. The project began with a conventional frame-level experiment and the
 to a stricter grouped protocol after identifying the risk that visually similar frames
 of the same physical item could occur in different partitions.
 
-> **Status snapshot — 30 November 2026:** the original frame-level v2 experiment is
+> **Status snapshot  30 November 2026:** the original frame-level v2 experiment is
 > complete and retained as historical evidence. In the active grouped-v3 workflow, the
 > leakage audit, grouped partition, five-fold protocol, training-readiness gate,
 > Training/Validation indexes, and HOG/HSV feature store are complete. Grouped-v3 model
@@ -70,16 +70,16 @@ partitions.
 ## Proposed solution
 
 ProduceVision360 is a prototype image-classification application for smart-retail
-decision support. A user uploads—or, in a future checkout interface, captures—a
+decision support. A user uploadsor, in a future checkout interface, capturesa
 photograph containing one clearly visible produce item. The inference pipeline:
 
-1. checks that the supplied value is a supported image input and attempts to decode it;
-2. corrects EXIF orientation and converts the image to RGB;
-3. resizes and white-letterboxes it to `224 × 224` pixels;
-4. applies the feature extraction or model-specific preprocessing required by the
+1. Checks that the supplied value is a supported image input and attempts to decode it;
+2. Corrects EXIF orientation and converts the image to RGB;
+3. Resizes and white-letterboxes it to `224 × 224` pixels;
+4. Applies the feature extraction or model-specific preprocessing required by the
    selected model;
-5. calculates class scores; and
-6. returns the predicted class, its score, and the top three suggestions for user
+5. Calculates class scores; and
+6. Returns the predicted class, its score, and the top three suggestions for user
    confirmation.
 
 For probabilistic classifiers and CNN softmax outputs, the displayed scores are class
