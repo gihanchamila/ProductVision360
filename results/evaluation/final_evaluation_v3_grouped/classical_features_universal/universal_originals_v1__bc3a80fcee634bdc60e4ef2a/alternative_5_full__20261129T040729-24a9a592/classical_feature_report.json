@@ -1,0 +1,576 @@
+{
+  "schema_version": 2,
+  "status": "READY",
+  "workflow_id": "final_evaluation_v3_grouped",
+  "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+  "protocol_id": "alternative_5_full__20261129T040729-24a9a592",
+  "feature_directory": "data/features/final_evaluation_v3_grouped/classical_universal/universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+  "feature_index": "data/features/final_evaluation_v3_grouped/classical_universal/universal_originals_v1__bc3a80fcee634bdc60e4ef2a/feature_index.parquet",
+  "feature_index_sha256": "c7ad7a06324781f72619d5ff651d2b458e8e9988311f30b987fb50ccaf4dc51a",
+  "feature_store_configuration_sha256": "73d21b0d3783f81d4fe334c9cc314d7502cfa05b40f37c506c8218ff53ece2f2",
+  "protocol_marker_sha256": "eefaacf8965761fa28e91fb3fa48fe101af2e3107e1d174b1308bc5bbbf6e2a0",
+  "protocol_manifest_sha256": "0e804f3215a50280684e1105059569be45742944814a15b32ca5981ea82ae616",
+  "protocol_manifest": "results/evaluation/final_evaluation_v3_grouped/cv_protocol/alternative_5_full__20261129T040729-24a9a592/cv_protocol_manifest.parquet",
+  "source_sha256": {
+    "final_evaluation_v3_grouped_training_index.parquet": "5e080c16b4168b4c72bf5ab232bf77df3c76c71dd0633515243793792fa29c42",
+    "final_evaluation_v3_grouped_validation_index.parquet": "de7872cdbe95c5751008bcc4aa085503dd5a5a7fbfdc9fd2869b280345e38baa",
+    "final_evaluation_v3_grouped_manifest.csv": "2733ff192493b19f385ecb1cfeef073a313f0161b6e2a51a15d3c923e8f43a8c",
+    "TRAINING_INDEX_READY.json": "9225375bf93a0f503d62f759a9e7239acb24c9ebeea01f4b1fdb29f61dab8d46",
+    "class_fold_distribution.csv": "3d78705a98333f9dad1cbb80ea37c8d03513840043881f7bfd437e1b8c684afe"
+  },
+  "archive_sha256": {
+    "ProduceVision360_group_pipeline_images.zip": "17d422ab81d9364d4dbcf16767323ba4ed2ddda187fcc37cc60e7550ae5bc396",
+    "IT25102112_hog_feature_engineering.zip": "acd24e44e19071692f770f660983acac7c75d03651dc920b6f6fc4f69b8d5589"
+  },
+  "upstream_image_archive_digest_anchor": null,
+  "training_originals": 110075,
+  "validation_originals": 28567,
+  "total_rows": 138642,
+  "classes": 262,
+  "training_groups": 74323,
+  "hog_dimensions": 4356,
+  "hsv_dimensions": 512,
+  "combined_dimensions": 4868,
+  "storage_dtype": "float16",
+  "shard_size": 2048,
+  "shard_count": 68,
+  "shards": [
+    {
+      "shard": "shards/training/shard_00000.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "82a60cdf060e67a67b22f63e039d05791bcec49d127300288359b768fc9b5f58",
+      "bytes": 14389096
+    },
+    {
+      "shard": "shards/training/shard_00001.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "11b8e8edeb7096d3fddade8cdf1b5dbfec0773eb9dd47e555297fb4a9f86474c",
+      "bytes": 14654100
+    },
+    {
+      "shard": "shards/training/shard_00002.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "299905e1077a982cf15b7ff55818bfd3656c760125bd2b7cb99cbd37ab2c50be",
+      "bytes": 13535307
+    },
+    {
+      "shard": "shards/training/shard_00003.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "b3452b6b7679ed4078e6ded0df69a8cfe39797d1d58aa3bd1a049137905d7ec5",
+      "bytes": 14743835
+    },
+    {
+      "shard": "shards/training/shard_00004.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "7dbebe9bea4de26cc9126062d40632c1bb83a296ba20a37f26974fb39186e080",
+      "bytes": 15113607
+    },
+    {
+      "shard": "shards/training/shard_00005.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "a829a515f6d1009d473a2bbe4ad4a116ea19438fb04c60616c677e5122b7fcfe",
+      "bytes": 14240988
+    },
+    {
+      "shard": "shards/training/shard_00006.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "0b694633f0499893230f49c4ac02c814f16a61c883823183ffa61a8bab3848bd",
+      "bytes": 10349014
+    },
+    {
+      "shard": "shards/training/shard_00007.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "779540c4d76fac7ba541816b2e0d1e8d2086119ef39716a9afb9d50e30a53a9c",
+      "bytes": 13446735
+    },
+    {
+      "shard": "shards/training/shard_00008.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "d36f3ffcc1dd977cf3696578471e12d014b38cac1410b8c8bc61bf5313c23783",
+      "bytes": 13272551
+    },
+    {
+      "shard": "shards/training/shard_00009.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "65d78f052e9e648bdd845632c5347548cdfe4e7a84699b891a43129d4503448e",
+      "bytes": 13696239
+    },
+    {
+      "shard": "shards/training/shard_00010.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "057c113fd755aaa4bd5d1d39463778bfdef73486d234048913ce9f74832cab48",
+      "bytes": 14623247
+    },
+    {
+      "shard": "shards/training/shard_00011.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "98563aed6af1418f3378e7a9580959872f6054225c084e9c258c02305d56a5f5",
+      "bytes": 14543052
+    },
+    {
+      "shard": "shards/training/shard_00012.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "aec565c758abb222ba7e7467dfa16129af3d2546f5bedaa1ae93340008a526a9",
+      "bytes": 13983025
+    },
+    {
+      "shard": "shards/training/shard_00013.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "b18bfe36dcd9e67a3af92d27a659debc6eeab522ebc134ece09df198e3c6ad99",
+      "bytes": 12565730
+    },
+    {
+      "shard": "shards/training/shard_00014.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "dff24940dde74bd97634cc3f9d0bdeb6159611016e143aa3c307ab4d708b1672",
+      "bytes": 11423745
+    },
+    {
+      "shard": "shards/training/shard_00015.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "aa552f1065ebad10cb1cef3c9d33dd1b227f2dcf7f68a69dc5f56c2fd18750a5",
+      "bytes": 10582027
+    },
+    {
+      "shard": "shards/training/shard_00016.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "18acdd0ef7c055d3f0bed561fafe72273b8beef010dea656bafa2032b4c0abaa",
+      "bytes": 12204548
+    },
+    {
+      "shard": "shards/training/shard_00017.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "8b08b08375ba56aa5da27bdd7525c9d4251d4dd0d91beb67cea0cab3d62a29aa",
+      "bytes": 14204270
+    },
+    {
+      "shard": "shards/training/shard_00018.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "9da8be4d0dd0fc5573694b1394dea558d75e9b978efdef5d971a95c91c116e9f",
+      "bytes": 14504004
+    },
+    {
+      "shard": "shards/training/shard_00019.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "4aa1c902d8ef062f4d764c00c97f0328036ae5065fb2abefa5c4cc895558af22",
+      "bytes": 14389691
+    },
+    {
+      "shard": "shards/training/shard_00020.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "150ff61703c17d18dfdc2585b84bff446a7c1181ae9e721a81445237d8049ffe",
+      "bytes": 14986341
+    },
+    {
+      "shard": "shards/training/shard_00021.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "dee83f5bb550ea5f90f708cb22700835992cf1e7e367770ac7d5ae088ed9b052",
+      "bytes": 14479690
+    },
+    {
+      "shard": "shards/training/shard_00022.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "10b7eb122f88f6eeace3043aa5114e85765c94219a6222fd84adf5d1e5501ffd",
+      "bytes": 14629512
+    },
+    {
+      "shard": "shards/training/shard_00023.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "3d5f8b339b7559842d29f28646a3866fd91eea4abee260864072af7c2b0dcfd7",
+      "bytes": 13984268
+    },
+    {
+      "shard": "shards/training/shard_00024.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "1cc3fdad016cb59d9a8d47a7e214eba9a1c16917f0e3e4acd769427de0694ec6",
+      "bytes": 14982133
+    },
+    {
+      "shard": "shards/training/shard_00025.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "d894a0a29e60ebdb2e509dca0b6767a0b96713188b7b69ef2bced85e0789dfa4",
+      "bytes": 14801917
+    },
+    {
+      "shard": "shards/training/shard_00026.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "284b7325d0260b6b6f4452a7c84a0b9b562a42c84220b6021229c604450b121b",
+      "bytes": 15019257
+    },
+    {
+      "shard": "shards/training/shard_00027.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "32bfe60d4703bd37a989f824b75d146919dea153bcbd09d7a3870e6d93951d44",
+      "bytes": 13837771
+    },
+    {
+      "shard": "shards/training/shard_00028.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "d0203772cb6f5dda36313f915debc6c75d48ad4c6254d1df3d6a7a5d1c51fda3",
+      "bytes": 14316932
+    },
+    {
+      "shard": "shards/training/shard_00029.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "5e7d2d99f83abac1d52055974697c820b7cc949da334c3d93c6fd3f36462a073",
+      "bytes": 14336660
+    },
+    {
+      "shard": "shards/training/shard_00030.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "61363b3d9560bb9b7ca920b2254d4d3f1e4e5b376daca143d7e51484fbe7de0b",
+      "bytes": 14082495
+    },
+    {
+      "shard": "shards/training/shard_00031.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "4136663c3e45460d1226fe2eb381101f4e3e8576bd192ae68940c430f626500a",
+      "bytes": 14009476
+    },
+    {
+      "shard": "shards/training/shard_00032.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "997e8ff2d1838e9a11f369cbfe47b6c479fa450239824a2b9be24b85022d3148",
+      "bytes": 14831722
+    },
+    {
+      "shard": "shards/training/shard_00033.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "d72bdf628c42e4d71839402972f2ce0bdc3acff05bcaf612854805ad1a8c487c",
+      "bytes": 14239565
+    },
+    {
+      "shard": "shards/training/shard_00034.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "01c32ef3e4dd7072a41cb4d69c7031ac23427047b970bf5da2b82acb4d947001",
+      "bytes": 14939881
+    },
+    {
+      "shard": "shards/training/shard_00035.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "ab09ceb1ff488dfa66431ddb3df5f33e9e482bef78dc47f89aa5ccbc73c464ee",
+      "bytes": 13935832
+    },
+    {
+      "shard": "shards/training/shard_00036.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "d48120a8c459940b605092a95994c08efbe2c387ee2be5954e6ee98df0a79488",
+      "bytes": 13845459
+    },
+    {
+      "shard": "shards/training/shard_00037.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "8c432732a77497fbd581a82dc316a715d4eb29b96578cbb7ecb34dd2ea81ae18",
+      "bytes": 14494853
+    },
+    {
+      "shard": "shards/training/shard_00038.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "24e4d835322a038ef1e7800defa33168239a5f15317685eafe63105a3b16dca6",
+      "bytes": 14692365
+    },
+    {
+      "shard": "shards/training/shard_00039.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "aba357ef6228e4343b65725eae09899c2b9402943a919a45c7ec30c4f00a4894",
+      "bytes": 14335379
+    },
+    {
+      "shard": "shards/training/shard_00040.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "85ae1a1a8c84bde99d0d6c9c46cc30858518b93a0d3e7d4385ca9f05c40d3397",
+      "bytes": 13865803
+    },
+    {
+      "shard": "shards/training/shard_00041.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "df21257dfc6b71c849d3ebd13f7fead71cad854bbba06f4fdf4720b05d00c677",
+      "bytes": 14364024
+    },
+    {
+      "shard": "shards/training/shard_00042.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "76dd784e3c5b12634455ea828d1f2e7af69f2337268b7d170adb17cbe0b173fb",
+      "bytes": 13457411
+    },
+    {
+      "shard": "shards/training/shard_00043.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "1de7ed8bbc5556425de0b7bfdaf7ad178d0ca3b2dc69ad18a1f3696bc164b59a",
+      "bytes": 14413948
+    },
+    {
+      "shard": "shards/training/shard_00044.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "c991b0886dcd36c2f1d2bcd1c82c2ced94dfffb7f2d428a1f25328efe2c7c9f1",
+      "bytes": 13161136
+    },
+    {
+      "shard": "shards/training/shard_00045.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "fdba21267b0a5dda5d00ffe6a9895c223f61893203174145b18f2594f3761d41",
+      "bytes": 14173175
+    },
+    {
+      "shard": "shards/training/shard_00046.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "bc0c4dec75d29fe2e7b3aab62f303498e01d22b649e7b36ec86a59e4e0cd2a8c",
+      "bytes": 12124928
+    },
+    {
+      "shard": "shards/training/shard_00047.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "dce8035f41034c823871c6aa774f62d370077bd2077b0fa12f3b8879e53bf378",
+      "bytes": 13925734
+    },
+    {
+      "shard": "shards/training/shard_00048.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "a95a3d93d4a783e690b0f1b86a618102a5b7b6551b1a570a86f193d9c94db5e3",
+      "bytes": 14521875
+    },
+    {
+      "shard": "shards/training/shard_00049.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "2a9f2f414f9ab0891d627bd660fa82d8d3d3789f562fb9e585a410fa3591821a",
+      "bytes": 14684741
+    },
+    {
+      "shard": "shards/training/shard_00050.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "052b3f87518ba0663edee11c8d76e65f54106b6fb3dcef176dd39e4440c35b89",
+      "bytes": 14181267
+    },
+    {
+      "shard": "shards/training/shard_00051.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "bd23e168c93b0a1fdf3760d7f6beaf6f79f63105489815cd421acf7454a81765",
+      "bytes": 14444503
+    },
+    {
+      "shard": "shards/training/shard_00052.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "c1180e7114bd97c9591b87e40f47a788b012577308288c4438a338c535f539e0",
+      "bytes": 14400111
+    },
+    {
+      "shard": "shards/training/shard_00053.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 1531,
+      "sha256": "3ac5707ed59a0b2c2f14fdae3e0844351514b27146c8816ec51a10e6e86d9976",
+      "bytes": 10392826
+    },
+    {
+      "shard": "shards/validation/shard_00000.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "d4273f9d163d5cb26c2e702d1a0ad7c0b41c84da5ed0833da14051babd853f1b",
+      "bytes": 14391613
+    },
+    {
+      "shard": "shards/validation/shard_00001.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "a0ed02dc657fe7e162ca76c3b943530d3146885e2769d8e15cd01da866b3fc05",
+      "bytes": 13129657
+    },
+    {
+      "shard": "shards/validation/shard_00002.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "462cb1feafbf2383c80a701500794687a302b83411b848dbd346a944dbd5d7f2",
+      "bytes": 13868195
+    },
+    {
+      "shard": "shards/validation/shard_00003.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "80c563414d388bbaace46fd76c26577e445d4d866f3b0379b8966e39e514e7fe",
+      "bytes": 12750657
+    },
+    {
+      "shard": "shards/validation/shard_00004.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "a9e400ebba1931b5ea810013fb283bbfe2108043e2df23e86aa6d50034aef683",
+      "bytes": 12892652
+    },
+    {
+      "shard": "shards/validation/shard_00005.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "12b0fe26babdc715ca69e9bc9e70693a82a2ea343633d4052d0cc9c85a1ecb16",
+      "bytes": 14603266
+    },
+    {
+      "shard": "shards/validation/shard_00006.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "9a14ac5b161f697ac7a565163f4045480aa1ededa855cf62fbaf2cd444ecaab1",
+      "bytes": 14723928
+    },
+    {
+      "shard": "shards/validation/shard_00007.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "0a77a68f7b840317c3355ec683918b7ec49a7ca9df87b49094b1b3f5c0e43911",
+      "bytes": 14186446
+    },
+    {
+      "shard": "shards/validation/shard_00008.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "6df44cef2a15ea75086610c8f5227a896791d58091a399eb822105ae72b05268",
+      "bytes": 14433264
+    },
+    {
+      "shard": "shards/validation/shard_00009.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "716eaf9cead7ab3f83b8ecb405555608a948542197c84668c1aeb5a5b9c23e3e",
+      "bytes": 14265508
+    },
+    {
+      "shard": "shards/validation/shard_00010.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "aff17d2f6de142f94f3ca33683d9ebd30ea550292ca698743b0d38b97a5b307e",
+      "bytes": 14266302
+    },
+    {
+      "shard": "shards/validation/shard_00011.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "83407064edcb51662c66c50f5370b26c2b42170151e7d7787f4e93e01dcaaa41",
+      "bytes": 13718268
+    },
+    {
+      "shard": "shards/validation/shard_00012.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 2048,
+      "sha256": "947417510d636ef63afbc799134ccf8e0e282a47b24ea4058907d30b80cd0367",
+      "bytes": 13708940
+    },
+    {
+      "shard": "shards/validation/shard_00013.npz",
+      "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+      "rows": 1943,
+      "sha256": "0a91e3233b3a4b363c79311efc31ef2d3dbc7b9993eec50181f25295cb5efcfc",
+      "bytes": 13537475
+    }
+  ],
+  "reused_shards_this_run": 0,
+  "hog_compatibility": {
+    "sample_count": 40,
+    "sample_paths": [
+      "Training/Cherry 5/r0_128_100.jpg",
+      "Training/Cauliflower 1/124_100.jpg",
+      "Training/Avocado Black 1/r2_68_100.jpg",
+      "Training/Ginger 2/r2_170_100.jpg",
+      "Training/Apple Red 3/179_100.jpg",
+      "Training/Nectarine Flat 2/r2_45_100.jpg",
+      "Training/Peach Flat 1/225_100.jpg",
+      "Training/Tangelo 1/153_100.jpg",
+      "Training/Mushroom champignon 1/r2_173_100.jpg",
+      "Training/Apple Golden 1/r_286_100.jpg",
+      "Training/Apple Red Delicious 1/145_100.jpg",
+      "Training/Orange 3/r0_40_100.jpg",
+      "Training/Avocado Green 1/r1_176_100.jpg",
+      "Training/Raspberry 5/r0_288_100.jpg",
+      "Training/Pear 2/r2_219_100.jpg",
+      "Training/Pear 6/r1_14_100.jpg",
+      "Training/Apple 10/r2_68_100.jpg",
+      "Validation/Quince 2/r1_236_100.jpg",
+      "Training/Grape Blue 1/r_209_100.jpg",
+      "Training/Pineapple 1/r_0_100.jpg",
+      "Training/Cactus fruit red 1/r0_50_100.jpg",
+      "Training/Cherry Wax Black 1/84_100.jpg",
+      "Training/Apple 10/r1_172_100.jpg",
+      "Training/Quince 4/r0_314_100.jpg",
+      "Validation/Peach 2/r_296_100.jpg",
+      "Validation/Corn 1/r2_33_100.jpg",
+      "Training/Walnut 1/166_100.jpg",
+      "Training/Tomato Cherry Orange 1/r1_152_100.jpg",
+      "Training/Cherry Wax Red 3/r1_93_100.jpg",
+      "Training/Grape pink 2/r2_144_100.jpg",
+      "Validation/Apple Crimson Snow 1/r_154_100.jpg",
+      "Validation/Tomato 5/r1_138_100.jpg",
+      "Training/Peach Flat 1/218_100.jpg",
+      "Training/Peach 2/r2_64_100.jpg",
+      "Validation/Mushroom champignon 2/r1_209_100.jpg",
+      "Training/Onion 2/r0_293_100.jpg",
+      "Validation/Cherry 5/r0_205_100.jpg",
+      "Validation/Pear 11/r2_158_100.jpg",
+      "Training/Peach 4/r0_18_100.jpg",
+      "Training/Avocado 2/59_100.jpg"
+    ],
+    "max_mae": 0.0,
+    "mean_mae": 0.0,
+    "threshold": 0.001
+  },
+  "test_images_decoded": false,
+  "models_trained": false,
+  "fitted_preprocessing": false,
+  "physical_specimen_independence_certified": false,
+  "limitations": [
+    "Historical HOG equality checked on 40 deterministic samples, not all rows.",
+    "Proxy groups do not certify specimen independence.",
+    "Source archives are copied opaquely; official Test images are not decoded.",
+    "No compatibility with legacy quota-based feature readers is claimed.",
+    "No recognized image archive digest field in Notebook 06 marker; current archive fingerprint recorded, not an independently verified upstream image-byte identity."
+  ],
+  "generated_at_utc": "2026-11-29T04:57:16.295309+00:00"
+}
