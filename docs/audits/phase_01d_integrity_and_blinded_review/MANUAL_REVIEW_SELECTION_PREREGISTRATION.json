@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "PREREGISTERED_SELECTION_NOT_RENDERED",
+  "seed": 20261201,
+  "source_embedding_sha256": "ebf9e9233ee85068d81936c4c14bef3101ddfe477dc451e74bc1607aeb0b7f02",
+  "plan": {
+    "primary_cosine": 0.98,
+    "primary_dhash_radius": 2,
+    "large_component_endpoint_census_threshold": 50,
+    "targets": {
+      "adjacent_sequence": 18,
+      "bridge_edge": 24,
+      "cosine_0975_vs_0980": 12,
+      "cosine_0980_vs_0985": 12,
+      "cross_label_candidate": 18,
+      "dhash_radius_0_vs_2": 12,
+      "dhash_radius_2_vs_4": 12,
+      "direct_accepted_edge": 18
+    },
+    "selection": "deterministic round-robin across label, component-size band, cosine band, and dHash distance; global unordered-pair deduplication",
+    "cross_label_eligibility": "different labels AND dHash <=2 AND cosine >=0.980"
+  },
+  "eligible_counts": {
+    "adjacent_sequence": 12424,
+    "bridge_edge": 2393,
+    "cosine_0975_vs_0980": 10532,
+    "cosine_0980_vs_0985": 11583,
+    "cross_label_candidate": 0,
+    "dhash_radius_0_vs_2": 18420,
+    "dhash_radius_2_vs_4": 10315,
+    "direct_accepted_edge": 27977,
+    "large_component_endpoint_census": 30
+  },
+  "selected_counts": {
+    "adjacent_sequence": 18,
+    "bridge_edge": 24,
+    "cosine_0975_vs_0980": 12,
+    "cosine_0980_vs_0985": 12,
+    "cross_label_candidate": 0,
+    "dhash_radius_0_vs_2": 12,
+    "dhash_radius_2_vs_4": 12,
+    "direct_accepted_edge": 18,
+    "large_component_endpoint_census": 30
+  },
+  "selected_label_counts": {
+    "adjacent_sequence": 12,
+    "bridge_edge": 15,
+    "cosine_0975_vs_0980": 10,
+    "cosine_0980_vs_0985": 10,
+    "cross_label_candidate": 0,
+    "dhash_radius_0_vs_2": 12,
+    "dhash_radius_2_vs_4": 9,
+    "direct_accepted_edge": 17,
+    "large_component_endpoint_census": 17
+  },
+  "total_selected": 138,
+  "pair_salt_sha256": "5960bd9f7dce8059b4338c454bfa3b570c5bf0e163a48e11907302310424eb0e",
+  "cross_label_zero_reason": "The frozen bounded diagnostics contain zero different-label pairs satisfying dHash <=2 and cosine >=0.980; no cases were invented.",
+  "human_review_status": "PENDING",
+  "threshold_approved": false
+}
