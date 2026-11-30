@@ -8,6 +8,7 @@
 
 # Ignore heavy data formats
 *.csv
+!docs/audits/phase_01c_scientific_evidence_review/*.csv
 *.parquet
 *.jsonl
 *.h5
