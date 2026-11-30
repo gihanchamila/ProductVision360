@@ -804,11 +804,12 @@ def prepare_run(project_root: Path, run_id: str) -> dict[str, Any]:
         "manual_review_status": "PENDING",
     }
     _write_json(output_root / "PREREGISTRATION.json", preregistration)
-    preflight["status"] = (
-        "READY_FOR_REVIEW_BEFORE_EXECUTION"
-        if supported and available["images_archive"]
-        else "BLOCKED_ENVIRONMENT_OR_ARCHIVE"
-    )
+    if not available["images_archive"]:
+        preflight["status"] = "BLOCKED_MISSING_IMAGES_ARCHIVE"
+    elif not supported:
+        preflight["status"] = "BLOCKED_UNSUPPORTED_AUDIT_ENVIRONMENT"
+    else:
+        preflight["status"] = "READY_FOR_REVIEW_BEFORE_EXECUTION"
     preflight["selection"] = selection
     preflight["disk_free_bytes"] = shutil.disk_usage(output_root).free
     _write_json(output_root / "PREFLIGHT.json", preflight)
