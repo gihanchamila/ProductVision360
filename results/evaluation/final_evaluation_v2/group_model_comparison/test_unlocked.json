@@ -1,0 +1,5 @@
+{
+  "created_utc": "2026-11-29T14:02:07+00:00",
+  "selection_sha256": "732560b9821d3b46f49143e5cdfa252645c010e38746fbfd5e5cf68b7952abc5",
+  "statement": "Selection was locked before Test materialization."
+}

@@ -1,0 +1,24 @@
+{
+  "selected_model": "Logistic Regression",
+  "selection_basis": "Validation macro-F1; models within tolerance tie-broken by latency then size",
+  "test_macro_f1": 0.9596310481208561,
+  "test_top3_accuracy": 0.9851502294570958,
+  "limitations": [
+    "Fruits-360 uses isolated objects and controlled backgrounds.",
+    "Classic Training/Test can contain frames of the same physical objects.",
+    "Random frame-level CV can be optimistic because adjacent frames are similar.",
+    "Numeric-suffix-collapsed accuracy is not a full produce-superclass metric.",
+    "Real checkout deployment requires object-level, local-produce, lighting, bag, hand, and glare tests."
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "5.0.0",
+    "gpu": "none"
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-29T14:02:03+00:00",
+  "selection_data": "Validation only; Test had not been materialized or scored",
+  "primary_metric": "macro_f1",
+  "tie_tolerance": 0.005,
+  "tie_breakers": [
+    "latency_ms_b1",
+    "model_size_mb"
+  ],
+  "selected_model_key": "logistic_regression",
+  "selected_model": "Logistic Regression",
+  "best_quality_model": "EfficientNet-B0",
+  "fastest_model": "Logistic Regression",
+  "smallest_model": "Logistic Regression",
+  "validation_macro_f1": 0.9981687086403872,
+  "comparison_rows": [
+    {
+      "schema_version": 1,
+      "model_key": "logistic_regression",
+      "model": "Logistic Regression",
+      "it_number": "IT25100025",
+      "family": "classical",
+      "feature_set": "hog_hsv",
+      "preprocessing_variants": [
+        {
+          "feature_set": "hog_hsv",
+          "cv_macro_f1_mean": 0.844833119186422,
+          "cv_macro_f1_std": 0.04500829728270488
+        },
+        {
+          "feature_set": "hog",
+          "cv_macro_f1_mean": 0.6865570279081881,
+          "cv_macro_f1_std": 0.0746313658737827
+        }
+      ],
+      "configurations_trained": 6,
+      "selected_hyperparameters": {
+        "clf__C": 0.1,
+        "pca__n_components": 512
+      },
+      "cv_macro_f1_mean": 0.8648157528393103,
+      "cv_macro_f1_std": 0.03770685421152024,
+      "val_accuracy": 0.9979083270222511,
+      "val_macro_f1": 0.9981687086403872,
+      "val_weighted_f1": 0.9979063690572912,
+      "val_top3_accuracy": 0.9997836200367846,
+      "numeric_variant_accuracy": 0.9988099102023152,
+      "train_seconds": 209.18158524299997,
+      "latency_ms_b1": 10.821522000014738,
+      "latency_ms_b64": 5.9228800156247985,
+      "model_size_mb": 10.383551,
+      "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25100025_logistic_regression/final_model.joblib",
+      "limitations": [
+        "controlled video frames",
+        "frame-level folds can be optimistic",
+        "official Test does not prove real-store generalisation"
+      ],
+      "selected_epochs": NaN,
+      "head_path": NaN,
+      "within_quality_tie": true,
+      "selection_rank": 1
+    },
+    {
+      "schema_version": 1,
+      "model_key": "mobilenetv2",
+      "model": "MobileNetV2",
+      "it_number": "IT25101958",
+      "family": "cnn",
+      "feature_set": "224x224 RGB with model-specific ImageNet preprocessing",
+      "preprocessing_variants": [
+        {
+          "variant": "ImageNet preprocessing + originals",
+          "n_samples": 27729,
+          "accuracy": 0.9997114933823794,
+          "macro_precision": 0.9997536915053915,
+          "macro_recall": 0.9996382344795561,
+          "macro_f1": 0.9996926425248368,
+          "weighted_precision": 0.9997151264402537,
+          "weighted_recall": 0.9997114933823794,
+          "weighted_f1": 0.9997111328383141,
+          "top3_accuracy": 1.0
+        },
+        {
+          "variant": "ImageNet preprocessing + offline augmentation",
+          "n_samples": 27729,
+          "accuracy": 0.9993869234375563,
+          "macro_precision": 0.9995151503445172,
+          "macro_recall": 0.9994402734906235,
+          "macro_f1": 0.9994693926069826,
+          "weighted_precision": 0.9994040781599042,
+          "weighted_recall": 0.9993869234375563,
+          "weighted_f1": 0.9993864662510049,
+          "top3_accuracy": 0.9999639366727975
+        }
+      ],
+      "configurations_trained": 6,
+      "selected_hyperparameters": {
+        "learning_rate": 0.001,
+        "dropout": 0.2,
+        "hidden_units": 0.0
+      },
+      "cv_macro_f1_mean": 0.9625266581404249,
+      "cv_macro_f1_std": 0.015563414228745017,
+      "val_accuracy": 0.9993869234375563,
+      "val_macro_f1": 0.9994693926069826,
+      "val_weighted_f1": 0.9993864662510049,
+      "val_top3_accuracy": 0.9999639366727975,
+      "numeric_variant_accuracy": 0.9999278733455949,
+      "train_seconds": NaN,
+      "latency_ms_b1": 84.18606299994735,
+      "latency_ms_b64": NaN,
+      "model_size_mb": 13.653795,
+      "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101958_mobilenetv2/final_model.keras",
+      "limitations": [
+        "frozen features",
+        "controlled video frames",
+        "official Test does not prove unseen-object or real-store generalisation"
+      ],
+      "selected_epochs": 15.0,
+      "head_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101958_mobilenetv2/final_head.keras",
+      "within_quality_tie": true,
+      "selection_rank": 2
+    },
+    {
+      "schema_version": 1,
+      "model_key": "efficientnet_b0",
+      "model": "EfficientNet-B0",
+      "it_number": "IT25100874",
+      "family": "cnn",
+      "feature_set": "224x224 RGB with model-specific ImageNet preprocessing",
+      "preprocessing_variants": [
+        {
+          "variant": "ImageNet preprocessing + originals",
+          "n_samples": 27729,
+          "accuracy": 0.9999278733455949,
+          "macro_precision": 0.9999462396733795,
+          "macro_recall": 0.9999455131536288,
+          "macro_f1": 0.9999456835641024,
+          "weighted_precision": 0.9999283813049723,
+          "weighted_recall": 0.9999278733455949,
+          "weighted_f1": 0.9999278716159143,
+          "top3_accuracy": 1.0
+        },
+        {
+          "variant": "ImageNet preprocessing + offline augmentation",
+          "n_samples": 27729,
+          "accuracy": 0.9999639366727975,
+          "macro_precision": 0.9999743839336032,
+          "macro_recall": 0.9999727371864776,
+          "macro_f1": 0.9999734685772608,
+          "weighted_precision": 0.9999641787085506,
+          "weighted_recall": 0.9999639366727975,
+          "weighted_f1": 0.9999639327558507,
+          "top3_accuracy": 1.0
+        }
+      ],
+      "configurations_trained": 5,
+      "selected_hyperparameters": {
+        "learning_rate": 0.001,
+        "dropout": 0.2,
+        "hidden_units": 0.0
+      },
+      "cv_macro_f1_mean": 0.9769629449360323,
+      "cv_macro_f1_std": 0.012325271888313142,
+      "val_accuracy": 0.9999639366727975,
+      "val_macro_f1": 0.9999734685772608,
+      "val_weighted_f1": 0.9999639327558507,
+      "val_top3_accuracy": 1.0,
+      "numeric_variant_accuracy": 1.0,
+      "train_seconds": 97.64800020799976,
+      "latency_ms_b1": 93.39336999983061,
+      "latency_ms_b64": 40.44473658595393,
+      "model_size_mb": 21.077735,
+      "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25100874_efficientnet_b0/final_model.keras",
+      "limitations": [
+        "frozen features",
+        "controlled video frames",
+        "official Test does not prove unseen-object or real-store generalisation"
+      ],
+      "selected_epochs": 15.0,
+      "head_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25100874_efficientnet_b0/final_head.keras",
+      "within_quality_tie": true,
+      "selection_rank": 3
+    },
+    {
+      "schema_version": 1,
+      "model_key": "resnet50",
+      "model": "ResNet50",
+      "it_number": "IT25102050",
+      "family": "cnn",
+      "feature_set": "224x224 RGB with model-specific ImageNet preprocessing",
+      "preprocessing_variants": [
+        {
+          "variant": "ImageNet preprocessing + originals",
+          "n_samples": 27729,
+          "accuracy": 0.9998918100183923,
+          "macro_precision": 0.9998881128976954,
+          "macro_recall": 0.9998045755679343,
+          "macro_f1": 0.9998438481788048,
+          "weighted_precision": 0.9998936686012126,
+          "weighted_recall": 0.9998918100183923,
+          "weighted_f1": 0.9998913986485811,
+          "top3_accuracy": 1.0
+        },
+        {
+          "variant": "ImageNet preprocessing + offline augmentation",
+          "n_samples": 27729,
+          "accuracy": 0.9995672400735692,
+          "macro_precision": 0.9996913034653285,
+          "macro_recall": 0.9996704688382018,
+          "macro_f1": 0.9996757761467213,
+          "weighted_precision": 0.9995814743905975,
+          "weighted_recall": 0.9995672400735692,
+          "weighted_f1": 0.9995675348003762,
+          "top3_accuracy": 1.0
+        }
+      ],
+      "configurations_trained": 5,
+      "selected_hyperparameters": {
+        "learning_rate": 0.001,
+        "dropout": 0.2,
+        "hidden_units": 0.0
+      },
+      "cv_macro_f1_mean": 0.9787507129824238,
+      "cv_macro_f1_std": 0.010133362218476619,
+      "val_accuracy": 0.9995672400735692,
+      "val_macro_f1": 0.9996757761467213,
+      "val_weighted_f1": 0.9995675348003762,
+      "val_top3_accuracy": 1.0,
+      "numeric_variant_accuracy": 0.9999278733455949,
+      "train_seconds": 231.80650793600216,
+      "latency_ms_b1": 333.19955299884896,
+      "latency_ms_b64": 320.7209196171732,
+      "model_size_mb": 101.457642,
+      "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25102050_resnet50/final_model.keras",
+      "limitations": [
+        "frozen features",
+        "controlled video frames",
+        "official Test does not prove unseen-object or real-store generalisation"
+      ],
+      "selected_epochs": 15.0,
+      "head_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25102050_resnet50/final_head.keras",
+      "within_quality_tie": true,
+      "selection_rank": 4
+    },
+    {
+      "schema_version": 1,
+      "model_key": "linear_svm",
+      "model": "Linear SVM",
+      "it_number": "IT25102112",
+      "family": "classical",
+      "feature_set": "hog_hsv",
+      "preprocessing_variants": [
+        {
+          "feature_set": "hog_hsv",
+          "cv_macro_f1_mean": 0.7920586744622679,
+          "cv_macro_f1_std": 0.04379514724980565
+        },
+        {
+          "feature_set": "hog",
+          "cv_macro_f1_mean": 0.5696516703373652,
+          "cv_macro_f1_std": 0.0782350588095081
+        }
+      ],
+      "configurations_trained": 8,
+      "selected_hyperparameters": {
+        "clf__estimator__C": 0.01,
+        "pca__n_components": 512
+      },
+      "cv_macro_f1_mean": 0.8335467858111547,
+      "cv_macro_f1_std": 0.033963051529499924,
+      "val_accuracy": 0.9936167910851456,
+      "val_macro_f1": 0.9944876290465979,
+      "val_weighted_f1": 0.9936017163267842,
+      "val_top3_accuracy": 0.9988099102023152,
+      "numeric_variant_accuracy": 0.9961051606621227,
+      "train_seconds": 1280.4959916049993,
+      "latency_ms_b1": 66.38298849975399,
+      "latency_ms_b64": 6.5389245781233285,
+      "model_size_mb": 10.391636,
+      "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25102112_linear_svm/final_model.joblib",
+      "limitations": [
+        "controlled video frames",
+        "frame-level folds can be optimistic",
+        "official Test does not prove real-store generalisation"
+      ],
+      "selected_epochs": NaN,
+      "head_path": NaN,
+      "within_quality_tie": false,
+      "selection_rank": 5
+    },
+    {
+      "schema_version": 1,
+      "model_key": "random_forest",
+      "model": "Random Forest",
+      "it_number": "IT25101896",
+      "family": "classical",
+      "feature_set": "hog_hsv",
+      "preprocessing_variants": [
+        {
+          "feature_set": "hog_hsv",
+          "cv_macro_f1_mean": 0.5651990904428652,
+          "cv_macro_f1_std": 0.089763901018426
+        },
+        {
+          "feature_set": "hog",
+          "cv_macro_f1_mean": 0.5011649581952258,
+          "cv_macro_f1_std": 0.10080498109381611
+        }
+      ],
+      "configurations_trained": 6,
+      "selected_hyperparameters": {
+        "clf__max_depth": 35,
+        "clf__max_features": 0.1,
+        "clf__min_samples_leaf": 4,
+        "clf__n_estimators": 100
+      },
+      "cv_macro_f1_mean": 0.6420364360229824,
+      "cv_macro_f1_std": 0.0843353314083246,
+      "val_accuracy": 0.9578780338274009,
+      "val_macro_f1": 0.9624492078315643,
+      "val_weighted_f1": 0.9575691721455136,
+      "val_top3_accuracy": 0.9862598723358217,
+      "numeric_variant_accuracy": 0.9668938656280428,
+      "train_seconds": 331.531321382,
+      "latency_ms_b1": 41.61467149992859,
+      "latency_ms_b64": 10.197594375000563,
+      "model_size_mb": 38.822935,
+      "model_path": "/content/drive/MyDrive/ProduceVision360/models/final_evaluation_v2/IT25101896_random_forest/final_model.joblib",
+      "limitations": [
+        "controlled video frames",
+        "frame-level folds can be optimistic",
+        "official Test does not prove real-store generalisation"
+      ],
+      "selected_epochs": NaN,
+      "head_path": NaN,
+      "within_quality_tie": false,
+      "selection_rank": 6
+    }
+  ]
+}
