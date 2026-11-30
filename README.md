@@ -10,7 +10,7 @@ snapshot**. The project began with a conventional frame-level experiment and the
 to a stricter grouped protocol after identifying the risk that visually similar frames
 of the same physical item could occur in different partitions.
 
-> **Status snapshot — 30 November 2026:** the original frame-level v2 experiment is
+> **Status snapshot  30 November 2026:** the original frame-level v2 experiment is
 > complete and retained as historical evidence. In the active grouped-v3 workflow, the
 > leakage audit, grouped partition, five-fold protocol, training-readiness gate,
 > Training/Validation indexes, and HOG/HSV feature store are complete. Grouped-v3 model
@@ -70,16 +70,16 @@ partitions.
 ## Proposed solution
 
 ProduceVision360 is a prototype image-classification application for smart-retail
-decision support. A user uploads—or, in a future checkout interface, captures—a
+decision support. A user uploadsor, in a future checkout interface, capturesa
 photograph containing one clearly visible produce item. The inference pipeline:
 
-1. checks that the supplied value is a supported image input and attempts to decode it;
-2. corrects EXIF orientation and converts the image to RGB;
-3. resizes and white-letterboxes it to `224 × 224` pixels;
-4. applies the feature extraction or model-specific preprocessing required by the
+1. Checks that the supplied value is a supported image input and attempts to decode it;
+2. Corrects EXIF orientation and converts the image to RGB;
+3. Resizes and white-letterboxes it to `224 × 224` pixels;
+4. Applies the feature extraction or model-specific preprocessing required by the
    selected model;
-5. calculates class scores; and
-6. returns the predicted class, its score, and the top three suggestions for user
+5. Calculates class scores; and
+6. Returns the predicted class, its score, and the top three suggestions for user
    confirmation.
 
 For probabilistic classifiers and CNN softmax outputs, the displayed scores are class
@@ -631,18 +631,6 @@ configuration, compact reports, decisions, and checksums belong in Git. See
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for the full contract.
 
 ## Next steps
-
-### Immediate
-
-1. Resolve every merge-conflict marker in active grouped notebooks and support modules.
-2. Validate every notebook as JSON and run `compileall`, `pytest`, and Ruff successfully.
-3. Smoke-test one Logistic Regression fold and one MobileNetV2 head fold.
-4. Train and register all six grouped-v3 model families using the approved folds.
-5. Run the common grouped Validation comparison.
-6. Freeze the exact provisional leader without opening Test.
-7. Implement and authorize the one-time locked-Test evaluation.
-8. Publish uncertainty, per-class errors, latency, size, and limitations.
-
 ### Engineering and research
 
 - Convert long notebook jobs into resumable command-line pipelines.
