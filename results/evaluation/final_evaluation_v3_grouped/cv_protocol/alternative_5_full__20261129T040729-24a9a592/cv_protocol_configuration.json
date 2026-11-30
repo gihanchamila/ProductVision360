@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "workflow_id": "final_evaluation_v3_grouped",
+  "protocol_id": "alternative_5_full__20261129T040729-24a9a592",
+  "audit_run_id": "20261129T040729-24a9a592",
+  "candidate": "alternative_5_full",
+  "n_folds": 5,
+  "allocation_seed_recorded": 42,
+  "group_key": "group_id",
+  "experimental_fold_column": "cv_fold_id",
+  "canonical_fold_column": "canonical_fold_id",
+  "cv_population": "all canonical Training originals",
+  "final_fit_default": "all canonical Training originals",
+  "validation_population": "all canonical Validation originals",
+  "training_originals": 110075,
+  "validation_originals": 28567,
+  "training_groups": 74323,
+  "classes": 262,
+  "fixed_sampling_budget": null,
+  "primary_metric": "mean_fold_macro_f1",
+  "official_test_locked": true,
+  "physical_specimen_independence_certified": false,
+  "source_sha256": {
+    "final_evaluation_v3_grouped_training_index.parquet": "5e080c16b4168b4c72bf5ab232bf77df3c76c71dd0633515243793792fa29c42",
+    "final_evaluation_v3_grouped_validation_index.parquet": "de7872cdbe95c5751008bcc4aa085503dd5a5a7fbfdc9fd2869b280345e38baa",
+    "final_evaluation_v3_grouped_manifest.csv": "2733ff192493b19f385ecb1cfeef073a313f0161b6e2a51a15d3c923e8f43a8c",
+    "TRAINING_INDEX_READY.json": "9225375bf93a0f503d62f759a9e7239acb24c9ebeea01f4b1fdb29f61dab8d46",
+    "class_fold_distribution.csv": "3d78705a98333f9dad1cbb80ea37c8d03513840043881f7bfd437e1b8c684afe"
+  },
+  "audit_artifact_sha256": {
+    "cv_quality_audit_summary.json": "e799f4b618e87240c1611471d8c96e1571977ac8bbab65464b52ba0e8edc3058",
+    "alternative_group_fold_previews.parquet": "a3be60cadf98a8759db7909b6c9494fb0a5282c3a0ddcd0881085ce7f40b8be7",
+    "cv_candidate_comparison.csv": "59f3ea745f78d0e6f2512c7450c93be00640b2eeaab9d86b547e9bab6e1dd8a9",
+    "cv_class_fold_quality.csv": "fd88ef8d5dcb50b293197b7543899eda22e2d82da8eaa195dfd64f89d0a34cf6",
+    "cv_fold_summary.csv": "b5a7e1526a6785f7c29dc2de274695401366c1e47cab12d08f7ad8f198f31c7d",
+    "class_group_summary.csv": "c53619435e2de74b0c921c7ae7a2644cf991636ad9233474e85f7c7c45de4817",
+    "training_group_sizes.csv": "fc91a618d851b1e4efaa3d3748ecc107bb72c622b1d6d6ee4de1a6d9505aab7d",
+    "mixed_label_groups.csv": "0b174110b0919c886f6fbc81f695997605473d762a8c8e0b27a8e52c96bb9d65"
+  }
+}
