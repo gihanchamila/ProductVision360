@@ -46,8 +46,12 @@ subprocess.run(
 )
 ```
 
-Do not install or upgrade packages to force this to pass. If preflight reports an
-unsupported Python/TensorFlow/OpenCV environment, return that output as BLOCKED.
+Do not install or upgrade packages to force this to pass. Phase 1B has an isolated
+bounded-audit compatibility envelope that accepts the observed unmodified free Colab
+runtime (Python 3.13.18, TensorFlow 2.21.0, and OpenCV 5.0.0.93). This does not alter or
+approve the wider project's production/training environment contract. If a future
+runtime is outside the envelope recorded in the draft configuration, return the
+preflight output as BLOCKED.
 
 ## 2. Run Notebook 01B through the preregistration gate
 
