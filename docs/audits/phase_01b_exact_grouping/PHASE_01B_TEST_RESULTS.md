@@ -10,15 +10,15 @@ PYTHONPATH=src python -m pytest -q
 ## Actual outcome
 
 - Syntax compilation: PASS.
-- Pytest: **43 passed, 1 skipped**.
+- Pytest: **47 passed, 1 skipped**.
 - Two warnings: existing grouped notebooks contain missing cell IDs that nbformat warns
   will become an error in a future version.
 - Skipped: actual fixed-k production regression because scikit-learn is absent from the
   local Python 3.13 environment.
 
-The local Python version is outside the project's declared `<3.13` range, so local
-synthetic correctness is useful engineering evidence but not an approved real-data
-numerical environment.
+The local Python version is outside the wider project's declared `<3.13` production
+range. Phase 1B now has a separately recorded, bounded-audit-only envelope that accepts
+the observed unmodified free Colab runtime. That exception is not production approval.
 
 ## Categories covered
 
@@ -27,7 +27,8 @@ self/duplicate prevention; randomized brute-force properties; cosine boundary; i
 embeddings; float16 disagreement; chaining; singleton/one-row/identical embeddings;
 cross-label separation; duplicate rows; order determinism; overflow guard; independent
 edge/component oracle; artifact identity; stale/corrupt/object artifact rejection; and
-official Test path rejection.
+official Test path rejection. Runtime-gate tests also cover the exact reported free
+Colab stack and rejection beyond the bounded envelope.
 
 ## Colab commands required
 
