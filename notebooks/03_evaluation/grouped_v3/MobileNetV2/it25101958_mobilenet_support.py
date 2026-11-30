@@ -486,13 +486,9 @@ def export_image_model(context: dict[str, Any], head) -> Path:
 
 def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dict[str, Any],
              runtime: dict[str, Any]) -> dict[str, Any]:
-<<<<<<< Updated upstream
-    head_path, model_path = context["run"] / "head.keras", context["run"] / "image_model.keras"
-=======
     import tensorflow as tf
     head_path, model_path = context["run"] / "head.keras", context["run"] / "image_model.keras"
     head_parameters = int(tf.keras.models.load_model(head_path).count_params())
->>>>>>> Stashed changes
     summary = {"status": "READY", "workflow_id": CFG["WORKFLOW"],
                "member_id": CFG["MEMBER_ID"], "model_key": CFG["MODEL_KEY"],
                "run_id": context["run_id"], "store_id": CFG["STORE"], "protocol_id": CFG["PROTOCOL"],
@@ -501,10 +497,7 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                "cv_std_macro_f1": selection["std_fold_macro_f1"], "validation": validation,
                "training_originals": CFG["N_TRAIN"], "validation_originals": CFG["N_VAL"],
                "head_sha256": sha256(head_path), "image_model_sha256": sha256(model_path),
-<<<<<<< Updated upstream
-=======
                "head_parameters": head_parameters,
->>>>>>> Stashed changes
                "runtime": runtime, "test_images_accessed": False,
                "validation_used_for_selection": False, "backbone_trainable": False,
                "preprocessing": "RGB float32 / 127.5 - 1.0",
@@ -514,8 +507,6 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                                "Grouped Validation has historical evaluation exposure."],
                "completed_at_utc": utc_now()}
     atomic_json(context["run"] / "executive_summary.json", summary)
-<<<<<<< Updated upstream
-=======
     model_summary = {
         "schema_version": 1,
         "model": {"key": CFG["MODEL_KEY"], "display_name": "MobileNetV2",
@@ -571,7 +562,6 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                      "image_model": "IMAGE_MODEL.json"},
         "important_qualification": "Proxy groups do not certify physical specimen identity."})
     _create_summary_plots(context, selection, validation)
->>>>>>> Stashed changes
     artifacts = {str(p.relative_to(context["run"])): sha256(p)
                  for p in sorted(context["run"].rglob("*"))
                  if p.is_file() and p.name != "MOBILENET_V2_READY.json"}
@@ -581,8 +571,6 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                  "artifacts_sha256": artifacts, "test_images_accessed": False,
                  "generated_at_utc": utc_now()})
     return summary
-<<<<<<< Updated upstream
-=======
 
 
 def _save_plot(fig, path: Path) -> None:
@@ -616,4 +604,3 @@ def human_summary_tables(context: dict[str, Any]) -> dict[str, pd.DataFrame]:
 
 def key_plot_paths(context: dict[str, Any]) -> list[Path]:
     return sorted((context["run"] / "plots").glob("*.png"))
->>>>>>> Stashed changes
