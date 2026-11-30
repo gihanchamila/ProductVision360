@@ -1,0 +1,15 @@
+{
+  "run_id": "logistic-regression__grid-search__hog-hsv__grouped-5fold__v1__build-3b9f2f6cc5d8",
+  "selected": {
+    "id": "hsv_C0.1",
+    "modality": "hsv",
+    "pca": null,
+    "C": 0.1,
+    "weight": null
+  },
+  "rule": "mean_fold_macro_f1; tie by candidate id; all folds must finish below max_iter without ConvergenceWarning",
+  "mean_fold_macro_f1": 0.9942748936388801,
+  "std_fold_macro_f1": 0.001995320595432531,
+  "pooled_oof_macro_f1": 0.9944599862399559,
+  "validation_used_for_selection": false
+}

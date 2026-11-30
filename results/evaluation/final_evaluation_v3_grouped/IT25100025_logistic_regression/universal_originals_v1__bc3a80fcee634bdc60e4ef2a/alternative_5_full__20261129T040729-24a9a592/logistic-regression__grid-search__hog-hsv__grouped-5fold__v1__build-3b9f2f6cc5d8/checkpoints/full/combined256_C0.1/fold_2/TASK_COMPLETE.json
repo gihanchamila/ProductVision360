@@ -1,0 +1,24 @@
+{
+  "signature": {
+    "run_id": "logistic-regression__grid-search__hog-hsv__grouped-5fold__v1__build-3b9f2f6cc5d8",
+    "phase": "full",
+    "candidate": {
+      "id": "combined256_C0.1",
+      "modality": "combined",
+      "pca": 256,
+      "C": 0.1,
+      "weight": null
+    },
+    "fold": 2,
+    "fit_positions_sha256": "a4561df684ff395ef21ea9b192e13dac7c5872b69992cd77422cbfa3bdf4ce4b",
+    "held_positions_sha256": "53916e3eab84b7706b83d772a037cf4df8e9a125ce467c95a4d9d4598be4ebc1",
+    "fit_rows": 88060,
+    "held_rows": 22015
+  },
+  "converged": true,
+  "artifacts": {
+    "metrics.json": "12b80d226db15aae6a2476fce6f66db677736e87fa71a6488257fb60bf7a8570",
+    "predictions.parquet": "f6997c7bf5cbf0927ee345d047086171ccdd12627ab72f3f37cf09b91ed308fa",
+    "model.joblib": "38ce6d0beb6acad11fa7d2e921316bb8a6a0c5572c31ca62ebd83318af52cef4"
+  }
+}

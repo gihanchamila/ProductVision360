@@ -1,0 +1,83 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "pyarrow": "23.0.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2",
+    "psutil": "5.9.5",
+    "threadpoolctl": "3.7.0",
+    "tqdm": "4.67.3"
+  },
+  "logical_cpus": 2,
+  "thread_limit": 2,
+  "threadpools_before_limit": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libscipy_openblas",
+      "filepath": "/usr/local/lib/python3.13/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+      "version": "0.3.29.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libscipy_openblas",
+      "filepath": "/usr/local/lib/python3.13/dist-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+      "version": "0.3.31.188.0",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 2,
+      "prefix": "libgomp",
+      "filepath": "/usr/local/lib/python3.13/dist-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+      "version": null
+    }
+  ],
+  "ram_total_bytes": 13605810176,
+  "feature_marker": {
+    "schema_version": 2,
+    "status": "READY",
+    "workflow_id": "final_evaluation_v3_grouped",
+    "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+    "protocol_id": "alternative_5_full__20261129T040729-24a9a592",
+    "feature_directory": "data/features/final_evaluation_v3_grouped/classical_universal/universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+    "feature_index": "data/features/final_evaluation_v3_grouped/classical_universal/universal_originals_v1__bc3a80fcee634bdc60e4ef2a/feature_index.parquet",
+    "feature_index_sha256": "c7ad7a06324781f72619d5ff651d2b458e8e9988311f30b987fb50ccaf4dc51a",
+    "feature_store_configuration_sha256": "73d21b0d3783f81d4fe334c9cc314d7502cfa05b40f37c506c8218ff53ece2f2",
+    "protocol_marker_sha256": "eefaacf8965761fa28e91fb3fa48fe101af2e3107e1d174b1308bc5bbbf6e2a0",
+    "protocol_manifest_sha256": "0e804f3215a50280684e1105059569be45742944814a15b32ca5981ea82ae616",
+    "protocol_manifest": "results/evaluation/final_evaluation_v3_grouped/cv_protocol/alternative_5_full__20261129T040729-24a9a592/cv_protocol_manifest.parquet",
+    "training_originals": 110075,
+    "validation_originals": 28567,
+    "total_rows": 138642,
+    "classes": 262,
+    "shard_count": 68,
+    "test_images_decoded": false,
+    "models_trained": false,
+    "fitted_preprocessing": false,
+    "physical_specimen_independence_certified": false,
+    "generated_at_utc": "2026-11-29T04:57:16.295309+00:00",
+    "report_sha256": "e8afe75d4ebc82b6efea40041e56c86a0ba8e6d14196775953395c59807e144b",
+    "report": "results/evaluation/final_evaluation_v3_grouped/classical_features_universal/universal_originals_v1__bc3a80fcee634bdc60e4ef2a/alternative_5_full__20261129T040729-24a9a592/classical_feature_report.json"
+  },
+  "upstream_limitations": [
+    "Historical HOG equality checked on 40 deterministic samples, not all rows.",
+    "Proxy groups do not certify specimen independence.",
+    "Source archives are copied opaquely; official Test images are not decoded.",
+    "No compatibility with legacy quota-based feature readers is claimed.",
+    "No recognized image archive digest field in Notebook 06 marker; current archive fingerprint recorded, not an independently verified upstream image-byte identity."
+  ]
+}
