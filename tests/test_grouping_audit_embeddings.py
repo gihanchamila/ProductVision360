@@ -11,6 +11,7 @@ import pytest
 from producevision360.grouping_audit_embeddings import (
     DevelopmentSample,
     sha256_file,
+    supported_environment,
     validate_embedding_artifact,
 )
 
@@ -87,3 +88,40 @@ def test_object_arrays_and_test_paths_are_forbidden(tmp_path: Path) -> None:
     marker_path.write_text(json.dumps(marker), encoding="utf-8")
     with pytest.raises((ValueError, TypeError)):
         validate_embedding_artifact(artifact, marker_path, sample)
+
+
+def test_reported_unmodified_colab_free_runtime_is_supported() -> None:
+    facts = {
+        "python": "3.13.18",
+        "packages": {
+            "tensorflow": "2.21.0",
+            "opencv-python": "5.0.0.93",
+        },
+    }
+    assert supported_environment(facts) == (True, [])
+
+
+@pytest.mark.parametrize(
+    ("python", "tensorflow", "opencv"),
+    [
+        ("3.9.20", "2.21.0", "5.0.0.93"),
+        ("3.13.18", "2.22.0", "5.0.0.93"),
+        ("3.13.18", "2.21.0", "6.0.0"),
+    ],
+)
+def test_bounded_audit_runtime_still_rejects_outside_versions(
+    python: str,
+    tensorflow: str,
+    opencv: str,
+) -> None:
+    supported, failures = supported_environment(
+        {
+            "python": python,
+            "packages": {
+                "tensorflow": tensorflow,
+                "opencv-python": opencv,
+            },
+        }
+    )
+    assert not supported
+    assert failures
