@@ -1,8 +1,5 @@
 # ProductVision360
 
-Leakage-aware image classification for produce recognition in smart-retail and
-assisted-checkout systems.
-
 ProductVision360 studies how reliably classical computer-vision models and
 ImageNet-pretrained convolutional neural networks can distinguish **262 fruit and
 vegetable classes**. The project began with a conventional frame-level experiment and
