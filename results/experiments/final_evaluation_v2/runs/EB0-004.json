@@ -1,0 +1,52 @@
+{
+  "experiment_id": "EB0-004",
+  "timestamp_utc": "2026-11-30T03:32:30+00:00",
+  "notebook": "IT25100874_EfficientNetB0.ipynb",
+  "model": "EfficientNet-B0",
+  "it_number": "IT25100874",
+  "stage": "final",
+  "feature_set": "image_224_augmented",
+  "hyperparameters": {
+    "learning_rate": 0.001,
+    "dropout": 0.2,
+    "hidden_units": 0.0
+  },
+  "cv_macro_f1_mean": 0.9766333234864535,
+  "cv_macro_f1_std": 0.012090102604880647,
+  "val_accuracy": 1.0,
+  "val_macro_f1": 1.0,
+  "val_weighted_f1": 1.0,
+  "val_top3_accuracy": 1.0,
+  "train_seconds": 55.06521189399996,
+  "latency_ms_b1": 79.4499564999569,
+  "model_size_mb": 21.077722,
+  "notes": "CV-selected head; Test not loaded",
+  "val_metrics": {
+    "n_samples": 27729,
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_precision": 1.0,
+    "weighted_recall": 1.0,
+    "weighted_f1": 1.0,
+    "top3_accuracy": 1.0
+  },
+  "cv_summary": {
+    "cv_mean": 0.9766333234864535,
+    "cv_std": 0.012090102604880647,
+    "cv_folds": 5
+  },
+  "extra": {},
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "skimage": "0.25.2",
+    "cv2": "4.14.0",
+    "gpu": "/physical_device:GPU:0"
+  }
+}
