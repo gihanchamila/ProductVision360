@@ -12,6 +12,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import re
 import sys
 import tempfile
 import zipfile
@@ -84,7 +85,7 @@ def package_version(name: str) -> str | None:
 def environment_facts() -> dict[str, Any]:
     facts: dict[str, Any] = {
         "python": platform.python_version(),
-        "python_supported": (3, 10) <= sys.version_info[:2] < (3, 13),
+        "python_supported": (3, 10) <= sys.version_info[:2] < (3, 14),
         "platform": platform.platform(),
         "cpu_count": os.cpu_count(),
         "packages": {
@@ -117,18 +118,38 @@ def environment_facts() -> dict[str, Any]:
 
 
 def supported_environment(facts: dict[str, Any]) -> tuple[bool, list[str]]:
+    """Check the bounded audit's runtime envelope.
+
+    This envelope deliberately follows the unmodified Colab runtime used for the
+    Phase 1B audit.  It is isolated from the production/training environment contract:
+    accepting a runtime here does not declare the wider project production-ready.
+    """
+
+    def major_minor(value: object) -> tuple[int, int] | None:
+        match = re.match(r"^(\d+)\.(\d+)(?:\.|$)", str(value))
+        if match is None:
+            return None
+        return int(match.group(1)), int(match.group(2))
+
     failures: list[str] = []
-    if not facts.get("python_supported"):
-        failures.append("Python must be >=3.10 and <3.13")
+    python = major_minor(facts.get("python"))
+    if python is None or not (3, 10) <= python < (3, 14):
+        failures.append("Python must be >=3.10 and <3.14 for this bounded audit")
     packages = facts.get("packages", {})
     tensorflow = packages.get("tensorflow")
     if tensorflow is None:
         failures.append("TensorFlow is unavailable")
-    elif not tensorflow.startswith(("2.17.", "2.18.", "2.19.")):
-        failures.append(f"TensorFlow {tensorflow} is outside >=2.17,<2.20")
+    elif (version := major_minor(tensorflow)) is None or not (2, 17) <= version < (2, 22):
+        failures.append(
+            f"TensorFlow {tensorflow} is outside >=2.17,<2.22 for this bounded audit"
+        )
     opencv = packages.get("opencv-python")
-    if opencv and int(opencv.split(".")[0]) >= 5:
-        failures.append(f"OpenCV {opencv} is outside <5")
+    if opencv:
+        opencv_version = major_minor(opencv)
+        if opencv_version is None or not (4, 0) <= opencv_version < (6, 0):
+            failures.append(
+                f"OpenCV {opencv} is outside >=4,<6 for this bounded audit"
+            )
     return not failures, failures
 
 
