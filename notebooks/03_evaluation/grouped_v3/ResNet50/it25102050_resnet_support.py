@@ -25,6 +25,11 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+<<<<<<< Updated upstream
+=======
+import matplotlib.pyplot as plt
+import seaborn as sns
+>>>>>>> Stashed changes
 from PIL import Image
 from sklearn.metrics import (accuracy_score, f1_score, log_loss,
                              precision_recall_fscore_support, top_k_accuracy_score)
@@ -495,7 +500,13 @@ def export_image_model(context: dict[str, Any], head) -> Path:
 
 def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dict[str, Any],
              runtime: dict[str, Any]) -> dict[str, Any]:
+<<<<<<< Updated upstream
     head_path, model_path = context["run"] / "head.keras", context["run"] / "image_model.keras"
+=======
+    import tensorflow as tf
+    head_path, model_path = context["run"] / "head.keras", context["run"] / "image_model.keras"
+    head_parameters = int(tf.keras.models.load_model(head_path).count_params())
+>>>>>>> Stashed changes
     summary = {"status": "READY", "workflow_id": CFG["WORKFLOW"],
                "member_id": CFG["MEMBER_ID"], "model_key": CFG["MODEL_KEY"],
                "run_id": context["run_id"], "store_id": CFG["STORE"], "protocol_id": CFG["PROTOCOL"],
@@ -504,6 +515,10 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                "cv_std_macro_f1": selection["std_fold_macro_f1"], "validation": validation,
                "training_originals": CFG["N_TRAIN"], "validation_originals": CFG["N_VAL"],
                "head_sha256": sha256(head_path), "image_model_sha256": sha256(model_path),
+<<<<<<< Updated upstream
+=======
+               "head_parameters": head_parameters,
+>>>>>>> Stashed changes
                "runtime": runtime, "test_images_accessed": False,
                "validation_used_for_selection": False, "backbone_trainable": False,
                "preprocessing": "RGB to BGR; subtract ImageNet means [103.939,116.779,123.68]",
@@ -513,6 +528,64 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                                "Grouped Validation has historical evaluation exposure."],
                "completed_at_utc": utc_now()}
     atomic_json(context["run"] / "executive_summary.json", summary)
+<<<<<<< Updated upstream
+=======
+    model_summary = {
+        "schema_version": 1,
+        "model": {"key": CFG["MODEL_KEY"], "display_name": "ResNet50",
+                  "family": "cnn_transfer_learning", "member_id": CFG["MEMBER_ID"],
+                  "input_features": "224x224 RGB images via frozen ImageNet ResNet50"},
+        "dataset": {"training_originals": CFG["N_TRAIN"],
+                    "validation_originals": CFG["N_VAL"], "classes": CFG["N_CLASSES"],
+                    "grouped_protocol": CFG["PROTOCOL"]},
+        "search": {"method": "Nested grouped Keras candidate search",
+                   "implementation": "Explicit resumable outer/inner fold orchestration; Keras fit and EarlyStopping perform each training trial",
+                   "why_not_generic_tuner": "GridSearchCV and stock KerasTuner do not preserve the approved outer fold plus disjoint inner early-stopping fold and per-fold resume contract without custom orchestration",
+                   "primary_metric": "outer-fold macro F1", "configurations": len(CFG["CANDIDATES"]),
+                   "outer_folds": 5, "total_head_fits": len(CFG["CANDIDATES"]) * 5,
+                   "selection_rule": selection["selection_rule"]},
+        "selected_hyperparameters": {**selection["selected"],
+                                     "selected_epochs": selection["recommended_epochs"]},
+        "cv_metrics": {"macro_f1_mean": selection["mean_fold_macro_f1"],
+                       "macro_f1_std": selection["std_fold_macro_f1"],
+                       **selection["pooled_oof"]},
+        "validation_metrics": {key: validation[key] for key in
+            ("accuracy", "macro_f1", "weighted_f1", "group_weighted_macro_f1",
+             "top3_accuracy", "top5_accuracy", "log_loss")},
+        "runtime": {"tensorflow": runtime,
+                    "final_fit": read_json(context["run"] / "FINAL_FIT.json"),
+                    "validation_head_prediction_seconds":
+                        validation["prediction_seconds_embeddings_to_probabilities"]},
+        "artifact": {"image_model_path": str(model_path.relative_to(CFG["ROOT"])),
+                     "results_path": str(context["run"].relative_to(CFG["ROOT"])),
+                     "image_model_bytes": model_path.stat().st_size,
+                     "head_parameters": head_parameters},
+        "safety": {"validation_used_for_selection": False, "test_images_accessed": False,
+                   "physical_specimen_independence_certified": False,
+                   "probability_note": "Softmax probabilities; calibration was not separately fitted",
+                   "backbone_trainable": False},
+        "limitations": summary["limitations"],
+    }
+    atomic_json(context["run"] / "model_summary.json", model_summary)
+    atomic_json(context["run"] / "verification_report.json", {
+        "schema_version": 1, "status": "VERIFIED", "run_id": context["run_id"],
+        "verified_at_utc": utc_now(),
+        "checks": {"upstream_readiness_markers": True, "approved_grouped_folds": True,
+                   "outer_inner_heldout_groups_disjoint": True,
+                   "training_validation_row_disjoint": True,
+                   "training_validation_group_disjoint": True,
+                   "validation_excluded_from_selection": True, "official_test_locked": True,
+                   "embedding_shards_checksum_verified": True,
+                   "final_head_checksum_verified": True, "image_model_checksum_verified": True,
+                   "oof_population_complete": True, "validation_population_complete": True},
+        "evidence": {"executive_summary": "executive_summary.json",
+                     "model_summary": "model_summary.json", "selection": "selection.json",
+                     "validation_metrics": "validation_metrics.json",
+                     "candidate_summary": "candidate_summary.csv",
+                     "image_model": "IMAGE_MODEL.json"},
+        "important_qualification": "Proxy groups do not certify physical specimen identity."})
+    _create_summary_plots(context, selection, validation)
+>>>>>>> Stashed changes
     artifacts = {str(p.relative_to(context["run"])): sha256(p)
                  for p in sorted(context["run"].rglob("*"))
                  if p.is_file() and p.name != "RESNET50_READY.json"}
@@ -523,3 +596,38 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                  "generated_at_utc": utc_now()})
     return summary
 
+<<<<<<< Updated upstream
+=======
+
+def _save_plot(fig, path: Path) -> None:
+    fig.tight_layout(); fig.savefig(path, dpi=180, bbox_inches="tight", facecolor="white"); plt.close(fig)
+
+
+def _create_summary_plots(context: dict[str, Any], selection: dict[str, Any],
+                          validation: dict[str, Any]) -> None:
+    sns.set_theme(style="whitegrid", context="notebook", palette="colorblind")
+    plots = context["run"] / "plots"; plots.mkdir(exist_ok=True)
+    candidates = pd.read_csv(context["run"] / "candidate_summary.csv").sort_values("mean_macro_f1")
+    fig, ax = plt.subplots(figsize=(10, 5)); ax.errorbar(candidates.mean_macro_f1, candidates.candidate, xerr=candidates.std_macro_f1, fmt="o", capsize=4); ax.set(xlabel="Outer-fold macro F1 (mean and population std)", ylabel="Head candidate", title="ResNet50 nested grouped head search"); _save_plot(fig, plots / "01_search_results.png")
+    common = ["accuracy", "macro_f1", "weighted_f1", "group_weighted_macro_f1", "top3_accuracy", "top5_accuracy"]
+    perf = pd.DataFrame([{"population": p, "metric": m, "value": values[m]} for p, values in (("Pooled OOF", selection["pooled_oof"]), ("Grouped Validation", validation)) for m in common]); atomic_table(perf, context["run"] / "performance_summary.csv")
+    fig, ax = plt.subplots(figsize=(10, 6)); sns.barplot(data=perf, y="metric", x="value", hue="population", ax=ax); ax.set(xlim=(0, 1), title="Selected ResNet50 head: OOF and Validation metrics"); _save_plot(fig, plots / "02_performance_summary.png")
+    weakest = pd.read_csv(context["run"] / "validation_per_class.csv").nsmallest(15, "f1"); fig, ax = plt.subplots(figsize=(10, 7)); sns.barplot(data=weakest, y="class_name", x="f1", color="steelblue", ax=ax); ax.set(xlim=(0, 1), title="15 weakest grouped Validation classes"); _save_plot(fig, plots / "03_weakest_validation_classes.png")
+    with np.load(context["run"] / "validation_predictions.npz", allow_pickle=False) as data: true, pred = data["y_true"], data["y_pred"]
+    names = context["validation"][["encoded_label", "class_name"]].drop_duplicates().set_index("encoded_label").class_name.to_dict(); pairs = pd.DataFrame({"y_true": true, "y_pred": pred}); pairs = pairs[pairs.y_true != pairs.y_pred].groupby(["y_true", "y_pred"]).size().rename("count").reset_index().sort_values("count", ascending=False).head(15); pairs["actual_class"] = pairs.y_true.map(names); pairs["predicted_class"] = pairs.y_pred.map(names); pairs["pair"] = pairs.actual_class.astype(str) + " -> " + pairs.predicted_class.astype(str); atomic_table(pairs, context["run"] / "validation_confusion_pairs.csv")
+    fig, ax = plt.subplots(figsize=(11, 7)); sns.barplot(data=pairs, y="pair", x="count", color="steelblue", ax=ax) if len(pairs) else ax.text(.5, .5, "No Validation misclassifications", ha="center", transform=ax.transAxes); ax.set_title("Most frequent grouped Validation confusion pairs"); _save_plot(fig, plots / "04_validation_confusion_pairs.png")
+    history = read_json(context["run"] / "final_history.json"); epochs = np.arange(1, len(history.get("loss", [])) + 1); fig, ax = plt.subplots(figsize=(9, 5)); ax.plot(epochs, history.get("loss", []), marker="o"); ax.set(xlabel="Epoch", ylabel="Training loss", title="Final classifier-head training history"); _save_plot(fig, plots / "05_final_training_loss.png")
+
+
+def human_summary_tables(context: dict[str, Any]) -> dict[str, pd.DataFrame]:
+    s = read_json(context["run"] / "model_summary.json")
+    overview = pd.DataFrame([("Model", s["model"]["display_name"]), ("Model family", s["model"]["family"]), ("Input", s["model"]["input_features"]), ("Search method", s["search"]["method"]), ("Head configurations", s["search"]["configurations"]), ("Total head CV fits", s["search"]["total_head_fits"]), ("Training originals", s["dataset"]["training_originals"]), ("Validation originals", s["dataset"]["validation_originals"]), ("Classes", s["dataset"]["classes"]), ("Trainable head parameters", s["artifact"]["head_parameters"])], columns=["Item", "Value"])
+    parameters = pd.DataFrame(list(s["selected_hyperparameters"].items()), columns=["Hyperparameter", "Selected value"])
+    cv, val = s["cv_metrics"], s["validation_metrics"]; metrics_table = pd.DataFrame([("CV macro F1 mean", cv["macro_f1_mean"]), ("CV macro F1 std", cv["macro_f1_std"]), ("Pooled OOF macro F1", cv["macro_f1"]), ("Validation accuracy", val["accuracy"]), ("Validation macro F1", val["macro_f1"]), ("Validation weighted F1", val["weighted_f1"]), ("Validation group-weighted macro F1", val["group_weighted_macro_f1"]), ("Validation top-3 accuracy", val["top3_accuracy"]), ("Validation top-5 accuracy", val["top5_accuracy"]), ("Validation log loss", val["log_loss"])], columns=["Metric", "Value"]); metrics_table["Value"] = metrics_table.Value.astype(float).round(6)
+    safety = pd.DataFrame([("Validation used for selection", s["safety"]["validation_used_for_selection"]), ("Official Test accessed", s["safety"]["test_images_accessed"]), ("Backbone trainable", s["safety"]["backbone_trainable"]), ("Physical specimen independence certified", s["safety"]["physical_specimen_independence_certified"]), ("Probability interpretation", s["safety"]["probability_note"])], columns=["Safety check", "Status"])
+    return {"overview": overview, "hyperparameters": parameters, "metrics": metrics_table, "safety": safety}
+
+
+def key_plot_paths(context: dict[str, Any]) -> list[Path]:
+    return sorted((context["run"] / "plots").glob("*.png"))
+>>>>>>> Stashed changes

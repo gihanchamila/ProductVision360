@@ -31,3 +31,31 @@ digests, constructs balanced and group-diverse classical-model budgets, reuses t
 established HOG features, computes HSV colour features, and writes resumable float16
 shards. It must create `CLASSICAL_FEATURES_READY.json` before any classical model
 notebook is developed or executed. Official Test images remain locked throughout.
+
+Run model notebooks 08–13 independently after their prerequisites pass. When all six
+model-specific READY markers exist, run `14_grouped_v3_model_comparison.ipynb`. The
+comparison notebook verifies the selected immutable runs and ranks their common grouped
+Validation results; it does not retrain models or open the official Test set.
+
+Keep each model notebook beside its support module in a descriptive model folder, for
+example `Logistic_Regression/`, `Linear_SVM/`, `Random_Forest/`, and
+`EfficientNetB0/`. A notebook must resolve its helper
+through that folder and verify the helper SHA-256 before importing it.
+
+## Model result contract
+
+Every model run must use a descriptive directory prefix followed by a short integrity
+suffix. Use the pattern
+`<model>__<search-method>__<input>__grouped-5fold__v<revision>__build-<digest>`.
+The digest prevents collisions; it must not be the only meaningful part of a folder
+name. Keep the established `<member-id>_<model>` parent directory for ownership and
+comparison-notebook compatibility.
+
+Each completed model run publishes two levels of reporting:
+
+- `model_summary.json`: concise common fields used for people and cross-model comparison.
+- `verification_report.json`, the model READY marker, and detailed artifacts: integrity,
+  leakage gates, provenance, checkpoints, predictions, and reproducibility evidence.
+
+The final notebook cell must render the important summary tables and key plots inline.
+Large detailed tables and the full plot collection may remain in the result directory.
