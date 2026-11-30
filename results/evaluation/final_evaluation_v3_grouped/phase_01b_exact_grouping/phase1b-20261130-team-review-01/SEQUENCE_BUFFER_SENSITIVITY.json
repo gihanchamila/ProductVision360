@@ -1,0 +1,47 @@
+[
+  {
+    "buffer": 1,
+    "classes_remaining": 50,
+    "proxy_groups_remaining": 4065,
+    "specimen_independence_certified": false,
+    "status": "MEASURED",
+    "training_rows_excluded": 1563,
+    "training_rows_remaining": 11321
+  },
+  {
+    "buffer": 2,
+    "classes_remaining": 50,
+    "proxy_groups_remaining": 3198,
+    "specimen_independence_certified": false,
+    "status": "MEASURED",
+    "training_rows_excluded": 2866,
+    "training_rows_remaining": 10018
+  },
+  {
+    "buffer": 5,
+    "classes_remaining": 50,
+    "proxy_groups_remaining": 1729,
+    "specimen_independence_certified": false,
+    "status": "MEASURED",
+    "training_rows_excluded": 5270,
+    "training_rows_remaining": 7614
+  },
+  {
+    "buffer": 10,
+    "classes_remaining": 49,
+    "proxy_groups_remaining": 880,
+    "specimen_independence_certified": false,
+    "status": "MEASURED",
+    "training_rows_excluded": 7274,
+    "training_rows_remaining": 5610
+  },
+  {
+    "buffer": 20,
+    "classes_remaining": 35,
+    "proxy_groups_remaining": 368,
+    "specimen_independence_certified": false,
+    "status": "MEASURED",
+    "training_rows_excluded": 9166,
+    "training_rows_remaining": 3718
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "archive_sha256": "17d422ab81d9364d4dbcf16767323ba4ed2ddda187fcc37cc60e7550ae5bc396",
+  "artifact_arrays": {
+    "dhash": {
+      "dtype": "<U16",
+      "shape": [
+        16482
+      ]
+    },
+    "embedding": {
+      "dtype": "float32",
+      "shape": [
+        16482,
+        1280
+      ]
+    },
+    "encoded_label": {
+      "dtype": "int32",
+      "shape": [
+        16482
+      ]
+    },
+    "image_relative_path": {
+      "dtype": "<U48",
+      "shape": [
+        16482
+      ]
+    },
+    "row_id": {
+      "dtype": "<U41",
+      "shape": [
+        16482
+      ]
+    }
+  },
+  "artifact_identity": "a5cd3e020d55da8c96bc215e059e51f154b8f8555883e3df532a2fc03ed431dc",
+  "artifact_path": "/content/drive/MyDrive/ProduceVision360/results/evaluation/final_evaluation_v3_grouped/phase_01b_exact_grouping/phase1b-20261130-team-review-01/bounded_float32_mobilenetv2_embeddings.npz",
+  "artifact_sha256": "ebf9e9233ee85068d81936c4c14bef3101ddfe477dc451e74bc1607aeb0b7f02",
+  "configuration_sha256": "c4fb3410fae962d0b9bda11a7b5066dbd81580e5795b324b45d71a44512bc3fa",
+  "dataset_id": "ProduceVision360-SourceTraining-bounded-phase1b",
+  "dataset_manifest_sha256": "b2eef39bc1117dae074ec0db35ea4b1d4fc379656e179c15ee3373524a71e87c",
+  "environment": {
+    "cpu_count": 2,
+    "gpu_available": false,
+    "gpu_devices": [],
+    "packages": {
+      "Pillow": "11.3.0",
+      "keras": "3.13.2",
+      "numpy": "2.4.6",
+      "opencv-python": "5.0.0.93",
+      "scikit-learn": "1.6.1",
+      "tensorflow": "2.21.0"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "python_supported": true,
+    "ram_total_bytes": 13605818368
+  },
+  "image_processing": {
+    "dhash": "64-bit grayscale difference hash; Pillow LANCZOS 9x8",
+    "embedding_resize": "Pillow BILINEAR 224x224",
+    "pillow_version": "11.3.0",
+    "rgb_conversion": "Pillow Image.convert('RGB')"
+  },
+  "model": {
+    "architecture": "tf.keras.applications.MobileNetV2",
+    "backbone_trainable": false,
+    "computation_policy": "<DTypePolicy \"float32\">",
+    "embedding_dimensions": 1280,
+    "embedding_storage_dtype": "float32",
+    "include_top": false,
+    "inference_mode": true,
+    "input_shape": [
+      224,
+      224,
+      3
+    ],
+    "normalization": "L2 using float64 norms, persisted float32",
+    "pooling": "avg",
+    "preprocessing": "tf.keras.applications.mobilenet_v2.preprocess_input",
+    "preprocessing_input_range": "RGB float32 [0,255] mapped to [-1,1]",
+    "weights_argument": "imagenet",
+    "weights_sha256": "14cdc6096586ae7c071a231056abc6794e339ec61bfe36e1f2c08a432537cad2"
+  },
+  "official_test_images_accessed": false,
+  "ordered_rows_sha256": "7fccb1560c8990302f04f5914b659ee6380eb46b1e618f396a94f7a0d374930b",
+  "producer_source_sha256": "41c9f1fd43ae6713ca4ba53b4d92f155fe3afd11f0e45479a745763582c53195",
+  "production_ready": false,
+  "rows": 16482,
+  "schema_version": 1,
+  "scope": "preregistered bounded SourceTraining development sample only",
+  "status": "BOUNDED_AUDIT_EMBEDDINGS_READY"
+}
