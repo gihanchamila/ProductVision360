@@ -25,11 +25,8 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-<<<<<<< Updated upstream
-=======
 import matplotlib.pyplot as plt
 import seaborn as sns
->>>>>>> Stashed changes
 from PIL import Image
 from sklearn.metrics import (accuracy_score, f1_score, log_loss,
                              precision_recall_fscore_support, top_k_accuracy_score)
@@ -500,13 +497,9 @@ def export_image_model(context: dict[str, Any], head) -> Path:
 
 def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dict[str, Any],
              runtime: dict[str, Any]) -> dict[str, Any]:
-<<<<<<< Updated upstream
-    head_path, model_path = context["run"] / "head.keras", context["run"] / "image_model.keras"
-=======
     import tensorflow as tf
     head_path, model_path = context["run"] / "head.keras", context["run"] / "image_model.keras"
     head_parameters = int(tf.keras.models.load_model(head_path).count_params())
->>>>>>> Stashed changes
     summary = {"status": "READY", "workflow_id": CFG["WORKFLOW"],
                "member_id": CFG["MEMBER_ID"], "model_key": CFG["MODEL_KEY"],
                "run_id": context["run_id"], "store_id": CFG["STORE"], "protocol_id": CFG["PROTOCOL"],
@@ -515,10 +508,7 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                "cv_std_macro_f1": selection["std_fold_macro_f1"], "validation": validation,
                "training_originals": CFG["N_TRAIN"], "validation_originals": CFG["N_VAL"],
                "head_sha256": sha256(head_path), "image_model_sha256": sha256(model_path),
-<<<<<<< Updated upstream
-=======
                "head_parameters": head_parameters,
->>>>>>> Stashed changes
                "runtime": runtime, "test_images_accessed": False,
                "validation_used_for_selection": False, "backbone_trainable": False,
                "preprocessing": "RGB to BGR; subtract ImageNet means [103.939,116.779,123.68]",
@@ -528,8 +518,6 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                                "Grouped Validation has historical evaluation exposure."],
                "completed_at_utc": utc_now()}
     atomic_json(context["run"] / "executive_summary.json", summary)
-<<<<<<< Updated upstream
-=======
     model_summary = {
         "schema_version": 1,
         "model": {"key": CFG["MODEL_KEY"], "display_name": "ResNet50",
@@ -585,7 +573,6 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                      "image_model": "IMAGE_MODEL.json"},
         "important_qualification": "Proxy groups do not certify physical specimen identity."})
     _create_summary_plots(context, selection, validation)
->>>>>>> Stashed changes
     artifacts = {str(p.relative_to(context["run"])): sha256(p)
                  for p in sorted(context["run"].rglob("*"))
                  if p.is_file() and p.name != "RESNET50_READY.json"}
@@ -596,8 +583,6 @@ def finalize(context: dict[str, Any], selection: dict[str, Any], validation: dic
                  "generated_at_utc": utc_now()})
     return summary
 
-<<<<<<< Updated upstream
-=======
 
 def _save_plot(fig, path: Path) -> None:
     fig.tight_layout(); fig.savefig(path, dpi=180, bbox_inches="tight", facecolor="white"); plt.close(fig)
@@ -630,4 +615,3 @@ def human_summary_tables(context: dict[str, Any]) -> dict[str, pd.DataFrame]:
 
 def key_plot_paths(context: dict[str, Any]) -> list[Path]:
     return sorted((context["run"] / "plots").glob("*.png"))
->>>>>>> Stashed changes
