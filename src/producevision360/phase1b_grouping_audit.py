@@ -59,9 +59,13 @@ from .grouping_audit_embeddings import (
     supported_environment,
     validate_embedding_artifact,
 )
+from .phase1b_integrity import finalize_and_publish_completion
 
 
 CONFIG_RELATIVE = Path("configs/grouped_evaluation_v3_exact_phase1b_draft.json")
+ORCHESTRATION_RELATIVE = Path(
+    "notebooks/03_evaluation/grouped_v3/01B_exact_proxy_grouping_bounded_validation.ipynb"
+)
 REQUIRED_DEVELOPMENT_COLUMNS = {
     "image_relative_path",
     "encoded_label",
@@ -788,11 +792,12 @@ def prepare_run(project_root: Path, run_id: str) -> dict[str, Any]:
     selected_path = output_root / "selected_development_rows.csv"
     selected.to_csv(selected_path, index=False)
     preregistration = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "PREREGISTERED_NOT_EXECUTED",
         "run_id": run_id,
         "configuration": config,
         "configuration_sha256": canonical_json_sha256(config),
+        "configuration_file_sha256": sha256_file(project_root / CONFIG_RELATIVE),
         "development_manifest_path": str(manifest_path),
         "development_manifest_sha256": sha256_file(manifest_path),
         "selected_rows_path": str(selected_path),
@@ -817,7 +822,8 @@ def prepare_run(project_root: Path, run_id: str) -> dict[str, Any]:
 
 
 def execute_run(project_root: Path, run_id: str) -> dict[str, Any]:
-    config = _read_json(project_root / CONFIG_RELATIVE)
+    config_path = project_root / CONFIG_RELATIVE
+    config = _read_json(config_path)
     output_root = project_root / config["output"]["relative_root"] / run_id
     preflight = _read_json(output_root / "PREFLIGHT.json")
     preregistration = _read_json(output_root / "PREREGISTRATION.json")
@@ -825,6 +831,13 @@ def execute_run(project_root: Path, run_id: str) -> dict[str, Any]:
         raise RuntimeError(f"Run is not executable: {preflight.get('status')}")
     if preregistration.get("status") != "PREREGISTERED_NOT_EXECUTED":
         raise RuntimeError("Preregistration is missing or has already been executed")
+    if canonical_json_sha256(config) != preregistration.get("configuration_sha256"):
+        raise ValueError("Canonical configuration changed after preregistration")
+    if sha256_file(config_path) != preregistration.get("configuration_file_sha256"):
+        raise ValueError("Configuration file bytes changed after preregistration")
+    manifest_path = Path(preregistration["development_manifest_path"])
+    if sha256_file(manifest_path) != preregistration["development_manifest_sha256"]:
+        raise ValueError("Development manifest changed after preregistration")
     selected_path = Path(preregistration["selected_rows_path"])
     if sha256_file(selected_path) != preregistration["selected_rows_sha256"]:
         raise ValueError("Registered sample file changed after preregistration")
@@ -840,6 +853,8 @@ def execute_run(project_root: Path, run_id: str) -> dict[str, Any]:
         dataset_id="ProduceVision360-SourceTraining-bounded-phase1b",
         dataset_manifest_sha256=preregistration["development_manifest_sha256"],
         experiment_config=config,
+        configuration_path=config_path,
+        orchestration_path=project_root / ORCHESTRATION_RELATIVE,
         batch_size=int(config["embedding"]["batch_size"]),
         progress=print,
     )
@@ -1167,7 +1182,6 @@ def execute_run(project_root: Path, run_id: str) -> dict[str, Any]:
     )
     review.to_csv(output_root / "MANUAL_REVIEW_TEMPLATE.csv", index=False)
     completion = {
-        "schema_version": 1,
         "status": "BOUNDED_AUDIT_COMPLETE_NOT_SCIENTIFICALLY_APPROVED",
         "technical_edge_agreement": not missing and not unexpected and component_difference == 0,
         "manual_review_status": "PENDING",
@@ -1176,17 +1190,26 @@ def execute_run(project_root: Path, run_id: str) -> dict[str, Any]:
         "official_test_images_accessed": False,
         "full_development_graph_generated": False,
         "models_trained": False,
-        "output_hashes": {
-            path.name: sha256_file(path)
-            for path in output_root.iterdir()
-            if path.is_file() and path.name != "PHASE_01B_AUDIT_COMPLETE.json"
-        },
     }
-    _write_json(output_root / "PHASE_01B_AUDIT_COMPLETE.json", completion)
-    preregistration["status"] = "EXECUTED"
-    preregistration["completion_marker"] = str(output_root / "PHASE_01B_AUDIT_COMPLETE.json")
-    _write_json(output_root / "PREREGISTRATION.json", preregistration)
-    return completion
+    required_artifacts = [
+        "bounded_float32_mobilenetv2_embeddings.json",
+        "bounded_float32_mobilenetv2_embeddings.npz",
+        "COMPONENT_ENDPOINT_DIAGNOSTICS.json",
+        "CROSS_LABEL_DIAGNOSTICS.json",
+        "EXACT_EDGE_VALIDATION.json",
+        "GROUPING_SENSITIVITY_RESULTS.csv",
+        "MANUAL_REVIEW_TEMPLATE.csv",
+        "PREFLIGHT.json",
+        "PREREGISTRATION.json",
+        "selected_development_rows.csv",
+        "SEQUENCE_BUFFER_SENSITIVITY.json",
+        "THRESHOLD_GRAPH_STABILITY.json",
+    ]
+    return finalize_and_publish_completion(
+        output_root,
+        completion,
+        required_artifacts=required_artifacts,
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> None:
