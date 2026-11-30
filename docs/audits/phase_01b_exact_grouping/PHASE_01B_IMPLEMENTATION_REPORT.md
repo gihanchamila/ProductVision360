@@ -121,6 +121,9 @@ strengthened.
 - A bounded sample cannot prove full-population partition feasibility.
 - Proxy groups cannot certify specimen or session independence.
 - Universal bitwise reproducibility across hardware/backends is not claimed.
+- The unmodified free Colab runtime is accepted only by the isolated Phase 1B audit
+  envelope recorded in the draft configuration. This does not revise the wider
+  production/training dependency contract or resolve that audit finding.
 - The bounded producer is atomic but not resumable by shard; interruption requires a
   fresh immutable run ID. A resumable per-class/shard design is deferred to any approved
   full-development implementation.
