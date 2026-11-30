@@ -631,18 +631,6 @@ configuration, compact reports, decisions, and checksums belong in Git. See
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for the full contract.
 
 ## Next steps
-
-### Immediate
-
-1. Resolve every merge-conflict marker in active grouped notebooks and support modules.
-2. Validate every notebook as JSON and run `compileall`, `pytest`, and Ruff successfully.
-3. Smoke-test one Logistic Regression fold and one MobileNetV2 head fold.
-4. Train and register all six grouped-v3 model families using the approved folds.
-5. Run the common grouped Validation comparison.
-6. Freeze the exact provisional leader without opening Test.
-7. Implement and authorize the one-time locked-Test evaluation.
-8. Publish uncertainty, per-class errors, latency, size, and limitations.
-
 ### Engineering and research
 
 - Convert long notebook jobs into resumable command-line pipelines.
