@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_NOT_APPROVED",
+  "workflow_id": "final_evaluation_v3_grouped_phase1b_exact_audit",
+  "supersedes_if_approved": "final_evaluation_v3_grouped",
+  "random_state": 42,
+  "development_only": true,
+  "official_test_access_forbidden": true,
+  "publish_production_ready_marker": false,
+  "input": {
+    "development_manifest_relative_path": "results/evaluation/final_evaluation_v3_grouped/partition_audit/leakage_gate/candidate_A_0980_h2/assigned_source_training.csv",
+    "images_archive_relative_path": "data/processed/ProduceVision360_group_pipeline_images.zip",
+    "required_rows": 138642,
+    "required_classes": 262,
+    "allowed_image_prefixes": ["Training/", "Validation/"]
+  },
+  "sample": {
+    "selection_version": "all_classes_le_300_plus_20_larger_v1",
+    "include_all_classes_with_at_most_rows": 300,
+    "larger_class_count": 20,
+    "force_sparse_group_class_count": 10,
+    "force_large_component_class_count": 10,
+    "maximum_sample_rows": 30000,
+    "maximum_oracle_same_label_pairs": 12000000,
+    "cross_label_maximum_rows": 2000
+  },
+  "embedding": {
+    "architecture": "MobileNetV2",
+    "weights": "imagenet",
+    "include_top": false,
+    "pooling": "avg",
+    "input_size": [224, 224],
+    "rgb": true,
+    "resize_interpolation": "Pillow.BILINEAR",
+    "preprocessing": "tf.keras.applications.mobilenet_v2.preprocess_input",
+    "computation_policy": "float32",
+    "storage_dtype": "float32",
+    "normalization": "L2 with float64 norms then float32 persistence",
+    "batch_size": 64
+  },
+  "edge_discovery": {
+    "method": "exact_same_label_dhash_first_then_float32_cosine",
+    "provisional_cosine_threshold": 0.98,
+    "provisional_dhash_radius": 2,
+    "cosine_threshold_grid": [0.975, 0.98, 0.985],
+    "dhash_radius_grid": [0, 2, 4],
+    "candidate_backend": "auto",
+    "hamming_block_size": 512,
+    "cosine_batch_size": 65536,
+    "cosine_ambiguity_band": 0.000001,
+    "maximum_candidate_pairs": 10000000,
+    "maximum_mask_probes": 50000000,
+    "fixed_k_configuration_grid": [5, 10, 20, 50, 100]
+  },
+  "graph_diagnostics": {
+    "large_component_thresholds": [10, 50, 100],
+    "manual_review_seed": 42,
+    "manual_review_per_category": 25,
+    "diameter_exact_maximum_component_rows": 500,
+    "endpoint_sample_pairs_per_large_component": 1000
+  },
+  "sequence_sensitivity": {
+    "buffer_grid": [1, 2, 5, 10, 20],
+    "primary_protocol": false
+  },
+  "acceptance": {
+    "exact_edge_missing": 0,
+    "exact_edge_unexpected": 0,
+    "duplicate_edges": 0,
+    "component_membership_difference": 0,
+    "minimum_prepartition_groups_per_class_for_five_fold_plus_holdout": 6,
+    "minimum_training_groups_per_class_for_five_fold": 5,
+    "preferred_training_groups_per_class": 10,
+    "preferred_heldout_groups_per_class_fold": 2,
+    "manual_review_required": true,
+    "team_approval_required": true
+  },
+  "output": {
+    "relative_root": "results/evaluation/final_evaluation_v3_grouped/phase_01b_exact_grouping",
+    "immutable_run_directories": true,
+    "production_marker_forbidden": true
+  }
+}
