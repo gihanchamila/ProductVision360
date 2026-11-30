@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "workflow_id": "final_evaluation_v3_grouped",
+  "protocol_id": "alternative_5_full__20261129T040729-24a9a592",
+  "store_id": "universal_originals_v1__bc3a80fcee634bdc60e4ef2a",
+  "random_state": 42,
+  "n_folds": 5,
+  "images_per_class": 100,
+  "feature_set": "hog_hsv",
+  "pca_components": 128,
+  "models": {
+    "logistic_regression": {"C": 1.0, "max_iter": 1000},
+    "linear_svm": {"C": 1.0, "max_iter": 5000, "tol": 0.001},
+    "random_forest": {
+      "n_estimators": 50,
+      "max_depth": 25,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_samples": 0.5
+    }
+  }
+}
