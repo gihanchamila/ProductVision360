@@ -1,5 +1,7 @@
 # Grouped-v3 Evaluation
 
+## Historical grouped-v3 path
+
 Active leakage-aware audit, readiness, and grouped model-evaluation workflow. The
 accepted manifest prevents proxy-related images from crossing Training/Validation or
 cross-validation boundaries.
