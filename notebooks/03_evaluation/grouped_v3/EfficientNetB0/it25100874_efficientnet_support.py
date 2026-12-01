@@ -214,6 +214,14 @@ def _read_batch(handle: zipfile.ZipFile, members: dict[str, str], paths: list[st
     return np.stack(images)
 
 
+def _embedding_block_identity(block: pd.DataFrame) -> str:
+    digest = hashlib.sha256()
+    for row in block[["row_id", "image_relative_path", "encoded_label"]].itertuples(index=False, name=None):
+        digest.update(json.dumps([str(row[0]), str(row[1]), int(row[2])], separators=(",", ":")).encode())
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
 def embed_population(context: dict[str, Any], split: str) -> Path:
     require(split in {"training", "validation"}, "Unsupported embedding split")
     if split == "validation":
@@ -227,10 +235,13 @@ def embed_population(context: dict[str, Any], split: str) -> Path:
         for shard, start in enumerate(range(0, len(frame), CFG["EMBED_SHARD_ROWS"])):
             stop = min(len(frame), start + CFG["EMBED_SHARD_ROWS"]); block = frame.iloc[start:stop]
             path, marker = out / f"shard_{shard:04d}.npz", out / f"shard_{shard:04d}.json"
+            identity = {"run_id": context["run_id"], "model_key": CFG["MODEL_KEY"],
+                        "code_sha256": CFG["CODE_SHA256"], "population_sha256": _embedding_block_identity(block)}
             if marker.is_file():
                 record = read_json(marker)
                 require(path.is_file() and sha256(path) == record["sha256"] and
-                        record["start"] == start and record["stop"] == stop,
+                        record["start"] == start and record["stop"] == stop and
+                        all(record.get(key) == value for key, value in identity.items()),
                         f"Embedding checkpoint mismatch: {path}")
                 continue
             parts = []
@@ -246,7 +257,7 @@ def embed_population(context: dict[str, Any], split: str) -> Path:
                      y=block["encoded_label"].to_numpy(dtype=np.int32))
             os.replace(temporary, path)
             atomic_json(marker, {"sha256": sha256(path), "start": start, "stop": stop,
-                                 "rows": len(block), "dimensions": 1280})
+                                 "rows": len(block), "dimensions": 1280, **identity})
             print(f"{split} embeddings: {stop:,}/{len(frame):,}", flush=True)
     del backbone; tf.keras.backend.clear_session(); gc.collect()
     atomic_json(out / "EMBEDDINGS_READY.json", {"status": "READY", "rows": len(frame),
@@ -289,6 +300,12 @@ def build_head(spec: dict[str, Any]):
                       learning_rate=float(spec["learning_rate"]), weight_decay=float(spec["weight_decay"])),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
     return model
+
+
+def restored_best_epoch(history: dict[str, list[float]]) -> int:
+    values = np.asarray(history.get("val_loss", []), dtype=np.float64)
+    require(values.size > 0 and np.isfinite(values).all(), "Missing or invalid validation-loss history")
+    return int(np.argmin(values)) + 1
 
 
 def _class_weight(y: np.ndarray) -> dict[int, float]:
@@ -360,9 +377,11 @@ def run_search(context: dict[str, Any], X: np.ndarray, y: np.ndarray) -> pd.Data
                                callbacks=callbacks, verbose=2)
             elapsed = time.perf_counter() - started
             probability = head.predict(X[held], batch_size=int(spec["batch_size"]), verbose=0).astype(np.float32)
+            best_epoch = restored_best_epoch(history.history)
             record = {"candidate": spec["id"], "outer_fold": outer, "inner_fold": inner,
                       "fit_rows": len(fit), "early_stop_rows": len(early), "held_rows": len(held),
-                      "epochs": len(history.history["loss"]), "fit_seconds": elapsed,
+                      "epochs": best_epoch, "restored_best_epoch": best_epoch,
+                      "epochs_executed": len(history.history["loss"]), "fit_seconds": elapsed,
                       **metrics(y[held], probability, context["train"].iloc[held]["group_id"])}
             directory.mkdir(parents=True, exist_ok=True)
             temporary = pred_path.with_name(f".{pred_path.name}.{uuid.uuid4().hex}.tmp.npz")
@@ -381,7 +400,8 @@ def select_candidate(context: dict[str, Any], result: pd.DataFrame) -> dict[str,
     summary = (result.groupby("candidate", as_index=False)
                .agg(folds=("outer_fold", "count"), mean_macro_f1=("macro_f1", "mean"),
                     std_macro_f1=("macro_f1", lambda values: float(np.std(values, ddof=0))), mean_group_f1=("group_weighted_macro_f1", "mean"),
-                    mean_log_loss=("log_loss", "mean"), median_epochs=("epochs", "median"),
+                    mean_log_loss=("log_loss", "mean"), median_epochs=("restored_best_epoch", "median"),
+                    mean_epochs_executed=("epochs_executed", "mean"),
                     total_fit_seconds=("fit_seconds", "sum")))
     eligible = summary[summary["folds"] == 5].sort_values(
         ["mean_macro_f1", "candidate"], ascending=[False, True], kind="mergesort")
@@ -469,9 +489,17 @@ def export_image_model(context: dict[str, Any], head) -> Path:
     probability = head(embedding, training=False)
     model = tf.keras.Model(inputs, probability, name="producevision360_efficientnet_b0")
     path = context["run"] / "image_model.keras"; model.save(path)
+    sample = context["validation"].head(min(16, len(context["validation"])))
+    with zipfile.ZipFile(context["archive"]) as archive:
+        pixels = _read_batch(archive, _archive_members(archive), sample["image_relative_path"].tolist())
+    reference = head(backbone(pixels, training=False), training=False).numpy().astype(np.float32)
+    exported = model(pixels, training=False).numpy().astype(np.float32)
+    max_error = float(np.max(np.abs(reference - exported)))
+    require(np.allclose(reference, exported, rtol=1e-5, atol=1e-5), "Exported image-model parity failed")
     atomic_json(context["run"] / "IMAGE_MODEL.json", {"sha256": sha256(path),
                                                        "input_shape": [None,*CFG["IMAGE_SIZE"],3],
-                                                       "input_dtype": "uint8"})
+                                                       "input_dtype": "uint8", "parity_rows": len(sample),
+                                                       "parity_max_abs_error": max_error})
     return path
 
 
