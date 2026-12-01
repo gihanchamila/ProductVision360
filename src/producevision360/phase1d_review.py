@@ -26,6 +26,21 @@ def _json(path: str | Path) -> dict[str, Any]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def require_mandatory_boolean_checks(
+    checks: dict[str, Any], required: set[str]
+) -> bool:
+    """Fail closed unless every named verification result is a literal Boolean true."""
+
+    missing = required - set(checks)
+    invalid = {key: checks.get(key) for key in required if type(checks.get(key)) is not bool}
+    if missing or invalid:
+        raise ValueError(
+            "Mandatory verification results are incomplete or non-Boolean: "
+            f"missing={sorted(missing)}, invalid={invalid}"
+        )
+    return all(checks[key] is True for key in required)
+
+
 def _load_bounded(run_root: Path) -> tuple[pd.DataFrame, np.ndarray, dict[str, Any]]:
     npz_path = run_root / "bounded_float32_mobilenetv2_embeddings.npz"
     marker_path = run_root / "bounded_float32_mobilenetv2_embeddings.json"
@@ -172,18 +187,7 @@ def verify_registered_inputs(
         "stored_labels_exactly_match",
         "ordered_rows_identity_matches_marker",
     }
-    missing_checks = required_boolean_checks - set(checks)
-    invalid_checks = {
-        key: checks.get(key)
-        for key in required_boolean_checks
-        if type(checks.get(key)) is not bool
-    }
-    if missing_checks or invalid_checks:
-        raise ValueError(
-            "Mandatory verification results are incomplete or non-Boolean: "
-            f"missing={sorted(missing_checks)}, invalid={invalid_checks}"
-        )
-    passed = all(checks[key] is True for key in required_boolean_checks)
+    passed = require_mandatory_boolean_checks(checks, required_boolean_checks)
     record = {
         "schema_version": 1,
         "status": "VERIFIED" if passed else "FAILED",
