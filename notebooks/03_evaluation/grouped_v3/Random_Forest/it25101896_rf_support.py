@@ -22,6 +22,8 @@ def configure(settings, code_sha256):
     if required-settings.keys(): raise KeyError(f"Missing settings: {sorted(required-settings.keys())}")
     if set(settings["SEARCH_PLAN"])!={"hsv","hog","combined"}: raise ValueError("SEARCH_PLAN must cover all modalities")
     CFG.clear(); CFG.update(settings); CFG["CODE_SHA256"]=code_sha256
+    if int(CFG["CV_TREES"]) != int(CFG["FINAL_TREES"]):
+        raise ValueError("CV_TREES and FINAL_TREES must match so selection and final fitting use the registered capacity")
 
 def sha256(path, block=2**20):
     digest=hashlib.sha256()
