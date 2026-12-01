@@ -22,6 +22,7 @@ from producevision360.review_agreement import (
     linearly_weighted_kappa,
     validate_reviewer_forms,
 )
+from producevision360.phase1d_review import require_mandatory_boolean_checks
 
 
 def _metadata() -> pd.DataFrame:
@@ -273,3 +274,19 @@ def test_review_package_rejects_existing_output(tmp_path: Path) -> None:
             output_root=output,
             source_artifact_hashes={"bounded": "a" * 64},
         )
+
+
+def test_mandatory_boolean_checks_fail_closed() -> None:
+    required = {"manifest_matches", "archive_matches"}
+    assert require_mandatory_boolean_checks(
+        {"manifest_matches": True, "archive_matches": True}, required
+    )
+    with pytest.raises(ValueError, match="incomplete"):
+        require_mandatory_boolean_checks({}, required)
+    with pytest.raises(ValueError, match="non-Boolean"):
+        require_mandatory_boolean_checks(
+            {"manifest_matches": 1, "archive_matches": True}, required
+        )
+    assert not require_mandatory_boolean_checks(
+        {"manifest_matches": True, "archive_matches": False}, required
+    )
