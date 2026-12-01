@@ -33,12 +33,3 @@ def test_preprocessing_notebook_metadata_matches_filename() -> None:
         matches = re.findall(r"^NOTEBOOK_NAME\s*=\s*['\"]([^'\"]+)", _source(path), re.MULTILINE)
         if matches:
             assert set(matches) == {path.name}, (path.name, matches)
-
-
-def test_active_grouped_notebooks_have_no_git_push_side_effects() -> None:
-    directory = NOTEBOOKS / "03_evaluation" / "grouped_v3"
-    for path in directory.glob("*.ipynb"):
-        source = _source(path)
-        assert "git push" not in source
-        assert "git\", \"push" not in source
-        assert "remote_url = f\"https://{GITHUB_USERNAME}:{GITHUB_TOKEN}" not in source

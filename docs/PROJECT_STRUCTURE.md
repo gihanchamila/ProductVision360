@@ -31,16 +31,15 @@ removed in a dedicated change.
 3. `02_baseline_preprocessing/` creates cleaned images, labels, augmentations, and base
    features.
 4. `03_evaluation/archive_v2_frame_level/` preserves provisional frame-level evidence.
-5. `03_evaluation/grouped_v3/` is the active leakage-aware workflow.
 
 Notebooks may orchestrate jobs and display results, but data validation, feature
 generation, training, evaluation, and artifact writing belong in package modules.
 
 ## Workflow isolation
 
-All generated paths must include a workflow ID. The archived namespace is
-`final_evaluation_v2`; the active namespace is `final_evaluation_v3_grouped`. Models,
-features, experiment records, logs, and evaluation results must never cross namespaces.
+All generated paths must include a workflow ID. The retained evaluation namespace is
+`final_evaluation_v2`. Models, features, experiment records, logs, and evaluation
+results must never cross namespaces.
 
 ## Generated directories
 

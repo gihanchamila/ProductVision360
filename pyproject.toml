@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "producevision360"
 version = "0.1.0"
-description = "Leakage-aware produce recognition training and evaluation system"
+description = "Produce recognition training and evaluation system"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 dependencies = [
@@ -30,10 +30,6 @@ dev = [
   "ruff>=0.8,<1",
 ]
 notebooks = ["jupyter>=1.1,<2"]
-
-[project.scripts]
-pv360-grouped-protocol = "producevision360.grouped_protocol:main"
-pv360-leakage-gate = "producevision360.grouped_leakage_gate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

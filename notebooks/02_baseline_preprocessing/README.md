@@ -11,6 +11,4 @@ dependency chain:
 6. HOG feature engineering.
 
 Each stage reads the previous stage's ZIP from `data/processed/` and writes its own ZIP,
-EDA figures, compact outputs, and logs under the matching `results/` namespace. For the
-new grouped-v3 workflow, augmentation lineage must additionally force every generated
-image to inherit its source parent's grouped split and fold.
+EDA figures, compact outputs, and logs under the matching `results/` namespace.
