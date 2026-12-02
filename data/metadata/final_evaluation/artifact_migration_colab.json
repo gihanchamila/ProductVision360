@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "new_path": "data/metadata/final_evaluation/01_census/manifest.parquet",
+      "old_path": "data/metadata/final_evaluation/manifest.parquet",
+      "sha256": "299be94484eef9aa9ca512d6c6c822fc9cd745bc325338a0116edc0311c7dc07",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/01_census/fingerprint.json",
+      "old_path": "data/metadata/final_evaluation/fingerprint.json",
+      "sha256": "8c51b485c877fc6b6bfa5b17c03d1ec11119799e780a3afb8bf835bb5cc315f8",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/01_census/census.json",
+      "old_path": "data/metadata/final_evaluation/census.json",
+      "sha256": "e99525133a4c3cca79034151189572cec170abcf984933f670d1060cefab1f45",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/01_census/duplicates.csv",
+      "old_path": "data/metadata/final_evaluation/duplicates.csv",
+      "sha256": "517b203adac3da9f6b64ceabfdd287ef381c140516b6f5c2f8fa164292119b8b",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/02_relations/pairs.parquet",
+      "old_path": "data/metadata/final_evaluation/pairs.parquet",
+      "sha256": "3e6a3dc9d9cb8ad657b9f5a21bf3ee424a7b7fd00b2a99177357f6e09bc7409c",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/02_relations/relations.json",
+      "old_path": "data/metadata/final_evaluation/relations.json",
+      "sha256": "4e64505959417b1e5760dcdcad7aace6c982c2378b50b97a0368eda0974beeb8",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/02_relations/review.csv",
+      "old_path": "data/metadata/final_evaluation/review.csv",
+      "sha256": "cdbe759b1fd08f8d39d27779711eb86f0791d7397430aca0a4d58797c169242a",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/02_relations/lineage.parquet",
+      "old_path": "data/metadata/final_evaluation/lineage.parquet",
+      "sha256": "687a1f7c89bca4b0fb0058e5f344389d066f26f3a28e533a4e67cc08edcb94d6",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/02_relations/lineage.json",
+      "old_path": "data/metadata/final_evaluation/lineage.json",
+      "sha256": "d6009e131367026c25d98f59aba610e34431aea1512af84e45ae439a47d891db",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/03_groups/source_inventory.json",
+      "old_path": "data/metadata/final_evaluation/source_inventory.json",
+      "sha256": "55d7f2ce5e8486492a07b7d1e2226ecca89ded50860e112c77b556a842b16870",
+      "status": "verified"
+    },
+    {
+      "new_path": "data/metadata/final_evaluation/03_groups/source_mapping_probe.json",
+      "old_path": "data/metadata/final_evaluation/source_mapping_probe.json",
+      "sha256": "a186ba1ba2a1200acfb3d5d9ced2739905da2a35cdc9b835455de786f84615c5",
+      "status": "verified"
+    }
+  ],
+  "schema_version": 1
+}
