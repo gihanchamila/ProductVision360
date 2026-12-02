@@ -11,6 +11,7 @@ from PIL import Image
 from producevision360.relations import (
     add_image_scores,
     audit_lineage,
+    audit_metadata_bundle,
     cache_identity,
     calibration_sample,
     combine_candidates,
@@ -18,6 +19,8 @@ from producevision360.relations import (
     difference_hash,
     embedding_candidates,
     generate_candidates,
+    group_support,
+    provisional_components,
     resume_review,
     save_review,
     stable_pair_id,
@@ -188,3 +191,79 @@ def test_pair_and_cache_identities_are_stable_and_configuration_sensitive() -> N
     first = cache_identity("manifest", {"model": "MobileNetV2", "size": 224})
     assert first == cache_identity("manifest", {"size": 224, "model": "MobileNetV2"})
     assert first != cache_identity("changed", {"model": "MobileNetV2", "size": 224})
+
+
+def test_calibration_sample_round_robins_across_classes() -> None:
+    rows = []
+    for class_name in ("Apple", "Banana", "Cherry"):
+        for index in range(4):
+            rows.append({
+                "pair_id": f"{class_name}-{index}",
+                "class_label_a": class_name,
+                "class_label_b": class_name,
+                "candidate_methods": "filename_neighborhood",
+                "cross_partition": True,
+                "rotation_a": "r0",
+                "rotation_b": "r0",
+                "frame_distance": index + 1,
+                "dhash_distance": index,
+                "exact_byte_match": False,
+            })
+    sample = calibration_sample(pd.DataFrame(rows), target_size=6, random_state=11)
+    assert sample["class_label_a"].value_counts().to_dict() == {
+        "Apple": 2, "Banana": 2, "Cherry": 2,
+    }
+
+
+def test_metadata_audit_and_provisional_transitive_components() -> None:
+    manifest = _manifest().iloc[:3].copy()
+    pairs = pd.DataFrame([
+        {
+            "pair_id": stable_pair_id("a", "b"),
+            "sample_id_a": "a", "sample_id_b": "b",
+            "source_path_a": manifest.iloc[0]["source_relative_path"],
+            "source_path_b": manifest.iloc[1]["source_relative_path"],
+            "class_label_a": "Apple", "class_label_b": "Apple",
+            "partition_a": "Training", "partition_b": "Validation",
+            "frame_index_a": 1, "frame_index_b": 3, "frame_distance": 2,
+            "exact_byte_match": False, "cross_partition": True,
+            "cross_class": False, "dhash_distance": 1,
+        },
+        {
+            "pair_id": stable_pair_id("b", "c"),
+            "sample_id_a": "b", "sample_id_b": "c",
+            "source_path_a": manifest.iloc[1]["source_relative_path"],
+            "source_path_b": manifest.iloc[2]["source_relative_path"],
+            "class_label_a": "Apple", "class_label_b": "Pear",
+            "partition_a": "Validation", "partition_b": "Test",
+            "frame_index_a": 3, "frame_index_b": np.nan, "frame_distance": np.nan,
+            "exact_byte_match": False, "cross_partition": True,
+            "cross_class": True, "dhash_distance": 2,
+        },
+    ])
+    audit = audit_metadata_bundle(manifest, pairs)
+    assert audit["missing_pair_endpoints"] == 0
+    assert audit["endpoint_metadata_mismatches"] == 0
+    groups = provisional_components(manifest, pairs, [True, True], rule_name="test-chain")
+    assert groups["provisional_group_id"].nunique() == 1
+    assert groups["component_size"].eq(3).all()
+    support = group_support(manifest, groups)
+    assert support.set_index("class_label").loc["Apple", "groups"] == 1
+
+
+def test_provisional_components_are_deterministic_and_validate_coverage() -> None:
+    manifest = _manifest().iloc[:3].copy()
+    pairs = generate_candidates(manifest, frame_window=4)
+    first = provisional_components(manifest, pairs, [True] * len(pairs), rule_name="all")
+    shuffled_pairs = pairs.sample(frac=1, random_state=5)
+    second = provisional_components(
+        manifest.sample(frac=1, random_state=4),
+        shuffled_pairs,
+        [True] * len(shuffled_pairs),
+        rule_name="all",
+    )
+    assert first.set_index("sample_id")["provisional_group_id"].to_dict() == second.set_index(
+        "sample_id"
+    )["provisional_group_id"].to_dict()
+    with pytest.raises(ValueError, match="one boolean"):
+        provisional_components(manifest, pairs, [], rule_name="all")
