@@ -1,0 +1,146 @@
+{
+  "file_count": 339508,
+  "image_count": 339242,
+  "raw_archive": "data/raw/fruits.zip",
+  "raw_archive_sha256": "da6071256e10b824faae5ac626a6a7d9ec6bebf4a8207532888c2c97e71bbb26",
+  "readme_paths": [
+    "fruits-360_100x100/fruits-360/README.md",
+    "fruits-360_3-body-problem/fruits-360-3-body-problem/README.md",
+    "fruits-360_meta/fruits-360-meta/Papers/readme.txt",
+    "fruits-360_meta/fruits-360-meta/README.md",
+    "fruits-360_multi/README.md",
+    "fruits-360_original-size/fruits-360-original-size/Papers/readme.txt",
+    "fruits-360_original-size/fruits-360-original-size/README.md"
+  ],
+  "readme_previews": {
+    "fruits-360_100x100/fruits-360/README.md": "# Fruits-360: A dataset of images containing fruits, vegetables, nuts, seeds and fungi #\r\n\r\n## Version: 2026.8.30.0 ##\r\n\r\n## Branch: 100x100 ##\r\n\r\nA high-quality dataset of images containing fruits, vegetables, nuts, seeds and fungi. The following fruits, vegetables, nuts and seeds are included: \r\nAlmonds, Apples (different varieties: Crimson Snow, Golden, Golden-Red, Granny Smith, Pink Lady, Red, Red Delicious), Apricot, Avocado, Avocado ripe, Banana (Yellow, Red, Lady Finger), Beetroot Red, Blackberrie, Blueberry, Cabage, Caju seed, Cactus fruit, Cantaloupe (2 varieties), Carambola, Carrot, Cauliflower, Celery, Cherry (different varieties, Rainier), Cherry Wax (Yellow, Red, Black), Cherimoya, Chestnut, Clementine, Cocos, Corn (with husk), Cucumber (ripened, various), Dates, Eggplant (normal and long), Fig, Ginger Root, Gooseberry, Granadilla, Grape (Blue, Pink, White (different varieties)), Grapefruit (Pink, White), Guava, Hazelnut, Huckleberry, Kiwi, Kaki, Kohlrabi, Kumsquats, Lemon (normal, Meyer), Lime, Lychee, Mandarine, Mango (Green, Red), Mangostan, Maracuja, Melon Piel de Sapo, Mulberry, Mushroom (Champignon), Nectarine (Regular, Flat), Nut (Forest, Pecan), Onion (Red, White), Orange, Papaya, Passion fruit, Peach (different varieties), Pepino, Pear (different varieties, Abate, Forelle, Kaiser, Monster, Red, Stone, Williams), Pepper (Red, Green, Orange, Yellow), Physalis (normal, with Husk), Pineapple (normal, Mini), Pistachio, Pitahaya Red, Plum (different varieties), Pomegranate, Pomelo Sweetie, Potato (Red, Sweet, White), Quince, Rambutan, Raspberry, Redcurrant, Salak, Strawberry (normal, Wedge), Tamarillo, Tangelo, Tomato (different varieties, Maroon, Cherry Red, Yellow, not ripened, Heart), Walnut, Watermelon, Zucchini (white and dark).\r\n\r\n## Dataset properties ##\r\n\r\nTotal number of images: 184838.\r\n\r\nTraining set size: 138642 images.\r\n\r\nTest set size: 46196 images.\r\n\r\nNumber of classes: 262 (fruits, vegetables, nuts, seeds and fungi).\r\n\r\nImage size: 100x100 pixels.\r\n\r\n## Filename format ##\r\n\r\nimage_index_100.jpg (e.g. 31_100.jpg) or \r\n\r\nr_image_index_100.jpg (e.g. r_31_100.jpg) or \r\n\r\nr?_image_index_100.jpg (e.g. r2_31_100.jpg)\r\n\r\nwhere \"r\" stands for rotated fruit. \"r2\" means that the fruit was rotated around the 3rd axis. \r\n\"100\" comes from image size (100x100 pixels).\r\n\r\nDifferent varieties of the same fruit (apple for instance) are stored as belonging to different classes.\r\n\r\n## Repository structure ##\r\n\r\nFolders [Training](Training) and [Test](Test) contain images for training and testing purposes.\r\n\r\n## Alternate download ##\r\n\r\nThe Fruits-360 dataset can be downloaded from: \r\n\r\n**Kaggle** [https://www.kaggle.com/moltean/fruits](https://www.kaggle.com/moltean/fruits)\r\n\r\n**GitHub** [https://github.com/fruits-360](https://github.com/fruits-360)\r\n\r\n## How to cite ##\r\n\r\nMihai Oltean, __Fruits-360 dataset__, 2017-.\r\n\r\n## How the Fruits-360 dataset was created ##\r\n\r\nFruits and vegetables were planted in the shaft of a low speed motor (3 rpm) and a short movie of 20 seconds was recorded. \r\n\r\nA Logitech C920 camera was used for filming the fruits. This is one of the best webcams available.\r\n\r\nBehind the fruits I placed a white sheet of paper as background. \r\n\r\nHowever due to the variations in the lighting conditions, the background was not uniform and I wrote a dedicated algorithm which extract the fruit from the background. This algorithm is of flood fill type: \r\nwe start from each edge of the image and we mark all pixels there, then we mark all pixels found in the neighborhood of the already marked pixels for which the distance between colors is less than a prescribed value. We repeat the previous step until no more pixels can be marked.\r\n\r\nAll marked pixels are considered as being background (which is then filled with white) and the rest of pixels are considered as belonging to the object.\r\n\r\nThe maximum value for the distance between 2 neighbor pixels is a parameter of the algorithm and is set (by trial and erro",
+    "fruits-360_3-body-problem/fruits-360-3-body-problem/README.md": "# Fruits-360: 3-body problem #\r\n\r\n## Version: 2025.06.18.3 ##\r\n\r\nA 3-class (Apples, Cherries and Tomatoes) classification problem.\r\n\r\nThe task is to assign each picture to one of three classes. Training is done on some varieties of Apples, Cherries and Tomatoes and the test is done on other varieties of Apples, Cherries and Tomatoes.\r\n\r\nTraining and Test folders contain different varieties of fruits and vegetables. \r\nThis is different from the classic Fruits-360 dataset where pictures of the same fruit were in both Training and Test folders!\r\n\r\n## Dataset properties ##\r\n\r\nTotal number of images: 49236.\r\n\r\nTraining set size: 35426 images.\r\n\r\nTest set size: 13810 images.\r\n\r\nNumber of classes: 3 (Apples, Cherries, Tomatoes).\r\n\r\nNumber of varieties: Apples = 32; Cherries = 12; Tomatoes = 19.\r\n\r\nImage size: 100x100 pixels.\r\n\r\n## Filename format ##\r\n\r\nimage_index_100.jpg (e.g. 31_100.jpg) or \r\n\r\nr_image_index_100.jpg (e.g. r_31_100.jpg) or \r\n\r\nr?_image_index_100.jpg (e.g. r2_31_100.jpg)\r\n\r\nwhere \"r\" stands for rotated fruit. \"r2\" means that the fruit was rotated around the 3rd axis. \r\n\"100\" comes from image size (100x100 pixels).\r\n\r\n## Repository structure ##\r\n\r\nFolders [Training](Training) and [Test](Test) contain images for training and testing purposes.\r\n\r\n## Alternate download ##\r\n\r\nThe Fruits-360 dataset can be downloaded from: \r\n\r\n**Kaggle** [https://www.kaggle.com/moltean/fruits](https://www.kaggle.com/moltean/fruits)\r\n\r\n**GitHub** [https://github.com/fruits-360](https://github.com/fruits-360)\r\n\r\n## How to cite ##\r\n\r\nMihai Oltean, __Fruits-360 dataset__, 2017-.\r\n\r\n## License ##\r\n\r\nCC BY-SA 4.0\r\n\r\nCopyright (c) 2017-, [Mihai Oltean](https://mihaioltean.github.io)\r\n\r\nYou are free to:\r\n\r\n*Share* \u2014 copy and redistribute the material in any medium or format for any purpose, even commercially.\r\n\r\n*Adapt* \u2014 remix, transform, and build upon the material for any purpose, even commercially.\r\n\r\nUnder the following terms:\r\n\r\n*Attribution* \u2014 You must give appropriate credit , provide a link to the license, and indicate if changes were made . You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\r\n\r\n*ShareAlike* \u2014 If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.",
+    "fruits-360_meta/fruits-360-meta/Papers/readme.txt": "Mihai Oltean, Fruits 360 dataset: new research directions, Technical report, 2021.\r\n\r\nhttps://www.researchgate.net/publication/354535752_Fruits_360_dataset_new_research_directions",
+    "fruits-360_meta/fruits-360-meta/README.md": "# Fruits-360: A dataset of images containing fruits, vegetables, nuts and seeds #\r\n\r\n## Version: 2026.3.6.0 ##\r\n\r\n## Branch: meta\r\n\r\nThe archive contains information about the fruits, vegetables, nuts and seeds in the Fruits-360 dataset.\r\n\r\n## Dataset properties ##\r\n\r\nThe number of classes: 253.\r\n\r\n26 classes contains full information.\r\nThe others contain only information about the _type_, _defects_ and _ripeness/maturity_ state.\r\n\r\n## Repository structure ##\r\n\r\nFolder _Meta_ contains information about the objects in the dataset.\r\nFor each object I included information like: type, size, ripeness state, water content, fructose content, growth location, etc.\r\n\r\n[dictionary.txt](dictionary.txt) contains the list of attributes and their possible values.\r\n\r\n## How to cite ##\r\n\r\nMihai Oltean, [Fruits 360 dataset: new research directions](https://www.researchgate.net/publication/354535752_Fruits_360_dataset_new_research_directions), Technical report, 2021.\r\n\r\n## Alternate download ##\r\n\r\nThe Fruits-360 dataset can be downloaded from: \r\n\r\n**Kaggle** [https://www.kaggle.com/moltean/fruits](https://www.kaggle.com/moltean/fruits)\r\n\r\n**GitHub** [https://github.com/fruits-360](https://github.com/fruits-360)\r\n\r\n## License ##\r\n\r\nCC BY-SA 4.0\r\n\r\nCopyright (c) 2017-, [Mihai Oltean](https://mihaioltean.github.io)\r\n\r\nYou are free to:\r\n\r\n*Share* \u2014 copy and redistribute the material in any medium or format for any purpose, even commercially.\r\n\r\n*Adapt* \u2014 remix, transform, and build upon the material for any purpose, even commercially.\r\n\r\nUnder the following terms:\r\n\r\n*Attribution* \u2014 You must give appropriate credit , provide a link to the license, and indicate if changes were made . You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\r\n\r\n*ShareAlike* \u2014 If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.\r\n\r\n",
+    "fruits-360_multi/README.md": "# Fruits-360: A dataset of images containing fruits, vegetables, nuts and seeds #\r\n\r\n## Version: 2026.07.25.0 ##\r\n\r\n## Branch: multi ##\r\n\r\nMultiple fruits, vegetables, nuts, seeds in the same picture.\r\n\r\n## Dataset properties ##\r\n\r\nTotal number of images: 724.\r\n\r\n## Alternate download ##\r\n\r\nThe Fruits-360 dataset can be downloaded from: \r\n\r\n**Kaggle** [https://www.kaggle.com/moltean/fruits](https://www.kaggle.com/moltean/fruits)\r\n\r\n**GitHub** [https://github.com/fruits-360](https://github.com/fruits-360)\r\n\r\n## How to cite ##\r\n\r\nMihai Oltean, __Fruits-360 dataset__, 2017-.\r\n\r\n## How the Fruits-360 dataset was created ##\r\n\r\nPictures from the [test-multiple_fruits](test-multiple_fruits) folder were taken with Nexus 5X phone (2017-2020), iPhone 11 (2020-2025), iPhone 14 (2025-).\r\n\r\n## License ##\r\n\r\nCC BY-SA 4.0\r\n\r\nCopyright (c) 2017-, [Mihai Oltean](https://mihaioltean.github.io)\r\n\r\nYou are free to:\r\n\r\n*Share* \u2014 copy and redistribute the material in any medium or format for any purpose, even commercially.\r\n\r\n*Adapt* \u2014 remix, transform, and build upon the material for any purpose, even commercially.\r\n\r\nUnder the following terms:\r\n\r\n*Attribution* \u2014 You must give appropriate credit , provide a link to the license, and indicate if changes were made . You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\r\n\r\n*ShareAlike* \u2014 If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.\r\n",
+    "fruits-360_original-size/fruits-360-original-size/Papers/readme.txt": "Mihai Oltean, Fruits 360 dataset: new research directions, Technical report, 2021.\r\n\r\nhttps://www.researchgate.net/publication/354535752_Fruits_360_dataset_new_research_directions",
+    "fruits-360_original-size/fruits-360-original-size/README.md": "# Fruits-360: A dataset of images containing fruits, vegetables, nuts, seeds and fungi #\r\n\r\n## Version: 2026.9.03.0 ##\r\n\r\n## Branch: original-size ##\r\n\r\nA high-quality dataset of images containing fruits, vegetables, nuts, seeds and fungi.\r\n\r\n## Dataset properties ##\r\n\r\nTotal number of images: 104444.\r\n\r\nTraining set size: 52292 images.\r\n\r\nValidation set size: 26154 images\r\n\r\nTest set size: 25998 images.\r\n\r\nNumber of classes: 147 (fruits, vegetables, nuts, seeds and fungi).\r\n\r\nImage size: various (original, captured, size) pixels.\r\n\r\n## Filename format ##\r\n\r\nr?_image_index.jpg (e.g. r2_31.jpg)\r\n\r\nwhere \"r\" stands for rotated fruit. \"r2\" means that the fruit was rotated around the 3rd axis. \r\n\r\nDifferent varieties of the same fruit (apple for instance) are stored as belonging to different classes.\r\n\r\n## Repository structure ##\r\n\r\nThe images have been divided into 3 subsets: [Training](Training), [Validation](Validation) and [Test](Test).\r\n_Training_ contains about 50% of images. _Validation_ and _Test_ each contains about 25% of images.\r\n\r\nThe set of images for each object is divided into _Training_, _Validation_ and _Test_ using the following rule:\r\n_k_, _k + 2_ were moved to _Training_,\r\n_k + 1_ was moved to _Validation_,\r\n_k + 3_ was moved to _Test_.\r\n\r\n_k_ is the index of the object ( _k_ is multiple of 4).\r\n\r\n## Alternate download ##\r\n\r\nThe Fruits-360 dataset can be downloaded from: \r\n\r\n**Kaggle** [https://www.kaggle.com/moltean/fruits](https://www.kaggle.com/moltean/fruits)\r\n\r\n**GitHub** [https://github.com/fruits-360](https://github.com/fruits-360)\r\n\r\n## How to cite ##\r\n\r\nMihai Oltean, __Fruits-360 dataset__, 2017-.\r\n\r\n## How the Fruits-360 dataset was created ##\r\n\r\nFruits and vegetables were planted in the shaft of a low speed motor (3 rpm) and a short movie of 20 seconds was recorded. \r\n\r\nA Logitech C920 camera was used for filming the fruits. This is one of the best webcams available.\r\n\r\nBehind the fruits I placed a white sheet of paper as background. \r\n\r\nHowever due to the variations in the lighting conditions, the background was not uniform and I wrote a dedicated algorithm which extract the fruit from the background. This algorithm is of flood fill type: \r\nwe start from each edge of the image and we mark all pixels there, then we mark all pixels found in the neighborhood of the already marked pixels for which the distance between colors is less than a prescribed value. We repeat the previous step until no more pixels can be marked.\r\n\r\nAll marked pixels are considered as being background (which is then filled with white) and the rest of pixels are considered as belonging to the object.\r\n\r\nThe maximum value for the distance between 2 neighbor pixels is a parameter of the algorithm and is set (by trial and error) for each movie.\r\n\r\n## History ##\r\n\r\n2017.02.25 - First fruit filmed.\r\n\r\n2023.12.30 - Official Github repository is now [Fruits-360 on Github](https://github.com/fruits-360)\r\n\r\n## License ##\r\n\r\nCC BY-SA 4.0\r\n\r\nCopyright (c) 2017-, [Mihai Oltean](https://mihaioltean.github.io)\r\n\r\nYou are free to:\r\n\r\n*Share* \u2014 copy and redistribute the material in any medium or format for any purpose, even commercially.\r\n\r\n*Adapt* \u2014 remix, transform, and build upon the material for any purpose, even commercially.\r\n\r\nUnder the following terms:\r\n\r\n*Attribution* \u2014 You must give appropriate credit , provide a link to the license, and indicate if changes were made . You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\r\n\r\n*ShareAlike* \u2014 If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original."
+  },
+  "top_image_roots": [
+    {
+      "count": 138642,
+      "path": "fruits-360_100x100/fruits-360/Training"
+    },
+    {
+      "count": 52292,
+      "path": "fruits-360_original-size/fruits-360-original-size/Training"
+    },
+    {
+      "count": 46196,
+      "path": "fruits-360_100x100/fruits-360/Test"
+    },
+    {
+      "count": 35426,
+      "path": "fruits-360_3-body-problem/fruits-360-3-body-problem/Training"
+    },
+    {
+      "count": 26154,
+      "path": "fruits-360_original-size/fruits-360-original-size/Validation"
+    },
+    {
+      "count": 25998,
+      "path": "fruits-360_original-size/fruits-360-original-size/Test"
+    },
+    {
+      "count": 13810,
+      "path": "fruits-360_3-body-problem/fruits-360-3-body-problem/Test"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/Banana(lady_finger)_1.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/Banana(lady_finger)_2.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/Banana(lady_finger)_3.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/Banana(lady_finger)_4.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/Banana(lady_finger)_5.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/ananas_1.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/ananas_2.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_1.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_10.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_11.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_12.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_13.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_14.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_15.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_16.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_17.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_18.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_19.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_2.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_20.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_21.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_22.jpg"
+    },
+    {
+      "count": 1,
+      "path": "fruits-360_multi/test-multiple_fruits/apple_23.jpg"
+    }
+  ]
+}
