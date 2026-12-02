@@ -406,15 +406,15 @@ def calibration_sample(
         frame["cross_partition"], "|cross_partition", "|same_partition"
     )
     if {"class_label_a", "class_label_b"} <= set(frame.columns):
-        frame["review_stratum"] += (
-            "|classes="
-            + frame["class_label_a"].fillna("missing").astype(str)
-            + np.where(
-                frame["class_label_a"] == frame["class_label_b"],
-                "",
-                "->" + frame["class_label_b"].fillna("missing").astype(str),
-            )
+        left = frame["class_label_a"].fillna("missing").astype(str)
+        right = frame["class_label_b"].fillna("missing").astype(str)
+        frame["_class_key"] = np.where(
+            left == right,
+            left,
+            np.where(left < right, left + "->" + right, right + "->" + left),
         )
+    else:
+        frame["_class_key"] = "all"
     if {"rotation_a", "rotation_b"} <= set(frame.columns):
         missing_rotation = frame["rotation_a"].isna() | frame["rotation_b"].isna()
         same_rotation = frame["rotation_a"] == frame["rotation_b"]
@@ -438,24 +438,234 @@ def calibration_sample(
         ).astype(str)
     rng = np.random.default_rng(random_state)
     frame["_tie"] = rng.random(len(frame))
-    chosen = []
-    groups = [
-        group.sort_values(["_tie", "pair_id"])
-        for _, group in frame.groupby("review_stratum")
-    ]
-    while groups and len(chosen) < min(target_size, len(frame)):
-        remaining = []
-        for group in groups:
-            if len(chosen) >= target_size:
-                break
-            chosen.append(group.iloc[0])
-            if len(group) > 1:
-                remaining.append(group.iloc[1:])
-        groups = remaining
-    output = pd.DataFrame(chosen).drop(columns="_tie").sort_values("pair_id").reset_index(drop=True)
+    frame["_priority"] = frame.get(
+        "exact_byte_match", pd.Series(False, index=frame.index)
+    ).fillna(False).astype(int)
+    strata = frame[["_class_key", "review_stratum"]].drop_duplicates().sort_values(
+        ["_class_key", "review_stratum"], kind="stable"
+    )
+    strata["_stratum_tie"] = rng.random(len(strata))
+    frame = frame.merge(
+        strata, on=["_class_key", "review_stratum"], how="left", validate="many_to_one"
+    )
+
+    # Build a diverse vectorized queue within every class, then sample classes in
+    # rounds. Including class names in review_stratum previously exhausted a capped
+    # budget lexicographically before most classes were reached.
+    frame = frame.sort_values(
+        ["_priority", "_tie", "pair_id"],
+        ascending=[False, True, True],
+        kind="stable",
+    )
+    frame["_stratum_rank"] = frame.groupby(
+        ["_class_key", "review_stratum"], sort=True
+    ).cumcount()
+    frame = frame.sort_values(
+        ["_class_key", "_stratum_rank", "_priority", "_stratum_tie", "_tie", "pair_id"],
+        ascending=[True, True, False, True, True, True],
+        kind="stable",
+    )
+    frame["_class_rank"] = frame.groupby("_class_key", sort=True).cumcount()
+    chosen = frame.sort_values(
+        ["_class_rank", "_class_key", "_priority", "_tie", "pair_id"],
+        ascending=[True, True, False, True, True],
+        kind="stable",
+    ).head(min(target_size, len(frame)))
+    output = (
+        pd.DataFrame(chosen)
+        .drop(columns=[
+            "_tie", "_priority", "_class_key", "_stratum_tie",
+            "_stratum_rank", "_class_rank",
+        ])
+        .sort_values("pair_id")
+        .reset_index(drop=True)
+    )
     output["annotation"] = ""
     output["reviewer_notes"] = ""
     return output
+
+
+def audit_metadata_bundle(
+    manifest: pd.DataFrame,
+    pairs: pd.DataFrame,
+    *,
+    review: pd.DataFrame | None = None,
+    lineage: pd.DataFrame | None = None,
+) -> dict:
+    """Return integrity counts without silently repairing saved evidence."""
+    _validate_manifest(manifest)
+    required_pairs = {
+        "pair_id", "sample_id_a", "sample_id_b", "source_path_a", "source_path_b",
+        "class_label_a", "class_label_b", "partition_a", "partition_b",
+        "frame_index_a", "frame_index_b", "frame_distance", "exact_byte_match",
+        "cross_partition", "cross_class", "dhash_distance",
+    }
+    missing = required_pairs - set(pairs.columns)
+    if missing:
+        raise ValueError(f"Pairs are missing columns: {sorted(missing)}")
+    lookup = manifest.set_index("sample_id", drop=False)
+    endpoints_exist = pairs["sample_id_a"].isin(lookup.index) & pairs["sample_id_b"].isin(
+        lookup.index
+    )
+    valid_pairs = pairs.loc[endpoints_exist]
+    metadata_mismatches = 0
+    exact_mismatches = 0
+    if not valid_pairs.empty:
+        for suffix in ("a", "b"):
+            rows = lookup.loc[valid_pairs[f"sample_id_{suffix}"]]
+            metadata_mismatches += int(
+                (valid_pairs[f"source_path_{suffix}"].to_numpy()
+                 != rows["source_relative_path"].to_numpy()).sum()
+                + (valid_pairs[f"class_label_{suffix}"].to_numpy()
+                   != rows["class_label"].to_numpy()).sum()
+                + (valid_pairs[f"partition_{suffix}"].to_numpy()
+                   != rows["pipeline_partition"].to_numpy()).sum()
+            )
+        hash_a = lookup.loc[valid_pairs["sample_id_a"], "sha256"].to_numpy()
+        hash_b = lookup.loc[valid_pairs["sample_id_b"], "sha256"].to_numpy()
+        exact_mismatches = int(
+            (valid_pairs["exact_byte_match"].to_numpy() != (hash_a == hash_b)).sum()
+        )
+    frame_distance = np.abs(
+        pd.to_numeric(pairs["frame_index_a"], errors="coerce")
+        - pd.to_numeric(pairs["frame_index_b"], errors="coerce")
+    )
+    result = {
+        "manifest_rows": int(len(manifest)),
+        "manifest_duplicate_sample_ids": int(manifest["sample_id"].duplicated().sum()),
+        "manifest_duplicate_paths": int(manifest["source_relative_path"].duplicated().sum()),
+        "pair_rows": int(len(pairs)),
+        "duplicate_pair_ids": int(pairs["pair_id"].duplicated().sum()),
+        "duplicate_pair_endpoints": int(
+            pairs.duplicated(["sample_id_a", "sample_id_b"]).sum()
+        ),
+        "missing_pair_endpoints": int((~endpoints_exist).sum()),
+        "self_pairs": int((pairs["sample_id_a"] == pairs["sample_id_b"]).sum()),
+        "noncanonical_pair_orientation": int(
+            (pairs["sample_id_a"].astype(str) >= pairs["sample_id_b"].astype(str)).sum()
+        ),
+        "endpoint_metadata_mismatches": metadata_mismatches,
+        "exact_byte_flag_mismatches": exact_mismatches,
+        "cross_partition_flag_mismatches": int(
+            (pairs["cross_partition"]
+             != (pairs["partition_a"] != pairs["partition_b"])).sum()
+        ),
+        "cross_class_flag_mismatches": int(
+            (pairs["cross_class"] != (pairs["class_label_a"] != pairs["class_label_b"])).sum()
+        ),
+        "frame_distance_mismatches": int(
+            (~np.isclose(pairs["frame_distance"], frame_distance, equal_nan=True)).sum()
+        ),
+        "invalid_dhash_distances": int(
+            ((pairs["dhash_distance"] < 0) | (pairs["dhash_distance"] > 64)).sum()
+        ),
+    }
+    if review is not None:
+        result.update({
+            "review_rows": int(len(review)),
+            "duplicate_review_pair_ids": int(review["pair_id"].duplicated().sum()),
+            "review_pairs_missing_from_candidates": int(
+                (~review["pair_id"].isin(pairs["pair_id"])).sum()
+            ),
+        })
+    if lineage is not None:
+        result.update({
+            "lineage_rows": int(len(lineage)),
+            "duplicate_lineage_children": int(lineage["child_path"].duplicated().sum()),
+            "lineage_missing_parents": int((~lineage["parent_found"]).sum()),
+            "lineage_label_mismatches": int((~lineage["label_consistent"]).sum()),
+            "lineage_conflicting_parents": int(lineage["conflicting_parent"].sum()),
+            "lineage_parent_ids_missing_from_manifest": int(
+                (~lineage["parent_sample_id"].isin(manifest["sample_id"])).sum()
+            ),
+        })
+    return result
+
+
+def provisional_components(
+    manifest: pd.DataFrame,
+    pairs: pd.DataFrame,
+    accepted: Sequence[bool],
+    *,
+    rule_name: str,
+) -> pd.DataFrame:
+    """Build deterministic exploratory components for an explicit edge rule.
+
+    The returned IDs are visibly provisional and must not be written into the
+    authoritative manifest.
+    """
+    if not rule_name.strip():
+        raise ValueError("rule_name must describe the provisional edge rule")
+    if manifest["sample_id"].duplicated().any():
+        raise ValueError("Manifest contains duplicate sample IDs")
+    mask = np.asarray(accepted, dtype=bool)
+    if len(mask) != len(pairs):
+        raise ValueError("accepted must contain one boolean per pair")
+    identifiers = manifest["sample_id"].astype(str).tolist()
+    positions = {sample_id: index for index, sample_id in enumerate(identifiers)}
+    parent = np.arange(len(identifiers), dtype=np.int64)
+    size = np.ones(len(identifiers), dtype=np.int64)
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = int(parent[index])
+        return index
+
+    selected = pairs.loc[mask, ["sample_id_a", "sample_id_b"]]
+    missing = (set(selected["sample_id_a"]) | set(selected["sample_id_b"])) - set(positions)
+    if missing:
+        raise ValueError(f"Accepted pairs reference {len(missing)} missing samples")
+    for sample_a, sample_b in selected.itertuples(index=False, name=None):
+        root_a, root_b = find(positions[str(sample_a)]), find(positions[str(sample_b)])
+        if root_a == root_b:
+            continue
+        if size[root_a] < size[root_b]:
+            root_a, root_b = root_b, root_a
+        parent[root_b] = root_a
+        size[root_a] += size[root_b]
+
+    roots = [find(index) for index in range(len(identifiers))]
+    members: dict[int, list[str]] = defaultdict(list)
+    for sample_id, root in zip(identifiers, roots):
+        members[root].append(sample_id)
+    group_ids = {
+        root: "provisional-" + hashlib.sha256(
+            f"producevision360-provisional-v1\0{rule_name}\0{min(values)}".encode("utf-8")
+        ).hexdigest()[:20]
+        for root, values in members.items()
+    }
+    return pd.DataFrame({
+        "sample_id": identifiers,
+        "provisional_group_id": [group_ids[root] for root in roots],
+        "component_size": [len(members[root]) for root in roots],
+        "rule_name": rule_name,
+    })
+
+
+def group_support(manifest: pd.DataFrame, assignments: pd.DataFrame) -> pd.DataFrame:
+    """Summarize per-class support for explicitly provisional assignments."""
+    required = {"sample_id", "provisional_group_id"}
+    missing = required - set(assignments.columns)
+    if missing:
+        raise ValueError(f"Assignments are missing columns: {sorted(missing)}")
+    if assignments["sample_id"].duplicated().any():
+        raise ValueError("Assignments contain duplicate sample IDs")
+    merged = manifest[["sample_id", "class_label"]].merge(
+        assignments[["sample_id", "provisional_group_id"]],
+        on="sample_id",
+        how="left",
+        validate="one_to_one",
+    )
+    if merged["provisional_group_id"].isna().any():
+        raise ValueError("Assignments do not cover every manifest sample")
+    sizes = merged.groupby(["class_label", "provisional_group_id"]).size()
+    return pd.DataFrame({
+        "images": merged.groupby("class_label").size(),
+        "groups": sizes.groupby(level=0).size(),
+        "smallest_group": sizes.groupby(level=0).min(),
+        "largest_group": sizes.groupby(level=0).max(),
+    }).reset_index()
 
 
 def validate_annotations(review: pd.DataFrame, *, allow_unreviewed: bool = True) -> dict:
