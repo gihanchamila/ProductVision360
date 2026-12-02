@@ -1,0 +1,17 @@
+{
+  "authoritative_source_mapping_complete": false,
+  "blockers": [
+    "The raw archive is unavailable locally, so expected source paths are not member-verified.",
+    "No physical-object or capture-session identifier has been verified.",
+    "The saved 524-pair calibration review contains zero annotations."
+  ],
+  "final_groups_published": false,
+  "final_splits_published": false,
+  "normalized_collision_keys": 5,
+  "normalized_collision_rows": 10,
+  "review_rows": 524,
+  "reviewed_rows": 0,
+  "schema_version": 1,
+  "source_mapping_plan_rows": 184838,
+  "status": "blocked_pending_authoritative_mapping_and_relationship_validation"
+}
