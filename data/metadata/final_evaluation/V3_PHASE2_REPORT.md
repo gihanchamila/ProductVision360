@@ -58,7 +58,7 @@ historical resizing, standardization, HOG extraction, or model training.
   decoded-pixel hashing, dHash, embedding retrieval, lineage audit, diverse review
   sampling, resumable annotations, contact sheets, threshold diagnostics, cache IDs.
 - tests/test_relations.py: eight focused synthetic tests.
-- notebooks/03_evaluation/01_groups.ipynb: one unexecuted Colab orchestrator.
+- notebooks/03_evaluation/groups/01_groups.ipynb: one unexecuted Colab orchestrator.
 - This report: evidence boundaries, execution guidance, and next decision.
 
 ## E. Candidate relationship workflow
@@ -106,7 +106,7 @@ inside future grouped training folds. Historical augmentation is not automatical
 
 ## H. Google Colab execution
 
-Notebook: notebooks/03_evaluation/01_groups.ipynb
+Notebook: notebooks/03_evaluation/groups/01_groups.ipynb
 
 Input:
 /content/drive/MyDrive/ProduceVision360/data/processed/ProduceVision360_group_pipeline_images.zip
@@ -157,7 +157,7 @@ requirements 1 and 2 now have an evidence mechanism, not approved groups. Requir
 
 ## L. Next task
 
-Run 01_groups.ipynb against the verified Drive archive, review the pilot and targeted
+Run groups/01_groups.ipynb against the verified Drive archive, review the pilot and targeted
 coverage probes, and approve or reject a versioned relationship rule. Only then assign
 proxy IDs, measure class-by-group support, choose a fold count, and create group-disjoint
 partitions.
