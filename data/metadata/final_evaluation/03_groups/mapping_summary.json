@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "da6071256e10b824faae5ac626a6a7d9ec6bebf4a8207532888c2c97e71bbb26",
+  "classes": 262,
+  "coverage_groups": 524,
+  "incomplete_coverage_groups": 0,
+  "mapped_rate": 1.0,
+  "mapping_fingerprint": "ef1b21dfc6d077cb3ee04ce97b422c9eca70afd2a80b37d2322c5b32178e57f3",
+  "partition_rows": {
+    "Test": 46196,
+    "Training": 138642
+  },
+  "rows": 184838,
+  "schema_version": 1,
+  "status_counts": {
+    "mapped": 184838
+  },
+  "unique_sample_ids": 184838
+}
