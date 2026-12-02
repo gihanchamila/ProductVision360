@@ -1,0 +1,15 @@
+{
+  "blockers": [
+    "No relationship review rows have been annotated",
+    "No physical-object or capture-session identity rule has been approved"
+  ],
+  "final_groups_published": false,
+  "final_splits_published": false,
+  "review_rows": 524,
+  "reviewed_rows": 0,
+  "schema_version": 1,
+  "source_mapping_fingerprint": "ef1b21dfc6d077cb3ee04ce97b422c9eca70afd2a80b37d2322c5b32178e57f3",
+  "source_mapping_rows": 184838,
+  "status": "blocked_pending_relationship_validation",
+  "unresolved_source_mapping_rows": 0
+}
