@@ -1,0 +1,16 @@
+{
+  "all_raw_match_rate": 1.0,
+  "manifest_class_column": "class_label",
+  "manifest_path_column": "source_relative_path",
+  "matched_all_raw_keys": 184833,
+  "matched_original_named_keys": 92425,
+  "original_named_match_rate": 0.5000459874589495,
+  "processed_manifest_rows": 184838,
+  "processed_unique_keys": 184833,
+  "raw_image_rows": 339242,
+  "raw_original_named_rows": 104444,
+  "raw_original_unique_keys": 104444,
+  "raw_unique_keys": 199153,
+  "unmatched_processed_key_examples": [],
+  "unmatched_processed_keys": 0
+}

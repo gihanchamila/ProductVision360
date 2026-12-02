@@ -1,0 +1,35 @@
+{
+  "class_count_matches_previous_audit": false,
+  "class_counts": {
+    "Apple": 2,
+    "Pear": 3
+  },
+  "classes": 2,
+  "conflicting_label_duplicate_groups": 1,
+  "cross_partition_duplicate_groups": 1,
+  "dataset_fingerprint": "b43ba3598f2d8694aef5f82fb60f258123db1b580b034c3298041da3ddd3bab9",
+  "dimensions": {
+    "100x100": 4
+  },
+  "exact_duplicate_groups": 1,
+  "exact_duplicate_records": 3,
+  "expected_classes": 262,
+  "expected_images": 184838,
+  "formats": {
+    "JPEG": 4
+  },
+  "image_count_matches_previous_audit": false,
+  "images": 5,
+  "invalid_images": 1,
+  "pipeline_partitions": {
+    "Test": 2,
+    "Training": 2,
+    "Validation": 1
+  },
+  "schema_version": 1,
+  "source_kind": "zip",
+  "source_name": "images.zip",
+  "unexpected_extensions": 0,
+  "unparsed_filenames": 1,
+  "valid_images": 4
+}
