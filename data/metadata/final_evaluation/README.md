@@ -1,7 +1,11 @@
 # Final Evaluation Metadata
 
-See the [V3 dataset evidence and Phase 1 decision](V3_REPORT.md). Generated
-census artifacts use this stable folder without per-run subdirectories.
+V3 metadata is organized by scientific responsibility:
 
-Phase 2 implementation and execution guidance are documented in the
-[relationship investigation report](V3_PHASE2_REPORT.md).
+- `01_census/`: canonical manifest, fingerprint, census, and exact duplicates.
+- `02_relations/`: candidate pairs, calibration review, and augmentation lineage.
+- `03_groups/`: source evidence, row mapping, collisions, and group decisions.
+- `04_splits/`: reserved for approved group-disjoint splits; not created yet.
+
+Phase reports remain at this level. `artifact_migration.json` records every moved
+artifact and its verified SHA-256. Historical V2 paths are unchanged.
