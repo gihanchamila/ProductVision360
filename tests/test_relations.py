@@ -18,6 +18,7 @@ from producevision360.relations import (
     decoded_pixel_sha256,
     difference_hash,
     embedding_candidates,
+    focused_sequence_review,
     generate_candidates,
     group_support,
     provisional_components,
@@ -181,6 +182,21 @@ def test_annotation_validation_rejects_invalid_labels_and_duplicate_pairs() -> N
     review = pd.DataFrame({"pair_id": ["x"], "annotation": ["probably"]})
     with pytest.raises(ValueError, match="Unknown"):
         validate_annotations(review)
+
+
+def test_focused_sequence_review_is_small_deterministic_and_resumable() -> None:
+    manifest = _manifest()
+    pairs = generate_candidates(
+        manifest, frame_window=4, include_same_rotation_only=True
+    )
+    pairs["dhash_distance"] = range(len(pairs))
+    first = focused_sequence_review(manifest, pairs, target_size=1)
+    first.loc[0, "annotation"] = "same_sequence"
+    resumed = focused_sequence_review(
+        manifest, pairs, target_size=1, previous=first
+    )
+    assert len(resumed) == 1
+    assert resumed.loc[0, "annotation"] == "same_sequence"
     review = pd.DataFrame({"pair_id": ["x", "x"], "annotation": ["uncertain", ""]})
     with pytest.raises(ValueError, match="duplicate"):
         validate_annotations(review)
