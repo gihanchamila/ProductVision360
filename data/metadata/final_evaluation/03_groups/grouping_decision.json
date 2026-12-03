@@ -1,17 +1,50 @@
 {
-  "authoritative_source_mapping_complete": false,
   "blockers": [
-    "The raw archive is unavailable locally, so expected source paths are not member-verified.",
-    "No physical-object or capture-session identifier has been verified.",
-    "The saved 524-pair calibration review contains zero annotations."
+    "relationship_validation_complete",
+    "scientific_approval_recorded",
+    "all_classes_meet_minimum_group_support"
   ],
+  "classes": 262,
+  "classes_below_minimum_group_support": 25,
+  "conditions": {
+    "all_classes_meet_minimum_group_support": false,
+    "groups_constructed_and_valid": true,
+    "relationship_validation_complete": false,
+    "scientific_approval_recorded": false,
+    "source_mapping_valid": true
+  },
   "final_groups_published": false,
   "final_splits_published": false,
-  "normalized_collision_keys": 5,
-  "normalized_collision_rows": 10,
-  "review_rows": 524,
-  "reviewed_rows": 0,
+  "group_validation": {
+    "complete": true,
+    "constrained_pairs": 4,
+    "constraint_violations": 0,
+    "extra_samples": 0,
+    "fingerprint": "653aa32f30965f5a6382fd939324dd4c032c974c0eb2cc807820ecf43509fe01",
+    "groups": 613,
+    "largest_group": 656,
+    "median_group_size": 314.0,
+    "missing_samples": 0,
+    "mixed_label_groups": 0,
+    "rows": 184838,
+    "singleton_groups": 0,
+    "smallest_group": 50,
+    "valid": true
+  },
+  "groups_ready_for_publication": false,
+  "independent_unit": "capture_axis_sequence",
+  "minimum_groups_per_class": 2,
+  "review": {
+    "label_counts": {
+      "same_sequence": 1
+    },
+    "reviewed": 1,
+    "rows": 64,
+    "uncertain": 0,
+    "unreviewed": 63
+  },
+  "rule_id": "capture-axis-sequence-v1",
   "schema_version": 1,
-  "source_mapping_plan_rows": 184838,
-  "status": "blocked_pending_authoritative_mapping_and_relationship_validation"
+  "splits_ready_for_publication": false,
+  "status": "blocked"
 }
