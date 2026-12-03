@@ -9,3 +9,6 @@ IDs or create evaluation partitions until the relationship rule is approved.
 - `03_phase3b.ipynb`: standalone Colab workflow for safe artifact migration,
   authoritative row mapping, variant evidence, and the grouping publication gate. It
   does not depend on any earlier notebook state and does not publish groups or splits.
+- `04_group_validation.ipynb`: standalone Phase 3C validation workflow. It runs a
+  resumable 64-pair sequence pilot, constructs deterministic diagnostics, evaluates
+  class support, and publishes final groups or splits only when every gate passes.
