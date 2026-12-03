@@ -1,0 +1,32 @@
+{
+  "approval_status": "pending",
+  "exact_duplicate_handling": "must_link",
+  "group_construction": "normalized class label plus documented rotation prefix; released partition is ignored",
+  "independent_unit": "capture_axis_sequence",
+  "input_evidence": [
+    "verified source mapping",
+    "official Fruits-360 filename semantics",
+    "exact-byte duplicate pairs",
+    "focused sequence-validation pilot"
+  ],
+  "limitations": [
+    "The proxy is not a verified physical-object identity.",
+    "Different rotation markers may show the same physical object.",
+    "Twenty-five classes have only one capture-axis sequence."
+  ],
+  "near_duplicate_handling": "No similarity threshold is approved; ambiguous visual pairs remain unresolved.",
+  "pilot": {
+    "label_counts": {
+      "same_sequence": 1
+    },
+    "reviewed": 1,
+    "rows": 64,
+    "uncertain": 0,
+    "unreviewed": 63
+  },
+  "relationship_validation_complete": false,
+  "rule_id": "capture-axis-sequence-v1",
+  "schema_version": 1,
+  "sequence_continuity": "All frames sharing class and rotation marker stay together, including gaps and released partitions.",
+  "status": "proposed_pending_pilot_and_scientific_approval"
+}
