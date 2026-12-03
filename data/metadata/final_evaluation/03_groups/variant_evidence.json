@@ -1,6 +1,8 @@
 {
   "interpretation": "Original-size and metadata variants are supporting evidence only; they are not used as identity labels.",
-  "inventory_archive_sha256": null,
+  "inventory_archive_sha256": "da6071256e10b824faae5ac626a6a7d9ec6bebf4a8207532888c2c97e71bbb26",
+  "inventory_checksum_field": "raw_archive_sha256",
+  "schema_correction": "Recovered from source_inventory.json without rerunning inventory.",
   "inventory_path": "data/metadata/final_evaluation/03_groups/source_inventory.json",
   "readme_previews": {
     "fruits-360_meta/fruits-360-meta/Papers/readme.txt": "Mihai Oltean, Fruits 360 dataset: new research directions, Technical report, 2021.\r\n\r\nhttps://www.researchgate.net/publication/354535752_Fruits_360_dataset_new_research_directions",
