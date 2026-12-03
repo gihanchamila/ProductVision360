@@ -798,3 +798,62 @@ def cache_identity(manifest_fingerprint: str, configuration: dict) -> str:
         separators=(",", ":"),
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def focused_sequence_review(
+    manifest: pd.DataFrame,
+    pairs: pd.DataFrame,
+    *,
+    target_size: int = 64,
+    random_state: int = 42,
+    previous: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Select a small deterministic pilot for validating filename sequences.
+
+    The pilot contains at most one difficult same-rotation pair per selected class.
+    It is validation evidence for the documented sequence proxy, not a similarity
+    threshold-training set. Existing annotations are restored by pair ID.
+    """
+    if target_size < 1:
+        raise ValueError("target_size must be at least 1")
+    required = {
+        "pair_id", "class_label_a", "class_label_b", "rotation_a", "rotation_b",
+        "frame_distance", "dhash_distance", "exact_byte_match", "cross_partition",
+    }
+    if missing := required - set(pairs.columns):
+        raise ValueError(f"Pairs are missing columns: {sorted(missing)}")
+    classes = sorted(manifest["class_label"].astype(str).unique())
+    candidates = pairs[
+        pairs["class_label_a"].eq(pairs["class_label_b"])
+        & pairs["rotation_a"].fillna("__missing__").eq(
+            pairs["rotation_b"].fillna("__missing__")
+        )
+        & pairs["frame_distance"].between(1, 4)
+        & ~pairs["exact_byte_match"]
+    ].copy()
+    candidates = candidates[candidates["class_label_a"].isin(classes)]
+    candidates = candidates.sort_values(
+        ["class_label_a", "cross_partition", "dhash_distance", "frame_distance", "pair_id"],
+        ascending=[True, False, False, False, True],
+        kind="stable",
+    ).drop_duplicates("class_label_a", keep="first")
+
+    rng = np.random.default_rng(random_state)
+    candidates["_selection_order"] = rng.random(len(candidates))
+    selected = candidates.sort_values(
+        ["_selection_order", "class_label_a", "pair_id"], kind="stable"
+    ).head(min(target_size, len(candidates))).drop(columns="_selection_order")
+    selected = selected.sort_values("pair_id", kind="stable").reset_index(drop=True)
+    selected["review_stratum"] = "sequence_proxy_pilot_hard_pair"
+    selected["annotation"] = ""
+    selected["reviewer_notes"] = ""
+    if previous is not None:
+        validate_annotations(previous)
+        decisions = previous[["pair_id", "annotation", "reviewer_notes"]]
+        selected = selected.drop(
+            columns=["annotation", "reviewer_notes"]
+        ).merge(decisions, on="pair_id", how="left", validate="one_to_one")
+        selected[["annotation", "reviewer_notes"]] = selected[
+            ["annotation", "reviewer_notes"]
+        ].fillna("")
+    return selected
