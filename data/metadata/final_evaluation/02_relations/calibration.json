@@ -1,0 +1,16 @@
+{
+  "existing_review_classes": 64,
+  "existing_review_rows": 524,
+  "existing_reviewed_rows": 0,
+  "pilot_purpose": "Validate the documented filename sequence proxy; do not fit a visual-similarity threshold.",
+  "pilot_rows": 64,
+  "pilot_selection": "One difficult same-rotation pair from 64 deterministically sampled classes, prioritizing cross-partition and high-dHash cases.",
+  "required_labels": [
+    "same_sequence",
+    "different_object",
+    "uncertain"
+  ],
+  "schema_version": 1,
+  "status": "manual_pilot_required",
+  "stop_rule": "Any different_object or uncertain result blocks approval and requires targeted expansion."
+}
