@@ -945,6 +945,37 @@ def _phase1_pilot(
     return scaler, pca, projection
 
 
+def projection_parity_report(
+    observed: np.ndarray,
+    expected: np.ndarray,
+    *,
+    rtol: float = 1e-5,
+    atol: float = 1e-4,
+) -> dict:
+    """Summarize whether two projection fixtures meet the preregistered tolerance."""
+    observed = np.asarray(observed, dtype=np.float64)
+    expected = np.asarray(expected, dtype=np.float64)
+    if observed.shape != expected.shape:
+        return {
+            "accepted": False,
+            "observed_shape": list(observed.shape),
+            "expected_shape": list(expected.shape),
+            "reason": "shape_mismatch",
+        }
+    difference = observed - expected
+    denominator = max(float(np.linalg.norm(expected)), np.finfo(np.float64).eps)
+    return {
+        "accepted": bool(np.allclose(observed, expected, rtol=rtol, atol=atol)),
+        "rtol": rtol,
+        "atol": atol,
+        "max_abs_difference": float(np.max(np.abs(difference))),
+        "mean_abs_difference": float(np.mean(np.abs(difference))),
+        "relative_l2_difference": float(np.linalg.norm(difference) / denominator),
+        "observed_shape": list(observed.shape),
+        "expected_shape": list(expected.shape),
+    }
+
+
 def prepare_fold_transformations(
     rgb_cache: np.ndarray,
     cv_rows: pd.DataFrame,
@@ -997,6 +1028,11 @@ def prepare_fold_transformations(
     )
 
     pilot = None
+    pilot_reuse = {
+        "available": False,
+        "accepted": False,
+        "reason": "not_applicable",
+    }
     if fold == 0 and phase1_root is not None and 512 in component_counts:
         pilot_context = {
             "archive_sha256": base_context["archive_sha256"],
@@ -1010,13 +1046,21 @@ def prepare_fold_transformations(
             phase1_root, expected_context=pilot_context, expected_train_rows=train_rows
         )
         if pilot is not None:
+            pilot_reuse["available"] = True
             check_rows = min(16, len(train_idx))
             check = np.asarray(rgb_cache[train_idx[:check_rows]], dtype=np.float32)
             check = pilot[0].transform(check, copy=False)
             observed = pilot[1].transform(check).astype(np.float32, copy=False)
             expected = np.asarray(pilot[2][:check_rows], dtype=np.float32)
-            if not np.allclose(observed, expected, rtol=1e-5, atol=1e-4):
-                raise ValueError("Phase 1 pilot projection fails the Phase 2 numeric fixture")
+            parity = projection_parity_report(observed, expected)
+            pilot_reuse.update(parity)
+            if parity["accepted"]:
+                pilot_reuse["reason"] = "identity_integrity_configuration_and_fixture_match"
+            else:
+                pilot_reuse["reason"] = "numeric_fixture_mismatch_refit_required"
+                pilot = None
+        else:
+            pilot_reuse["reason"] = "pilot_artifacts_unavailable_refit_required"
 
     scaled_path = output / "scaled_train_float32.dat"
     scaled = np.memmap(
@@ -1103,6 +1147,7 @@ def prepare_fold_transformations(
         "scaler_fit_seconds": scaler_fit_seconds,
         "scaler_transform_seconds": scaler_transform_seconds,
         "peak_process_rss_bytes": peak_rss_bytes(),
+        "phase1_pilot_reuse": pilot_reuse,
         "components": reports,
     }
     report_path = save_json_atomic(report, output / "transformation_report.json")
@@ -1182,7 +1227,7 @@ def load_fold_projection(
     verify_artifact_manifest(folder, manifest, context=context)
     if int(context["fold"]) != fold:
         raise ValueError(f"fold directory/context mismatch: {fold} != {context['fold']}")
-    rows = np.load(folder / "rows.npz", allow_pickle=False)
+    rows = np.load(folder / "rows.npz", allow_pickle=True)
     train_idx = rows["train_index"]
     valid_idx = rows["valid_index"]
     if np.intersect1d(train_idx, valid_idx).size:
