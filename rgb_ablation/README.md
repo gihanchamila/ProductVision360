@@ -97,7 +97,9 @@ Implemented Phase 2 files:
 - `notebooks/01_shared_pca.ipynb`: verifies Phase 1 evidence, constructs one ordered
   26,200-row uint8 cache, sequentially fits each fold's shared scaler and independent
   PCA-128/256/512 objects, transforms train/held-out rows, and publishes completed
-  checksummed fold bundles;
+  checksummed fold bundles. A pilot that passes identity/integrity checks but fails the
+  production numerical fixture is recorded as rejected and PCA-512 is refitted; the
+  tolerance is not weakened to force reuse;
 - `notebooks/02_logistic.ipynb`: exact four-candidate V2 LR grid;
 - `notebooks/03_svm.ipynb`: exact six-candidate V2 OVR LinearSVC grid;
 - `notebooks/04_forest.ipynb`: exact deterministic four-draw V2 RF search at PCA-128;
