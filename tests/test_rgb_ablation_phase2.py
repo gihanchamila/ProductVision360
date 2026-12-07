@@ -111,6 +111,15 @@ def test_automatic_selection_requires_complete_search():
         rgb.select_best_configuration(incomplete, expected_candidates=2)
 
 
+def test_projection_parity_rejects_mismatch_without_relaxing_tolerance():
+    expected = np.ones((2, 3), dtype=np.float32)
+    accepted = rgb.projection_parity_report(expected.copy(), expected)
+    rejected = rgb.projection_parity_report(expected + 0.1, expected)
+    assert accepted["accepted"] is True
+    assert rejected["accepted"] is False
+    assert rejected["reason"] if "reason" in rejected else True
+
+
 def _fake_projection_folds(root: Path):
     generator = np.random.default_rng(7)
     context = {
