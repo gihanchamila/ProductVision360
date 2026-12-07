@@ -1,0 +1,181 @@
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import joblib
+import nbformat
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "rgb_ablation" / "src"))
+
+import rgb_workflow as rgb  # noqa: E402
+
+
+def _base_context():
+    return {
+        "archive_sha256": "archive",
+        "subset_sha256": "subset",
+        "route": rgb.PREFERRED_ROUTE,
+        "cv_order_sha256": "cv-order",
+        "rgb_shape": [100, 100, 3],
+        "flatten_order": "HWC_C",
+        "random_state": 42,
+    }
+
+
+def test_ordered_identity_and_fold_boundaries():
+    frame = pd.DataFrame(
+        {
+            "image_relative_path": ["Training/A/0.png", "Training/A/1.png", "Training/A/2.png"],
+            "encoded_label": [0, 0, 0],
+            "fold_id": [0, 1, 1],
+        }
+    )
+    columns = ("image_relative_path", "encoded_label", "fold_id")
+    assert rgb.ordered_frame_sha256(frame, columns) != rgb.ordered_frame_sha256(
+        frame.iloc[::-1], columns
+    )
+    train, valid = rgb.fold_indices(frame["fold_id"], 0, expected_train=2, expected_valid=1)
+    assert train.tolist() == [1, 2]
+    assert valid.tolist() == [0]
+
+
+def test_shared_fold_transformations_fit_train_only_and_independent_pcas(tmp_path):
+    generator = np.random.default_rng(42)
+    cache = generator.integers(0, 255, size=(10, rgb.RGB_WIDTH), dtype=np.uint8)
+    rows = pd.DataFrame(
+        {
+            "image_relative_path": [f"Training/A/{i}.png" for i in range(10)],
+            "encoded_label": [i % 2 for i in range(10)],
+            "fold_id": [0, 0] + [1] * 8,
+        }
+    )
+    output = tmp_path / "fold_0"
+    report = rgb.prepare_fold_transformations(
+        cache,
+        rows,
+        0,
+        output,
+        base_context=_base_context(),
+        component_counts=(2, 3),
+        chunk_rows=3,
+        expected_train=8,
+        expected_valid=2,
+    )
+    scaler = joblib.load(output / "scaler.joblib")
+    np.testing.assert_allclose(scaler.mean_, cache[2:].mean(axis=0), rtol=0, atol=1e-12)
+    pca2 = joblib.load(output / "pca2.joblib")
+    pca3 = joblib.load(output / "pca3.joblib")
+    assert pca2.n_components_ == 2
+    assert pca3.n_components_ == 3
+    assert pca2 is not pca3
+    assert np.load(output / "train_pca2.npy").shape == (8, 2)
+    assert np.load(output / "valid_pca3.npy").shape == (2, 3)
+    assert report["components"]["2"]["reused_phase1_pilot"] is False
+
+
+def test_v2_candidates_and_classifier_settings():
+    assert [len(rgb.v2_candidates(key)) for key in rgb.MODEL_KEYS] == [4, 6, 4]
+    lr = rgb.build_rgb_classifier(
+        "logistic_regression", {"pca__n_components": 256, "clf__C": 0.1}
+    )
+    assert lr.C == 0.1 and lr.max_iter == 1000 and lr.random_state == 42
+    svm = rgb.build_rgb_classifier(
+        "linear_svm", {"pca__n_components": 512, "clf__estimator__C": 0.01}
+    )
+    assert svm.estimator.C == 0.01 and svm.estimator.tol == 1e-3 and svm.n_jobs == 2
+    forest = rgb.build_rgb_classifier("random_forest", rgb.v2_candidates("random_forest")[0])
+    assert forest.max_samples == 0.5 and forest.n_jobs == 2 and forest.random_state == 42
+
+
+def test_automatic_selection_requires_complete_search():
+    table = pd.DataFrame(
+        {
+            "configuration": [1, 2],
+            "params_json": ['{"x": 1}', '{"x": 2}'],
+            "mean_test_score": [0.8, 0.8],
+            "std_test_score": [0.1, 0.2],
+            "cv_folds": [5, 5],
+        }
+    )
+    winner = rgb.select_best_configuration(table, expected_candidates=2)
+    assert winner["configuration"] == 1
+    incomplete = table.iloc[:1]
+    with pytest.raises(ValueError, match="incomplete"):
+        rgb.select_best_configuration(incomplete, expected_candidates=2)
+
+
+def _fake_projection_folds(root: Path):
+    generator = np.random.default_rng(7)
+    context = {
+        **_base_context(),
+        "sklearn_version": "test",
+        "scaler": "StandardScaler(copy=False)",
+        "pca_solver": "randomized",
+    }
+    for fold in range(5):
+        folder = root / f"fold_{fold}"
+        folder.mkdir(parents=True)
+        y_train = np.array([0, 1] * 4, dtype=np.int32)
+        y_valid = np.array([0, 1], dtype=np.int32)
+        rows = folder / "rows.npz"
+        np.savez_compressed(
+            rows,
+            train_index=np.arange(8),
+            valid_index=np.arange(8, 10),
+            y_train=y_train,
+            y_valid=y_valid,
+            train_path=np.array([f"train/{i}" for i in range(8)]),
+            valid_path=np.array([f"valid/{fold}/{i}" for i in range(2)]),
+        )
+        files = [rows]
+        for width in (256, 512):
+            train = generator.normal(size=(8, width)).astype(np.float32)
+            train[y_train == 1, 0] += 5
+            valid = generator.normal(size=(2, width)).astype(np.float32)
+            valid[y_valid == 1, 0] += 5
+            train_path = folder / f"train_pca{width}.npy"
+            valid_path = folder / f"valid_pca{width}.npy"
+            np.save(train_path, train)
+            np.save(valid_path, valid)
+            files.extend([train_path, valid_path])
+        fold_context = {**context, "fold": fold}
+        manifest = rgb.artifact_manifest(files, context=fold_context)
+        rgb.save_json_atomic(manifest, folder / "artifact_manifest.json")
+
+
+def test_logistic_search_runs_all_candidates_and_selects_automatically(tmp_path):
+    transforms = tmp_path / "transforms"
+    _fake_projection_folds(transforms)
+    table, winner = rgb.run_rgb_search(
+        "logistic_regression",
+        transforms,
+        tmp_path / "results",
+        labels=np.array([0, 1]),
+    )
+    assert len(table) == 4
+    assert (table["cv_folds"] == 5).all()
+    assert winner["params"] in rgb.v2_candidates("logistic_regression")
+    selected = json.loads((tmp_path / "results" / "selected_configuration.json").read_text())
+    assert selected["validation_used"] is False
+    assert selected["test_used"] is False
+
+
+def test_phase2_notebooks_are_unexecuted_and_do_not_fit_directly():
+    names = ("01_shared_pca.ipynb", "02_logistic.ipynb", "03_svm.ipynb", "04_forest.ipynb")
+    for name in names:
+        notebook = nbformat.read(ROOT / "rgb_ablation" / "notebooks" / name, as_version=4)
+        code = "\n".join(cell.source for cell in notebook.cells if cell.cell_type == "code")
+        assert all(
+            cell.execution_count is None for cell in notebook.cells if cell.cell_type == "code"
+        )
+        assert all(not cell.outputs for cell in notebook.cells if cell.cell_type == "code")
+        assert ".fit(" not in code
+        assert "SPLIT_VAL" not in code
+        assert "SPLIT_TEST" not in code
