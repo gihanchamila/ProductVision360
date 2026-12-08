@@ -14,7 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "rgb_ablation" / "src"))
+sys.path.insert(0, str(ROOT / "notebooks" / "rgb_ablation" / "src"))
 
 import rgb_workflow as rgb  # noqa: E402
 
@@ -216,7 +216,12 @@ def test_runtime_extrapolation_is_clearly_labeled():
 
 def test_phase1_notebook_schema_and_scope():
     notebook = nbformat.read(
-        ROOT / "rgb_ablation" / "notebooks" / "00_verify_feasibility.ipynb", as_version=4
+        ROOT
+        / "notebooks"
+        / "rgb_ablation"
+        / "notebooks"
+        / "00_verify_feasibility.ipynb",
+        as_version=4,
     )
     code = "\n".join(
         "".join(cell.source) for cell in notebook.cells if cell.cell_type == "code"

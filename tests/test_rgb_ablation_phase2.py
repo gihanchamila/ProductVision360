@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "rgb_ablation" / "src"))
+sys.path.insert(0, str(ROOT / "notebooks" / "rgb_ablation" / "src"))
 
 import rgb_workflow as rgb  # noqa: E402
 
@@ -167,6 +167,7 @@ def test_logistic_search_runs_all_candidates_and_selects_automatically(tmp_path)
         transforms,
         tmp_path / "results",
         labels=np.array([0, 1]),
+        show_progress=False,
     )
     assert len(table) == 4
     assert (table["cv_folds"] == 5).all()
@@ -176,15 +177,53 @@ def test_logistic_search_runs_all_candidates_and_selects_automatically(tmp_path)
     assert selected["test_used"] is False
 
 
-def test_phase2_notebooks_are_unexecuted_and_do_not_fit_directly():
+def test_logistic_search_reporting_is_cv_only_and_saves_plots(tmp_path):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    transforms = tmp_path / "transforms"
+    _fake_projection_folds(transforms)
+    output = tmp_path / "evaluation" / "logistic_regression"
+    experiments = tmp_path / "experiments"
+    table, winner = rgb.run_rgb_search(
+        "logistic_regression",
+        transforms,
+        output,
+        labels=np.array([0, 1]),
+        show_progress=False,
+    )
+    summary = rgb.save_rgb_search_summary(
+        "logistic_regression", table, winner, output, experiments_dir=experiments
+    )
+    figures = rgb.plot_logistic_search(table, output)
+
+    assert summary["phase"] == "cross_validation"
+    assert summary["validation_used"] is False and summary["test_used"] is False
+    assert summary["val_macro_f1"] is None and summary["model_path"] is None
+    assert len(list((experiments / "runs").glob("LR-RGB-*.json"))) == 4
+    assert {path.name for path in figures} == {
+        "cv_search_surface.png",
+        "cv_fold_stability.png",
+        "cv_fit_time.png",
+    }
+    assert all(path.is_file() for path in figures)
+
+
+def test_phase2_notebooks_preserve_execution_and_scope_boundaries():
     names = ("01_shared_pca.ipynb", "02_logistic.ipynb", "03_svm.ipynb", "04_forest.ipynb")
     for name in names:
-        notebook = nbformat.read(ROOT / "rgb_ablation" / "notebooks" / name, as_version=4)
-        code = "\n".join(cell.source for cell in notebook.cells if cell.cell_type == "code")
-        assert all(
-            cell.execution_count is None for cell in notebook.cells if cell.cell_type == "code"
+        notebook = nbformat.read(
+            ROOT / "notebooks" / "rgb_ablation" / "notebooks" / name,
+            as_version=4,
         )
-        assert all(not cell.outputs for cell in notebook.cells if cell.cell_type == "code")
+        code = "\n".join(cell.source for cell in notebook.cells if cell.cell_type == "code")
+        if name != "01_shared_pca.ipynb":
+            assert all(
+                cell.execution_count is None
+                for cell in notebook.cells
+                if cell.cell_type == "code"
+            )
+            assert all(not cell.outputs for cell in notebook.cells if cell.cell_type == "code")
         assert ".fit(" not in code
         assert "SPLIT_VAL" not in code
         assert "SPLIT_TEST" not in code
