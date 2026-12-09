@@ -1,13 +1,20 @@
 # Direct RGB Classical-Model Ablation Plan
 
-## Planning status and scope
+## Current status and scope
 
 This directory is the home for a controlled **V2 HOG+HSV versus direct-RGB ablation**.
-Phase 1 now contains only the approved verification/feasibility foundation: one concise
-Colab notebook, one experiment-local utility module, and lightweight synthetic tests. No
-classifier has been trained; no full cross-validation, hyperparameter search, final fit,
-Validation selection, or Test evaluation has begun. No dataset has been regenerated,
-permanently resized, or duplicated.
+The primary single-notebook execution paths are now
+`notebooks/IT25100025_Logistic_Regression.ipynb` and
+`notebooks/IT25102112_Linear_SVM.ipynb`. Each runs or recovers leakage-safe
+cross-validation, reports the fixed direct-RGB representation and PCA-width tuning
+variants, freezes the CV winner, refits the selected transformation and classifier on all
+Training rows, evaluates Validation, and writes a complete V2-style model summary. Neither
+notebook materializes or evaluates Test.
+
+Notebooks 00-04 remain as verification, shared-transformation, and classifier-specific
+audit components. They are retained for provenance and recovery; a user running the
+Logistic Regression or Linear SVM experiment should use its contributor-named complete
+notebook rather than manually chaining the earlier phase notebooks.
 
 The experiment is deliberately limited to the three V2 classical classifiers:
 
@@ -68,11 +75,13 @@ because sklearn PCA with copy=False may overwrite its input and every PCA width 
 an independent fit. These are calculated storage payloads, not peak-RAM or runtime
 measurements. Colab must supply the latter.
 
-### Phase 2 implementation status
+### Complete classical-workflow status
 
-Phase 2 now implements shared fold transformations and classifier-only automatic
-optimization. It does not implement final fitting, Validation evaluation, model selection
-on Validation, or Test access.
+The consolidated Logistic Regression and Linear SVM notebooks implement their exact V2
+candidate grids, final Training fit, Validation evaluation, serialization, latency
+measurement, error analysis, and V2-shaped reporting in one runnable file. Linear SVM uses
+decision-function scores for top-3 evaluation. Selection remains based only on Training
+CV; Validation does not select or retune either model, and Test access remains prohibited.
 
 The executed Phase 1 notebook saved in this workspace directly verifies:
 
@@ -104,6 +113,12 @@ Implemented Phase 2 files:
   fold inventory, formatted results, automatic selection, and CV diagnostics;
 - `notebooks/03_svm.ipynb`: exact six-candidate V2 OVR LinearSVC grid;
 - `notebooks/04_forest.ipynb`: exact deterministic four-draw V2 RF search at PCA-128;
+- `notebooks/IT25100025_Logistic_Regression.ipynb`: complete direct-RGB Logistic
+  Regression run and `IT25100025_logistic_regression` artifact namespace;
+- `notebooks/IT25102112_Linear_SVM.ipynb`: complete direct-RGB one-vs-rest Linear SVM
+  run and `IT25102112_linear_svm` artifact namespace;
+- `notebooks/IT25101896_Random_Forest.ipynb`: complete direct-RGB constrained Random
+  Forest run and `IT25101896_random_forest` artifact namespace;
 - `src/rgb_workflow.py`: Phase 1 verification plus Phase 2 transformation, staging,
   resumable fold checkpoints, metric calculation, and automatic selection logic;
 - `../../tests/test_rgb_ablation_phase2.py`: synthetic fold, leakage-boundary,
@@ -115,18 +130,13 @@ scalers/PCA or load images. Selection is automatic by maximum mean five-fold mac
 with original candidate order as the deterministic exact-tie rule. Historical V2 winners
 are never inserted as RGB winners.
 
-The Logistic Regression search additionally preserves warnings per fold, exposes each
-fold's macro-F1 and fit time as first-class CSV columns, writes a V2-shaped CV-only
-`model_summary.json`, and writes one V2-shaped experiment record per candidate. Fields
-that require a final fitted model or Validation are explicitly `null`; the summary also
-records `validation_used=false` and `test_used=false`. This prevents unavailable metrics
-from being mistaken for zeros or fabricated results.
-
-Final-fit feasibility remains unresolved. A 51,667-row uint8 cache is about 1.44 GiB and
-one float32 map is about 5.77 GiB; randomized PCA also needs algorithm working memory.
-The 20,960-row pilot cannot establish that the approximately 2.47-times-larger final fit
-will remain within Colab Free RAM or uninterrupted runtime. Final transformation/model
-fitting therefore requires a separate strategy review after RGB cross-validation.
+The CV-only snapshot is preserved as cv_model_summary.json. After successful final
+execution, model_summary.json contains the Validation metrics, numeric-variant accuracy,
+Training time and breakdown, batch-1/batch-64 latency, serialized size/path, preprocessing
+details, and explicit leakage controls. The final transformation is disk-backed and
+checksummed, but its randomized-PCA fit is still one atomic sklearn operation; Colab Free
+resource availability can therefore still cause a run to stop without publishing a
+partial final transformer.
 
 ## 1. Research background and objective
 
@@ -634,7 +644,10 @@ If related images are detected, preserve the V2 split for the primary historical
 
 - Pipeline: validated 100 RGB (native or fallback-resized) -> flatten -> `StandardScaler` -> independently fitted randomized PCA -> `OneVsRestClassifier(LinearSVC)`.
 - Candidate grid: PCA `{256, 512}` x `C {0.01, 0.1, 1.0}`.
-- Fixed settings: squared hinge, L2, `max_iter=5000`, `tol=1e-3`, no class weights, seed 42, OVR `n_jobs=2`.
+- Fixed settings: squared hinge, L2, `max_iter=5000`, `tol=1e-3`, no class weights,
+  seed 42, and OVR `n_jobs=2`. In Colab, the two OVR workers use joblib's threading
+  backend with native thread pools limited to one; this changes execution scheduling,
+  not the fitted estimators, candidates, predictions, or selection rule.
 - Search budget: six configurations x five folds.
 - Use decision-function scores for top-3, exactly as V2; do not add probability calibration.
 - Record convergence warnings per fold/configuration rather than suppressing them.
@@ -654,9 +667,9 @@ If related images are detected, preserve the V2 split for the primary historical
 
 ## 12. Implemented notebook workflow
 
-Notebooks 00-04 are implemented. Notebook 00 contains the Phase 1 evidence; notebooks
-01-04 are the authorized Phase 2 workflow. The final-fit/comparison notebook remains
-uncreated and gated.
+Notebooks 00-05 are implemented. Notebooks 00-04 retain the staged evidence and
+classifier-specific audit trail. Notebook 05 is the consolidated Logistic Regression
+workflow and is the recommended file to run for this model.
 
 ### notebooks/00_verify_feasibility.ipynb — implemented in Phase 1
 
@@ -693,8 +706,10 @@ uncreated and gated.
   and explicit artifact-existence checks.
 - **Progress reporting:** staging shows fold verification/reuse plus per-file copying;
   optimization shows an outer candidate bar and a nested five-fold bar with active state,
-  latest macro-F1, and fit seconds. A single sklearn `.fit` remains atomic, so no
-  misleading fractional percentage is shown inside an individual fold fit.
+  latest macro-F1, and fit seconds. During an atomic SVM fold fit, a ten-second heartbeat
+  reports configuration, fold, PCA width, C, elapsed time, approximate process CPU, and
+  current RAM, while joblib reports completed OVR class fits. No misleading fractional
+  percentage is invented for an individual `LinearSVC` class fit.
 
 ### notebooks/03_svm.ipynb — implemented, pending Colab execution
 
@@ -708,19 +723,27 @@ uncreated and gated.
 - **Outputs:** RF classifier checkpoints, CV table, selected setting, node-memory estimates, and resource log. No final fit and no Validation/Test access.
 - **Validation:** PCA fixed at 128, CV `max_samples=0.5`, final cap 20,960.
 
-### Future: notebooks/05_final_comparison.ipynb
+### notebooks/IT25100025_Logistic_Regression.ipynb — implemented
 
-- **Purpose:** verify the three CV selections; fit each distinct selected scaler/randomized-PCA width once on all 51,667 Training rows; fit the three classifiers; evaluate Validation; lock models/analysis; then transform Test after the lock and compare with read-only V2 evidence.
-- **Inputs:** locked protocol, three selected settings, Training cache/source archive, V2 classical summaries/CV tables/Validation and Test predictions.
-- **Outputs:** final transformers/models, Validation summaries/predictions/reports, lock/unlock records, Test cache metadata/projections/predictions, paired comparison tables, confidence intervals/tests, plots, final conclusion.
-- **Dependencies:** evaluation helpers and experiment-local comparison code.
-- **Validation:** Validation cannot change CV selections; Test pixel cache cannot predate the lock; Test path/label arrays must match corresponding V2 prediction arrays exactly.
+- **Purpose:** provide one Run-all Logistic Regression notebook containing verification,
+  four-candidate CV, preprocessing-variant reporting, selection lock, full-Training
+  scaler/PCA/classifier fit, Validation metrics/error analysis, serialization, latency,
+  and complete V2-style reporting.
+- **Inputs:** verified Phase 1 records, exact V2 Training/fold manifest, and native-100
+  processed archive. Existing PCA-256/PCA-512 CV bundles are reused; missing bundles are
+  built inside this notebook.
+- **Outputs:** CV and final summaries, selection lock, final transformer/model,
+  Validation predictions/reports/figures, candidate and final run records.
+- **Validation:** fold-local preprocessing is Training-only; the final preprocessing fit
+  is Training-only; Validation is opened after the selection lock; Test is not loaded.
+- **Progress:** image decoding, copying, staging, candidate/fold search, float conversion,
+  scaling, Validation projection, and latency loops report progress. sklearn PCA and LR
+  fits are identified as atomic operations.
 
-Phase 2 execution order is 01 -> (02, 03, 04 in any order). The three classifier notebooks
-are independently executable after notebook 01
-and must never refit shared transformations. Recovery means reusing completed checksummed
-fold/width artifacts whose context and content hashes pass; an interrupted PCA fit restarts
-that fit.
+For Logistic Regression, run notebook 05 directly after the verified Phase 1 evidence is
+available. It builds any missing LR fold transformations and replaces the need to run
+notebooks 01 and 02 separately. SVM and Random Forest retain the staged 01 -> 03/04 path.
+Recovery reuses only completed checksummed artifacts whose context and hashes pass.
 
 ## 13. Proposed future directory structure
 
@@ -735,7 +758,7 @@ notebooks/rgb_ablation/
 |   |-- 02_logistic.ipynb               # implemented, pending execution
 |   |-- 03_svm.ipynb                    # implemented, pending execution
 |   |-- 04_forest.ipynb                 # implemented, pending execution
-|   `-- 05_final_comparison.ipynb
+|   `-- IT25100025_Logistic_Regression.ipynb # complete LR workflow
 `-- src/
     `-- rgb_workflow.py              # Phase 1/2 verification, search, and reporting
 
@@ -746,10 +769,10 @@ results/experiments/rgb_ablation/ # run registry
 results/evaluation/rgb_ablation/  # summaries, predictions, tables, figures
 ```
 
-For Logistic Regression, notebook 02 writes the following exact CV-phase layout:
+For Logistic Regression, notebook 05 preserves the CV layout and adds final artifacts:
 
 ```text
-results/evaluation/rgb_ablation/logistic_regression/
+results/evaluation/rgb_ablation/IT25100025_logistic_regression/
 |-- checkpoints/configuration_<1-4>_fold_<0-4>.json
 |-- predictions/configuration_<1-4>_fold_<0-4>.npy
 |-- figures/
@@ -758,36 +781,46 @@ results/evaluation/rgb_ablation/logistic_regression/
 |   `-- cv_fit_time.png
 |-- cv_search_results.csv
 |-- selected_configuration.json
+|-- cv_selection_lock.json
+|-- cv_model_summary.json
+|-- validation_predictions.npz
+|-- validation_per_class.csv
+|-- validation_confused_pairs.csv
 `-- model_summary.json
 
+models/rgb_ablation/IT25100025_logistic_regression/
+`-- final_model.joblib
+
+data/features/rgb_ablation/IT25100025_logistic_regression/final_transform/
+`-- scaler.joblib, pca<width>.joblib, Training projection and manifest
+
 results/experiments/rgb_ablation/runs/
-`-- LR-RGB-001.json ... LR-RGB-004.json
+`-- LR-RGB-001.json ... LR-RGB-004.json, LR-RGB-FINAL.json
 ```
 
 `cv_search_results.csv` retains V2's configuration, parameter JSON, mean/SD,
 fold-score JSON, total fit time, and rank fields, and adds readable fold-specific
 macro-F1/time columns plus warning counts. `selected_configuration.json` remains the
-authoritative CV selection record. `model_summary.json` mirrors V2's summary field names
-where the concepts exist, while final-fit/Validation/latency/size/model fields remain
-`null`. Candidate run JSON files mirror the V2 run-record structure in a separate RGB
-namespace, so no V2 history can be overwritten.
+authoritative CV selection record. `cv_model_summary.json` preserves the CV-only state.
+After a successful full run, `model_summary.json` mirrors V2's result fields and contains
+the final Validation, latency, size, and model-path values. Candidate and final run JSON
+files use a separate RGB namespace, so no V2 history can be overwritten.
 
 ### Logistic Regression execution
 
 1. In Google Colab Free, use a runtime compatible with the recorded sklearn 1.6.1
    artifacts and mount the project at `/content/drive/MyDrive/ProduceVision360` (or clone
    the complete repository to `/content/ProduceVision360`).
-2. Confirm notebook 01 has published all five checksummed fold bundles with PCA-256 and
-   PCA-512 projections under `data/features/rgb_ablation/cv_transforms/`.
-3. Open `notebooks/rgb_ablation/notebooks/02_logistic.ipynb` and choose
+2. Confirm the verified Phase 1 records, processed archive, and V2 Training/fold manifest
+   are available. The notebook builds missing PCA-256/PCA-512 fold bundles itself.
+3. Open `notebooks/rgb_ablation/notebooks/IT25100025_Logistic_Regression.ipynb` and choose
    **Runtime -> Run all**.
-4. Review the fold inventory and candidate table before the search cell. Interrupted
-   reruns reuse only checkpoints whose full transformation identity and prediction hash
-   still match.
-5. Confirm all four candidates/five folds are present, inspect the three plots and
-   selected configuration, and verify every artifact row reports `exists=True`.
-6. Stop at the CV-phase conclusion. Do not fit a final model or open Validation/Test as
-   part of notebook 02.
+4. Review the fold inventory, preprocessing variants, and selection lock. Interrupted
+   reruns reuse only checkpoints and final transformations whose identity and hashes match.
+5. Allow the full-Training PCA and final classifier fit to complete. The PCA fit is atomic
+   and may not update until sklearn returns.
+6. Confirm the final artifact checklist reports `exists=True` for every row and that
+   `model_summary.json` has no null final-result field. Test remains locked.
 
 The experiment directory name is short, lower snake case, and describes the scientific factor without implying a V2/V3 replacement. Existing V2 paths remain read-only.
 
@@ -883,7 +916,9 @@ New evidence required:
 - Create only the active fold/final disposable float32 map (2.342 GiB per fold; 5.774 GiB final). Fit the full scaler and transform in place after parity validation; do not keep redundant float32 copies.
 - Fit PCA-128/256/512 sequentially. Reuse completed fold/width projections across all eligible candidates and classifiers; never replace independent widths with prefixes.
 - Keep Drive out of the compute loop. Atomically copy only completed transformers, projections, classifier checkpoints, predictions, and small reports; validate hashes on reload.
-- Keep folds and model fits sequential. Record/bound BLAS/OpenMP threads and retain V2 classifier `n_jobs=2` settings.
+- Keep folds and model fits sequential. Record/bound BLAS/OpenMP threads and retain the
+  V2 classifier `n_jobs=2` setting; use the Colab-safe threading backend for the two
+  independent SVM OVR workers rather than joblib child processes.
 - Treat a completed fold/width as the recovery unit. An interrupted randomized-PCA call restarts that call; do not add complex unsupported mid-fit checkpointing.
 - Treat the Colab VM as disposable. Reconstruct local maps from the protocol-selected, checksummed archive and manifests when necessary.
 - Do not create a Test pixel cache or projection until the final-model/analysis lock exists.
