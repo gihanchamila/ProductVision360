@@ -90,6 +90,7 @@ def test_v2_candidates_and_classifier_settings():
         "linear_svm", {"pca__n_components": 512, "clf__estimator__C": 0.01}
     )
     assert svm.estimator.C == 0.01 and svm.estimator.tol == 1e-3 and svm.n_jobs == 2
+    assert svm.verbose == 10 and rgb.SVM_CV_BACKEND == "threading"
     forest = rgb.build_rgb_classifier("random_forest", rgb.v2_candidates("random_forest")[0])
     assert forest.max_samples == 0.5 and forest.n_jobs == 2 and forest.random_state == 42
 
@@ -209,6 +210,39 @@ def test_logistic_search_reporting_is_cv_only_and_saves_plots(tmp_path):
     assert all(path.is_file() for path in figures)
 
 
+def test_svm_search_reporting_is_cv_only_and_saves_plots(tmp_path):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    transforms = tmp_path / "transforms"
+    _fake_projection_folds(transforms)
+    output = tmp_path / "evaluation" / "linear_svm"
+    experiments = tmp_path / "experiments"
+    table, winner = rgb.run_rgb_search(
+        "linear_svm",
+        transforms,
+        output,
+        labels=np.array([0, 1]),
+        show_progress=False,
+    )
+    summary = rgb.save_rgb_search_summary(
+        "linear_svm", table, winner, output, experiments_dir=experiments
+    )
+    figures = rgb.plot_svm_search(table, output)
+
+    assert len(table) == 6
+    assert summary["phase"] == "cross_validation"
+    assert summary["validation_used"] is False and summary["test_used"] is False
+    assert summary["val_macro_f1"] is None and summary["model_path"] is None
+    assert len(list((experiments / "runs").glob("SVM-RGB-*.json"))) == 6
+    assert {path.name for path in figures} == {
+        "cv_search_surface.png",
+        "cv_fold_stability.png",
+        "cv_fit_time.png",
+    }
+    assert all(path.is_file() for path in figures)
+
+
 def test_phase2_notebooks_preserve_execution_and_scope_boundaries():
     names = ("01_shared_pca.ipynb", "02_logistic.ipynb", "03_svm.ipynb", "04_forest.ipynb")
     for name in names:
@@ -227,3 +261,186 @@ def test_phase2_notebooks_preserve_execution_and_scope_boundaries():
         assert ".fit(" not in code
         assert "SPLIT_VAL" not in code
         assert "SPLIT_TEST" not in code
+
+
+def test_complete_logistic_notebook_is_single_run_v2_shaped_and_test_locked():
+    path = (
+        ROOT
+        / "notebooks"
+        / "rgb_ablation"
+        / "notebooks"
+        / "IT25100025_Logistic_Regression.ipynb"
+    )
+    notebook = nbformat.read(path, as_version=4)
+    code_cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+    code = "\n".join(cell.source for cell in code_cells)
+    markdown = "\n".join(
+        cell.source for cell in notebook.cells if cell.cell_type == "markdown"
+    )
+
+    assert all(cell.execution_count is None and not cell.outputs for cell in code_cells)
+    for index, cell in enumerate(code_cells):
+        compile(cell.source, f"{path.name}:cell-{index}", "exec")
+
+    required = {
+        "preprocessing_variants",
+        "pca_variants",
+        "configurations_trained",
+        "selected_hyperparameters",
+        "cv_macro_f1_mean",
+        "cv_macro_f1_std",
+        "val_accuracy",
+        "val_macro_f1",
+        "val_weighted_f1",
+        "val_top3_accuracy",
+        "numeric_variant_accuracy",
+        "train_seconds",
+        "latency_ms_b1",
+        "latency_ms_b64",
+        "model_size_mb",
+        "model_path",
+    }
+    assert all(f"'{field}'" in code for field in required)
+    assert "cv_selection_lock.json" in code
+    assert code.index("cv_selection_lock.json") < code.index(
+        "pipeline_split'].eq('Validation')"
+    )
+    assert "build_rgb_memmap(" in code and "show_progress=True" in code
+    assert "prepare_fold_transformations(" in code
+    assert "missing_folds" in code
+    assert "results/evaluation/rgb_ablation/IT25100025_logistic_regression" in code
+    assert "models/rgb_ablation/IT25100025_logistic_regression" in code
+    assert "data/features/rgb_ablation/IT25100025_logistic_regression" in code
+    assert "NOTEBOOK_NAME = 'IT25100025_Logistic_Regression.ipynb'" in code
+    assert "Project Validation RGB" in code
+    assert "HOG and HOG+HSV" in markdown
+    assert "PCA-256 and PCA-512" in markdown
+    assert "pipeline_split'].eq('Test')" not in code
+    assert "'test_used': False" in code
+
+
+def test_complete_svm_notebook_is_single_run_v2_shaped_and_test_locked():
+    path = (
+        ROOT
+        / "notebooks"
+        / "rgb_ablation"
+        / "notebooks"
+        / "IT25102112_Linear_SVM.ipynb"
+    )
+    notebook = nbformat.read(path, as_version=4)
+    code_cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+    code = "\n".join(cell.source for cell in code_cells)
+    markdown = "\n".join(
+        cell.source for cell in notebook.cells if cell.cell_type == "markdown"
+    )
+
+    assert all(cell.execution_count is None and not cell.outputs for cell in code_cells)
+    for index, cell in enumerate(code_cells):
+        compile(cell.source, f"{path.name}:cell-{index}", "exec")
+
+    required = {
+        "preprocessing_variants",
+        "pca_variants",
+        "configurations_trained",
+        "selected_hyperparameters",
+        "cv_macro_f1_mean",
+        "cv_macro_f1_std",
+        "val_accuracy",
+        "val_macro_f1",
+        "val_weighted_f1",
+        "val_top3_accuracy",
+        "numeric_variant_accuracy",
+        "train_seconds",
+        "latency_ms_b1",
+        "latency_ms_b64",
+        "model_size_mb",
+        "model_path",
+    }
+    assert all(f"'{field}'" in code for field in required)
+    assert "expected_candidates=6" in code
+    assert "clf__estimator__C" in code
+    assert "classifier.decision_function(X_val)" in code
+    assert "predict_proba" not in code
+    assert "cv_selection_lock.json" in code
+    assert code.index("cv_selection_lock.json") < code.index(
+        "pipeline_split'].eq('Validation')"
+    )
+    assert "build_rgb_memmap(" in code and "show_progress=True" in code
+    assert "prepare_fold_transformations(" in code
+    assert "missing_folds" in code
+    assert "results/evaluation/rgb_ablation/IT25102112_linear_svm" in code
+    assert "models/rgb_ablation/IT25102112_linear_svm" in code
+    assert "data/features/rgb_ablation/IT25102112_linear_svm" in code
+    assert "NOTEBOOK_NAME = 'IT25102112_Linear_SVM.ipynb'" in code
+    assert "Project Validation RGB" in code
+    assert "HOG and HOG+HSV" in markdown
+    assert "PCA-256 and PCA-512" in markdown
+    assert "pipeline_split'].eq('Test')" not in code
+    assert "'test_used': False" in code
+
+
+def test_complete_forest_notebook_is_single_run_v2_shaped_and_test_locked():
+    path = (
+        ROOT
+        / "notebooks"
+        / "rgb_ablation"
+        / "notebooks"
+        / "IT25101896_Random_Forest.ipynb"
+    )
+    notebook = nbformat.read(path, as_version=4)
+    code_cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+    code = "\n".join(cell.source for cell in code_cells)
+    markdown = "\n".join(
+        cell.source for cell in notebook.cells if cell.cell_type == "markdown"
+    )
+
+    assert all(cell.execution_count is None and not cell.outputs for cell in code_cells)
+    for index, cell in enumerate(code_cells):
+        compile(cell.source, f"{path.name}:cell-{index}", "exec")
+
+    required = {
+        "preprocessing_variants",
+        "pca_variants",
+        "forest_variants",
+        "configurations_trained",
+        "selected_hyperparameters",
+        "cv_macro_f1_mean",
+        "cv_macro_f1_std",
+        "val_accuracy",
+        "val_macro_f1",
+        "val_weighted_f1",
+        "val_top3_accuracy",
+        "numeric_variant_accuracy",
+        "train_seconds",
+        "latency_ms_b1",
+        "latency_ms_b64",
+        "model_size_mb",
+        "tree_node_memory_mb",
+        "model_path",
+    }
+    assert all(f"'{field}'" in code for field in required)
+    assert "expected_candidates=4" in code
+    assert "clf__n_estimators" in code
+    assert "clf__max_depth" in code
+    assert "clf__min_samples_leaf" in code
+    assert "clf__max_features" in code
+    assert "classifier.predict_proba(X_val)" in code
+    assert "decision_function" not in code
+    assert "final_max_samples = min(20_960, len(y_final))" in code
+    assert "max_samples=final_max_samples" in code
+    assert "n_jobs=1" in code
+    assert "cv_selection_lock.json" in code
+    assert code.index("cv_selection_lock.json") < code.index(
+        "pipeline_split'].eq('Validation')"
+    )
+    assert "build_rgb_memmap(" in code and "show_progress=True" in code
+    assert "prepare_fold_transformations(" in code
+    assert "component_counts=(128,)" in code
+    assert "missing_folds" in code
+    assert "results/evaluation/rgb_ablation/IT25101896_random_forest" in code
+    assert "models/rgb_ablation/IT25101896_random_forest" in code
+    assert "data/features/rgb_ablation/IT25101896_random_forest" in code
+    assert "NOTEBOOK_NAME = 'IT25101896_Random_Forest.ipynb'" in code
+    assert "PCA-128" in markdown
+    assert "pipeline_split'].eq('Test')" not in code
+    assert "'test_used': False" in code
