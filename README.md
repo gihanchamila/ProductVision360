@@ -411,24 +411,6 @@ compact manifest, duplicate, summary, and fingerprint evidence.
 - The repository provides notebooks and a Python prototype, not a deployed API,
   scanner integration, desktop application, or checkout workflow.
 
-## Next work
-
-1. Complete the remaining 63 focused sequence-pair reviews and explicitly
-   approve or reject `capture-axis-sequence-v1`.
-2. Resolve the 25 one-group classes by collecting independent sequences or by
-   approving a transparently reduced-class evaluation cohort.
-3. Publish final groups and group-disjoint splits only after the evidence gate
-   passes.
-4. Refit and compare all six models under the shared grouped protocol without
-   carrying learned V2 scalers, PCA objects, heads, or weights across the new
-   split.
-5. Repair RGB notebook/test drift, restore or create the consolidated SVM
-   workflow, clear notebook outputs where required, then execute LR/SVM/RF on
-   the locked folds before any RGB Test evaluation.
-6. Add external retail-style images, unknown-class handling, calibration,
-   repeated seeds, statistical intervals, and target-device benchmarks before
-   making deployment claims.
-
 ## Documentation
 
 - [Project structure](docs/PROJECT_STRUCTURE.md)
