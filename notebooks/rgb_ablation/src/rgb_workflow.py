@@ -14,6 +14,7 @@ import json
 import os
 import platform
 import shutil
+import threading
 import time
 import warnings
 import zipfile
@@ -33,6 +34,7 @@ from sklearn.model_selection import ParameterGrid, ParameterSampler
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
+from threadpoolctl import threadpool_limits
 
 try:
     from tqdm.auto import tqdm
@@ -50,6 +52,12 @@ except ImportError:  # pragma: no cover - Colab/project installs include tqdm.
             return None
 
         def set_postfix_str(self, *_):
+            return None
+
+        def update(self, *_):
+            return None
+
+        def close(self):
             return None
 
     def tqdm(iterable=None, **kwargs):
@@ -75,6 +83,7 @@ PREFERRED_ROUTE = "staged_100_native"
 FALLBACK_ROUTE = "v2_224_resize"
 PCA_COMPONENTS = (128, 256, 512)
 MODEL_KEYS = ("logistic_regression", "linear_svm", "random_forest")
+SVM_CV_BACKEND = "threading"
 
 
 @dataclass(frozen=True)
@@ -429,6 +438,8 @@ def build_rgb_memmap(
     rows: pd.DataFrame,
     route: str,
     output_path: str | Path,
+    *,
+    show_progress: bool = False,
 ) -> np.memmap:
     """Create a disposable numeric cache, never a replacement image dataset."""
     output = Path(output_path)
@@ -436,7 +447,14 @@ def build_rgb_memmap(
     matrix = np.memmap(output, mode="w+", dtype=np.uint8, shape=(len(rows), RGB_WIDTH))
     with zipfile.ZipFile(archive_path) as archive:
         names = set(archive.namelist())
-        for offset, path in enumerate(rows["image_relative_path"]):
+        paths = tqdm(
+            rows["image_relative_path"],
+            total=len(rows),
+            desc="Decode RGB images",
+            unit="image",
+            disable=not show_progress,
+        )
+        for offset, path in enumerate(paths):
             matrix[offset] = read_rgb_row(archive, names, str(path), route)
     matrix.flush()
     return matrix
@@ -495,6 +513,46 @@ def peak_rss_bytes() -> int | None:
         return None
     value = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     return value if platform.system() == "Darwin" else value * 1024
+
+
+def current_rss_bytes() -> int | None:
+    """Return current process RSS on Linux, falling back to recorded peak RSS."""
+    status = Path("/proc/self/status")
+    if status.is_file():
+        for line in status.read_text().splitlines():
+            if line.startswith("VmRSS:"):
+                return int(line.split()[1]) * 1024
+    return peak_rss_bytes()
+
+
+def _long_fit_heartbeat(
+    stop: threading.Event,
+    *,
+    description: str,
+    class_count: int,
+    interval_seconds: float = 10.0,
+) -> None:
+    """Refresh an honest indeterminate progress line while an atomic fit runs."""
+    bar = tqdm(total=None, desc=description, unit="heartbeat", leave=False)
+    previous_wall = time.perf_counter()
+    previous_cpu = time.process_time()
+    bar.set_postfix_str(f"starting {class_count} one-vs-rest class fits")
+    try:
+        while not stop.wait(interval_seconds):
+            wall = time.perf_counter()
+            cpu = time.process_time()
+            elapsed = max(wall - previous_wall, 1e-9)
+            cpu_percent = 100.0 * max(cpu - previous_cpu, 0.0) / elapsed
+            rss = current_rss_bytes()
+            memory = "unknown" if rss is None else f"{rss / (1024**3):.2f} GiB"
+            bar.update(1)
+            bar.set_postfix_str(
+                f"still fitting {class_count} OVR classes; "
+                f"CPU~{cpu_percent:.0f}%; RAM={memory}"
+            )
+            previous_wall, previous_cpu = wall, cpu
+    finally:
+        bar.close()
 
 
 def fit_fold_transformers(
@@ -1225,7 +1283,10 @@ def build_rgb_classifier(model_key: str, params: dict):
             tol=1e-3,
             random_state=SEED,
         )
-        return OneVsRestClassifier(estimator, n_jobs=2)
+        # Keep V2's two concurrent OVR fits, but expose class-level progress.
+        # run_rgb_search selects joblib's threading backend to avoid Colab
+        # worker-process stalls/copies without changing any fitted estimator.
+        return OneVsRestClassifier(estimator, n_jobs=2, verbose=10)
     if model_key == "random_forest":
         return RandomForestClassifier(
             n_estimators=int(params["clf__n_estimators"]),
@@ -1473,9 +1534,41 @@ def run_rgb_search(
                 classifier = build_rgb_classifier(model_key, params)
                 fold_bar.set_postfix_str(f"fold {fold + 1}/{EXPECTED_FOLDS}: fitting classifier")
                 started = time.perf_counter()
+                heartbeat_stop = None
+                heartbeat_thread = None
+                if model_key == "linear_svm" and show_progress:
+                    heartbeat_stop = threading.Event()
+                    heartbeat_thread = threading.Thread(
+                        target=_long_fit_heartbeat,
+                        kwargs={
+                            "stop": heartbeat_stop,
+                            "description": (
+                                f"SVM cfg {number}/{len(candidates)}, "
+                                f"fold {fold + 1}/{EXPECTED_FOLDS}, "
+                                f"PCA-{components}, C={params['clf__estimator__C']}"
+                            ),
+                            "class_count": int(np.unique(bundle["y_train"]).size),
+                        },
+                        daemon=True,
+                    )
+                    heartbeat_thread.start()
                 with warnings.catch_warnings(record=True) as caught_warnings:
                     warnings.simplefilter('always')
-                    classifier.fit(bundle['X_train'], bundle['y_train'])
+                    try:
+                        if model_key == "linear_svm":
+                            # LinearSVC's independent one-vs-rest fits release the GIL.
+                            # Threads avoid loky child-process contention in Colab;
+                            # limiting native pools prevents hidden oversubscription.
+                            with joblib.parallel_backend(SVM_CV_BACKEND, n_jobs=2):
+                                with threadpool_limits(limits=1):
+                                    classifier.fit(bundle['X_train'], bundle['y_train'])
+                        else:
+                            classifier.fit(bundle['X_train'], bundle['y_train'])
+                    finally:
+                        if heartbeat_stop is not None:
+                            heartbeat_stop.set()
+                        if heartbeat_thread is not None:
+                            heartbeat_thread.join(timeout=2.0)
                 seconds = time.perf_counter() - started
                 warning_records = [
                     {'category': item.category.__name__, 'message': str(item.message)}
@@ -1573,6 +1666,7 @@ def save_rgb_search_summary(
     output_dir: str | Path,
     *,
     experiments_dir: str | Path | None = None,
+    notebook_name: str | None = None,
 ) -> dict:
     '''Save a V2-shaped, explicitly CV-only summary and candidate run records.'''
     expected = len(v2_candidates(model_key))
@@ -1587,6 +1681,11 @@ def save_rgb_search_summary(
         'random_forest': ('Random Forest', 'IT25101896', 'RF'),
     }
     display_name, it_number, prefix = names[model_key]
+    default_notebooks = {
+        'logistic_regression': '02_logistic.ipynb',
+        'linear_svm': '03_svm.ipynb',
+        'random_forest': '04_forest.ipynb',
+    }
     summary = {
         'schema_version': 1,
         'model_key': model_key,
@@ -1639,7 +1738,7 @@ def save_rgb_search_summary(
             record = {
                 'experiment_id': f'{prefix}-RGB-{number:03d}',
                 'timestamp_utc': pd.Timestamp.now(tz='UTC').isoformat(),
-                'notebook': '02_logistic.ipynb' if model_key == 'logistic_regression' else None,
+                'notebook': notebook_name or default_notebooks[model_key],
                 'model': display_name,
                 'it_number': it_number,
                 'stage': 'tuning',
@@ -1743,6 +1842,87 @@ def plot_logistic_search(table: pd.DataFrame, output_dir: str | Path) -> list[Pa
     ax.bar_label(bars, fmt='%.1f min', padding=3, fontsize=8)
     ax.set_ylabel('Total fit time across five folds (minutes)')
     ax.set_title('Direct-RGB Logistic Regression: candidate compute cost')
+    ax.tick_params(axis='x', rotation=20)
+    fig.tight_layout()
+    path = figures / 'cv_fit_time.png'
+    fig.savefig(path, dpi=160, bbox_inches='tight')
+    paths.append(path)
+    plt.show()
+    plt.close(fig)
+    return paths
+
+
+def plot_svm_search(table: pd.DataFrame, output_dir: str | Path) -> list[Path]:
+    '''Create CV diagnostics for SVM selection, fold stability, and compute cost.'''
+    import matplotlib.pyplot as plt
+
+    parameter = 'clf__estimator__C'
+    required = {
+        'configuration', 'pca_components', parameter, 'mean_test_score',
+        'std_test_score', 'fit_seconds_total',
+    }
+    missing = required.difference(table.columns)
+    if missing:
+        raise ValueError(f'SVM plot table is missing columns: {sorted(missing)}')
+    figures = Path(output_dir) / 'figures'
+    figures.mkdir(parents=True, exist_ok=True)
+    ordered = table.sort_values('configuration')
+    paths = []
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for components, group in ordered.groupby('pca_components', sort=True):
+        group = group.sort_values(parameter)
+        ax.errorbar(
+            group[parameter], group['mean_test_score'], yerr=group['std_test_score'],
+            marker='o', capsize=5, linewidth=2, label=f'PCA {components}',
+        )
+    ax.set_xscale('log')
+    ax.set_xlabel('Inverse regularization strength (C)')
+    ax.set_ylabel('Mean five-fold macro-F1')
+    ax.set_title('Direct-RGB Linear SVM: CV search surface')
+    ax.grid(alpha=0.25)
+    ax.legend(title='Projection')
+    fig.tight_layout()
+    path = figures / 'cv_search_surface.png'
+    fig.savefig(path, dpi=160, bbox_inches='tight')
+    paths.append(path)
+    plt.show()
+    plt.close(fig)
+
+    fold_columns = [f'fold_{index}_macro_f1' for index in range(1, EXPECTED_FOLDS + 1)]
+    scores = ordered[fold_columns].to_numpy(dtype=float)
+    labels = [
+        f'#{int(row.configuration)}: PCA {int(row.pca_components)}, C={row[parameter]:g}'
+        for _, row in ordered.iterrows()
+    ]
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    image = ax.imshow(scores, aspect='auto', cmap='viridis', vmin=0, vmax=1)
+    ax.set_xticks(
+        range(EXPECTED_FOLDS),
+        [f'Fold {index}' for index in range(1, EXPECTED_FOLDS + 1)],
+    )
+    ax.set_yticks(range(len(labels)), labels)
+    ax.set_title('Held-out macro-F1 by SVM candidate and fold')
+    for row_index in range(scores.shape[0]):
+        for column in range(scores.shape[1]):
+            ax.text(
+                column, row_index, f'{scores[row_index, column]:.3f}',
+                ha='center', va='center', fontsize=8,
+                color='white' if scores[row_index, column] < 0.65 else 'black',
+            )
+    fig.colorbar(image, ax=ax, label='Macro-F1')
+    fig.tight_layout()
+    path = figures / 'cv_fold_stability.png'
+    fig.savefig(path, dpi=160, bbox_inches='tight')
+    paths.append(path)
+    plt.show()
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    bars = ax.bar(labels, ordered['fit_seconds_total'] / 60.0, color='#E45756')
+    ax.bar_label(bars, fmt='%.1f min', padding=3, fontsize=8)
+    ax.set_ylabel('Total fit time across five folds (minutes)')
+    ax.set_title('Direct-RGB Linear SVM: candidate compute cost')
     ax.tick_params(axis='x', rotation=20)
     fig.tight_layout()
     path = figures / 'cv_fit_time.png'
